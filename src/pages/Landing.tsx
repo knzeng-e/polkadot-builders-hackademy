@@ -131,7 +131,7 @@ export default function Landing({
                         </div>
                         <div>
                             <dt>Hero Path</dt>
-                            <dd>~4 hours · {heroProofCount} Builder Proofs · {heroLessonCount} lessons</dd>
+                            <dd>~5.5 hours · {heroProofCount} Builder Proofs · {heroLessonCount} lessons</dd>
                         </div>
                         <div>
                             <dt>Finish line</dt>
@@ -217,7 +217,7 @@ export default function Landing({
                 <div className="academy-section-heading">
                     <div>
                         <p className="academy-section-index">01 / THE JOURNEY</p>
-                        <h2 id="journey-title">Build one Product across eight phases.</h2>
+                        <h2 id="journey-title">Build one Product across nine phases.</h2>
                     </div>
                     <p>
                         Each phase adds a capability to the same Build Log, so the architecture stays
@@ -406,7 +406,7 @@ export default function Landing({
                     <span className="academy-path-label">Architecture + trade-offs</span>
                     <strong>Hero Path</strong>
                     <span className="academy-path-meta">
-                        ~4 hours · {heroProofCount} Builder Proofs · {heroLessonCount} lessons
+                        ~5.5 hours · {heroProofCount} Builder Proofs · {heroLessonCount} lessons
                     </span>
                     <ul>
                         <li>Privacy, trust and state-placement decisions</li>

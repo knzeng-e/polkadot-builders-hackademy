@@ -1503,6 +1503,448 @@ proof.signature;  // Uint8Array`,
             },
         ],
     },
+    {
+        id: "social",
+        number: "08",
+        title: "Make it social",
+        icon: "◌",
+        kicker: "Hacker Space",
+        outcome: "Add presence, help, conversation and gratitude without turning people into platform inventory.",
+        accent: "#0070f3",
+        principle: (
+            <>
+                Social features must increase agency. Presence is opt-in, help is contextual, money is explicit,
+                and reputation must come from useful action rather than attention or payment.
+            </>
+        ),
+        lessons: [
+            {
+                id: "presence-statement-store",
+                title: "Show opt-in Hacker Space presence",
+                duration: "22 min",
+                track: "deep",
+                kind: "build",
+                objective: "Publish a small expiring presence signal without exposing more identity than needed.",
+                concept: (
+                    <>
+                        <p>
+                            Real-time social feeling starts with a modest promise: show who is available now,
+                            not where every person is forever. Statement Store is built for small, signed,
+                            short-lived statements, so it fits presence better than permanent storage.
+                        </p>
+                        <ul className="concept-list">
+                            <li><strong>Opt-in:</strong> no presence is published until the person turns it on.</li>
+                            <li><strong>Small payload:</strong> keep the JSON under 512 bytes.</li>
+                            <li><strong>Expiry:</strong> stale builders disappear automatically after the TTL.</li>
+                            <li><strong>Privacy:</strong> publish an alias and coarse status before exact lesson context.</li>
+                        </ul>
+                    </>
+                ),
+                code: {
+                    language: "typescript",
+                    filename: "src/social/presence.ts",
+                    snippet: `import {
+  ChannelStore,
+  StatementStoreClient,
+} from "@parity/product-sdk-statement-store";
+
+type Presence = {
+  type: "presence";
+  alias: string;
+  status: "available" | "focused";
+  lessonId?: string;
+  updatedAt: number;
+};
+
+export async function createPresenceStore(accountAddress: string) {
+  const client = new StatementStoreClient({
+    appName: "product-builders-hackademy",
+    defaultTtlSeconds: 30,
+  });
+
+  await client.connect({ mode: "host", accountId: [accountAddress, 42] });
+
+  const channels = new ChannelStore<Presence>(client, {
+    topic2: "hackademy-presence",
+  });
+
+  return {
+    async heartbeat(alias: string, lessonId?: string) {
+      return channels.write(\`presence/\${accountAddress}\`, {
+        type: "presence",
+        alias,
+        status: "available",
+        lessonId,
+        updatedAt: Date.now(),
+      });
+    },
+    readAll() {
+      return [...channels.readAll().values()];
+    },
+    destroy() {
+      channels.destroy();
+      client.destroy();
+    },
+  };
+}`,
+                },
+                lab: {
+                    title: "Create the presence adapter",
+                    purpose: (
+                        <>
+                            Add the smallest reusable layer for Hacker Space presence. The UI can come later;
+                            first prove the payload, channel and privacy boundary.
+                        </>
+                    ),
+                    file: "src/social/presence.ts + package.json",
+                    prerequisites: [
+                        <>Run this LAB in the repository root; keep the Product open in a supported host for host mode.</>,
+                        <>Install the Statement Store package with <code>npm install @parity/product-sdk-statement-store</code> when you implement the adapter.</>,
+                    ],
+                    steps: [
+                        {
+                            where: "Terminal · repository root",
+                            action: <>Run <code>npm ls @parity/product-sdk-statement-store</code>. If it is missing, install it before writing the adapter.</>,
+                            expected: <>The dependency tree shows one installed Statement Store version.</>,
+                        },
+                        {
+                            where: "Editor · src/social/presence.ts",
+                            action: <>Create the adapter from the example and keep the payload to alias, status, optional lesson ID and timestamp.</>,
+                            expected: <>The file has no private message, exact location, email, full profile or persistent tracking ID.</>,
+                        },
+                        {
+                            where: "Editor · UI toggle",
+                            action: <>Add a presence toggle that defaults to off and calls <code>heartbeat()</code> only after the person opts in.</>,
+                            expected: <>Reloading the app starts invisible; the first statement is user-triggered.</>,
+                        },
+                        {
+                            where: "Browser · two-account test",
+                            action: <>Open the Product with two accounts or two host sessions. Turn presence on in one session and verify the other can read the active alias.</>,
+                            expected: <>The second session shows the alias within the polling window and removes it after the TTL.</>,
+                        },
+                    ],
+                    checkpoint: "Presence is opt-in, expiring and visible across sessions without permanent storage.",
+                },
+                aiTips: [
+                    {
+                        type: "debug",
+                        title: "Audit the presence payload",
+                        rationale: "Presence becomes surveillance if the payload is too rich or too durable.",
+                        prompt: `Review this Hacker Space presence payload and UI flow. Check the 512-byte Statement Store limit, TTL behavior, opt-in default, alias privacy, lesson visibility, block/mute needs and stale user cleanup. Return the smallest changes that reduce tracking risk.`,
+                    },
+                ],
+                resources: [
+                    {
+                        title: "Messaging and calls architecture",
+                        url: `${DOCS}/architecture/messaging/`,
+                        type: "docs",
+                        description: "Statement Store transport, encrypted messages and call signalling.",
+                    },
+                    {
+                        title: "Product SDK Statement Store",
+                        url: `${SDK_REPO}`,
+                        type: "repo",
+                        description: "Source repository for Product SDK packages.",
+                    },
+                ],
+            },
+            {
+                id: "help-request-stream",
+                title: "Let builders ask for help in context",
+                duration: "24 min",
+                track: "deep",
+                kind: "build",
+                objective: "Publish a scoped help request that another builder can accept without leaking private chat.",
+                concept: (
+                    <>
+                        <p>
+                            A good help request carries just enough context for another builder to decide
+                            whether they can help. The public signal should contain the LAB, problem type and
+                            language preference, not the full debugging conversation.
+                        </p>
+                        <p>
+                            Treat public help requests as a lobby. Once accepted, move the actual conversation
+                            to a private host-mediated channel.
+                        </p>
+                    </>
+                ),
+                code: {
+                    language: "typescript",
+                    filename: "src/social/helpRequests.ts",
+                    snippet: `import { ChannelStore, StatementStoreClient } from
+  "@parity/product-sdk-statement-store";
+
+type HelpRequest = {
+  type: "help-request";
+  id: string;
+  lessonId: string;
+  kind: "explain" | "debug" | "brainstorm" | "deploy";
+  language: "en" | "fr";
+  summary: string;
+  requesterAlias: string;
+  createdAt: number;
+  status: "open" | "accepted" | "closed";
+};
+
+export function createHelpRequestStore(client: StatementStoreClient) {
+  return new ChannelStore<HelpRequest>(client, {
+    topic2: "hackademy-help-requests",
+  });
+}
+
+export async function publishHelpRequest(
+  store: ChannelStore<HelpRequest>,
+  request: Omit<HelpRequest, "type" | "createdAt" | "status">,
+) {
+  return store.write(\`help/\${request.id}\`, {
+    ...request,
+    type: "help-request",
+    createdAt: Date.now(),
+    status: "open",
+  });
+}`,
+                },
+                lab: {
+                    title: "Publish a help request from a LAB",
+                    purpose: (
+                        <>
+                            Turn isolation into peer learning. The request should be public enough to route help,
+                            but private enough that the learner keeps control over the actual problem details.
+                        </>
+                    ),
+                    file: "src/social/helpRequests.ts + LAB UI",
+                    prerequisites: [
+                        <>Complete the presence adapter LAB or reuse the same connected <code>StatementStoreClient</code>.</>,
+                        <>Pick one LAB that often creates confusion, such as contract deployment or Bulletin authorization.</>,
+                    ],
+                    steps: [
+                        {
+                            where: "Editor · src/social/helpRequests.ts",
+                            action: <>Create the request model and store. Keep <code>summary</code> short enough that the full payload stays under 512 bytes.</>,
+                            expected: <>The request has lesson ID, help type, language, short summary, alias and status.</>,
+                        },
+                        {
+                            where: "Editor · LAB UI",
+                            action: <>Add an <code>Ask for help</code> action that pre-fills the current lesson and lets the user choose explanation, debugging, brainstorming or deployment help.</>,
+                            expected: <>The learner does not need to retype the course context.</>,
+                        },
+                        {
+                            where: "Browser · two-account test",
+                            action: <>Publish a request from one session and accept it from another by writing the same channel with <code>status: "accepted"</code>.</>,
+                            expected: <>Only one active helper is shown, and the request no longer appears as open.</>,
+                        },
+                        {
+                            where: "README.md · social boundary",
+                            action: <>Document that the public request is not the chat transcript and must not include secrets, mnemonics or private user data.</>,
+                            expected: <>A learner knows what is public before pressing submit.</>,
+                        },
+                    ],
+                    checkpoint: "A contextual help request can be published, accepted and closed without exposing the conversation.",
+                },
+                aiTips: [
+                    {
+                        type: "explore",
+                        title: "Design the help session protocol",
+                        rationale: "Peer learning needs structure or it becomes noisy support chat.",
+                        prompt: `Design a 20-minute Product Builders Hackademy help session protocol. Include request fields, acceptance rules, privacy labels, close-out questions, anti-spam limits and what evidence can become a Builder Proof or Community Resonance signal.`,
+                    },
+                ],
+                resources: [
+                    {
+                        title: "Messaging and calls",
+                        url: `${DOCS}/architecture/messaging/`,
+                        type: "docs",
+                        description: "Why public signals, private chat and calls should remain separate surfaces.",
+                    },
+                ],
+            },
+            {
+                id: "chat-call-boundary",
+                title: "Design private chat and call handoff",
+                duration: "18 min",
+                track: "deep",
+                kind: "build",
+                objective: "Define the boundary between public help signals, private chat and optional calls.",
+                concept: (
+                    <>
+                        <p>
+                            Chat and calls are not just another comment box. The architecture uses encrypted
+                            statements for chat and call setup, then WebRTC for media when a call is available.
+                            Desktop calling may not be available, so the Product must degrade to text.
+                        </p>
+                        <ul className="concept-list">
+                            <li><strong>Public:</strong> help request, lesson ID and availability.</li>
+                            <li><strong>Private:</strong> debugging details, code fragments and conversation.</li>
+                            <li><strong>Ephemeral:</strong> call setup signals and media state.</li>
+                            <li><strong>Fallback:</strong> text session remains useful when calls are unavailable.</li>
+                        </ul>
+                    </>
+                ),
+                lab: {
+                    title: "Write the conversation handoff contract",
+                    purpose: (
+                        <>
+                            Avoid pretending that video is always available. Define the UX states and data
+                            boundaries before adding a call button.
+                        </>
+                    ),
+                    file: "src/social/conversationPolicy.ts + README.md",
+                    prerequisites: [
+                        <>Complete the help request LAB so there is a public request to hand off from.</>,
+                        <>Read the messaging docs and note the current desktop limitation for calls.</>,
+                    ],
+                    steps: [
+                        {
+                            where: "Editor · src/social/conversationPolicy.ts",
+                            action: (
+                                <>
+                                    Define states: <code>public-request</code>, <code>accepted</code>, <code>private-chat</code>,
+                                    {" "}<code>call-offered</code>, <code>call-active</code>, <code>text-fallback</code> and <code>closed</code>.
+                                </>
+                            ),
+                            expected: <>Every state names what data is public, private, temporary or not stored.</>,
+                        },
+                        {
+                            where: "Editor · UI copy",
+                            action: <>Add copy for three outcomes: open private chat, call unavailable on this host, and continue by text.</>,
+                            expected: <>The user understands why a call button may not appear or may fall back to chat.</>,
+                        },
+                        {
+                            where: "Browser · host capability test",
+                            action: <>Open the Product in the available host and verify that unsupported call states do not block the help flow.</>,
+                            expected: <>A learner can still receive help through text when calling is unavailable.</>,
+                        },
+                        {
+                            where: "README.md · privacy section",
+                            action: <>State that calls are opt-in, never auto-recorded, and require visible microphone/camera consent.</>,
+                            expected: <>The Product does not imply hidden recording, hidden media capture or guaranteed video availability.</>,
+                        },
+                    ],
+                    checkpoint: "The help flow has a private conversation model and a text fallback before video is attempted.",
+                },
+                aiTips: [
+                    {
+                        type: "understand",
+                        title: "Threat-model live help",
+                        rationale: "Live collaboration touches privacy, consent and safety at the same time.",
+                        prompt: `Threat-model a Hackademy live help flow that starts from a public Statement Store help request and may move to encrypted chat or a WebRTC call. Identify privacy leaks, consent failures, abuse paths, desktop/mobile capability gaps and the minimum UI states needed before implementation.`,
+                    },
+                ],
+                resources: [
+                    {
+                        title: "Messaging and calls architecture",
+                        url: `${DOCS}/architecture/messaging/`,
+                        type: "docs",
+                        description: "Statement Store transport, attachment path, WebRTC and host limitations.",
+                    },
+                ],
+            },
+            {
+                id: "cash-tip-flow",
+                title: "Add consentful CASH gratitude",
+                duration: "22 min",
+                track: "deep",
+                kind: "build",
+                objective: "Design a CASH tip flow that thanks builders without buying reputation.",
+                concept: (
+                    <>
+                        <p>
+                            CASH is devnet value shown to users by the Polkadot app. A Product should treat
+                            payments as a host-mediated action: show the recipient, amount and reason, then let
+                            the host handle approval, signing and settlement.
+                        </p>
+                        <p>
+                            Tips can express gratitude to the Hackademy steward or a helpful builder. They must
+                            never create Builder Proofs, Etymon evolution or reputation by themselves.
+                        </p>
+                    </>
+                ),
+                code: {
+                    language: "typescript",
+                    filename: "src/social/cashTips.ts",
+                    snippet: `export type CashTipIntent = {
+  recipientUsername: string;
+  amountCash: string;
+  reason:
+    | "hackademy-steward"
+    | "helpful-comment"
+    | "help-session";
+  relatedLessonId?: string;
+};
+
+export function createTipDisclosure(intent: CashTipIntent) {
+  return {
+    title: "Send a CASH tip",
+    recipient: intent.recipientUsername,
+    amount: \`\${intent.amountCash} CASH\`,
+    network: "Products Devnet",
+    warning:
+      "CASH is devnet value. This tip does not create Builder Proofs, Etymon evolution or reputation.",
+  };
+}`,
+                },
+                lab: {
+                    title: "Create the CASH tip disclosure",
+                    purpose: (
+                        <>
+                            Build the consent surface before the payment integration. A person should know who
+                            receives the tip, why it is being sent and what it does not buy.
+                        </>
+                    ),
+                    file: "src/social/cashTips.ts + .env.example",
+                    prerequisites: [
+                        <>Add <code>VITE_HACKADEMY_STEWARD_USERNAME=knzeng.01</code> to <code>.env.example</code> or your deployment config.</>,
+                        <>Do not hardcode a raw account address into the UI while username resolution is available.</>,
+                    ],
+                    steps: [
+                        {
+                            where: "Editor · src/social/cashTips.ts",
+                            action: <>Create the tip intent and disclosure model. Include recipient username, amount, reason, network and reputation warning.</>,
+                            expected: <>The disclosure can be rendered before any host payment approval opens.</>,
+                        },
+                        {
+                            where: "Editor · tip UI",
+                            action: <>Add tip entry points for the Hackademy steward, a helpful comment and a completed help session.</>,
+                            expected: <>Each entry point explains the reason and lets the user cancel before approval.</>,
+                        },
+                        {
+                            where: "Browser · manual test",
+                            action: <>Open each tip sheet and verify that changing the amount or cancelling does not modify Builder Proofs, Builder Power or Community Resonance.</>,
+                            expected: <>Money is gratitude only; learning and reputation remain evidence-based.</>,
+                        },
+                        {
+                            where: "README.md · payments",
+                            action: <>Document CASH as devnet-only value, separate from PAS fees and handled by the host/platform payment flow.</>,
+                            expected: <>A learner understands that the Product does not custody funds or keys.</>,
+                        },
+                    ],
+                    checkpoint: "The Product can explain a CASH tip clearly before any payment approval is requested.",
+                },
+                aiTips: [
+                    {
+                        type: "debug",
+                        title: "Audit the CASH tip flow",
+                        rationale: "Payments create trust and UX risk even on a devnet.",
+                        prompt: `Review this CASH tip flow for a Polkadot Products Devnet app. Check recipient resolution, amount display, cancellation, host approval, devnet-only wording, failure states, and whether money can influence Builder Proofs, Etymon evolution or reputation. Return blockers first.`,
+                    },
+                ],
+                resources: [
+                    {
+                        title: "Money and CASH",
+                        url: `${DOCS}/architecture/money/`,
+                        type: "docs",
+                        description: "CASH, PAS fees, Coinage and host-mediated payment expectations.",
+                    },
+                    {
+                        title: "Get and use CASH",
+                        url: `${DOCS}/guides/get-and-use-cash/`,
+                        type: "docs",
+                        description: "User-facing CASH flow in the Polkadot app.",
+                    },
+                ],
+            },
+        ],
+    },
 ];
 
 export function flatLessons(track: "fast" | "deep") {

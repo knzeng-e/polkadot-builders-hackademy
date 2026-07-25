@@ -76,6 +76,34 @@ export const BUILDER_PROOFS: readonly BuilderProofDefinition[] = [
         mindset: "Products for humans and humanity.",
         path: "core",
     },
+    {
+        lessonId: "presence-statement-store",
+        title: "Opt-in presence signal",
+        skill: "Publish expiring Hacker Space presence through Statement Store.",
+        mindset: "Social features must start with consent.",
+        path: "hero",
+    },
+    {
+        lessonId: "help-request-stream",
+        title: "Contextual help request",
+        skill: "Route peer help with a scoped public signal and private follow-up boundary.",
+        mindset: "Convivial tools reduce isolation without extracting private data.",
+        path: "hero",
+    },
+    {
+        lessonId: "chat-call-boundary",
+        title: "Private conversation boundary",
+        skill: "Separate public requests, private chat, optional calls and text fallback.",
+        mindset: "Live collaboration requires explicit consent and graceful degradation.",
+        path: "hero",
+    },
+    {
+        lessonId: "cash-tip-flow",
+        title: "Consentful CASH gratitude",
+        skill: "Explain recipient, amount, reason and non-reputation before payment approval.",
+        mindset: "Money can thank people, but it must not buy trust.",
+        path: "hero",
+    },
 ] as const;
 
 export const CORE_BUILDER_PROOF_TOTAL = BUILDER_PROOFS.filter(
