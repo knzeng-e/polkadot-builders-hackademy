@@ -23,6 +23,11 @@ export type CommunityIndexStatus = {
     label: string;
     description: string;
     reason?: string;
+    activation?: {
+        deployCommand: string;
+        verifyCommand: string;
+        docsPath: string;
+    };
 };
 
 export type CommunityLoadResult = {
@@ -67,7 +72,12 @@ export function getCommunityIndexStatus(): CommunityIndexStatus {
         label: "Local recovery index",
         description:
             "Comment bodies are written to Bulletin, but this checkout has no configured Community contract address and ABI yet. The lesson index is kept on this device until CDM deployment is complete.",
-        reason: "Deploy or install @tutorial/community with CDM to activate cross-account reloads.",
+        reason: "Maintainer action required: deploy @tutorial/community, verify cdm.json, then redeploy the Product.",
+        activation: {
+            deployCommand: "npm run contracts:deploy",
+            verifyCommand: "npm run verify:community",
+            docsPath: "docs/COMMUNITY_SHARED_INDEX.md",
+        },
     };
 }
 

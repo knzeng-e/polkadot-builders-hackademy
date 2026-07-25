@@ -83,5 +83,29 @@ Use a domain owned by your signer, or register a new unique name and update
 
 ## Contracts
 
-CDM is only needed when deploying smart contracts. The current frontend publish
-does not require `cdm install` or `cdm deploy`.
+The Community panel becomes cross-account only after the `@tutorial/community`
+contract has been deployed and `cdm.json` contains its address, version and ABI.
+If `npm run verify:community` fails, the Community panel will publish comment
+bodies to Bulletin but keep the lesson index in local recovery mode. That is
+acceptable for local development, not for a shared Hacker Space release.
+
+From the repository root:
+
+```sh
+npm run contracts:deploy
+npm run verify:community
+npm run build
+```
+
+The deployment command expands to:
+
+```sh
+pg contract deploy --signer phone
+```
+
+Use the phone signer for the shared Hackademy deployment so contract deployment
+uses the same Product account flow as the Playground tooling. After verification
+passes, publish the static Product normally with `pad`.
+
+See [docs/COMMUNITY_SHARED_INDEX.md](docs/COMMUNITY_SHARED_INDEX.md) for the
+cross-account smoke test.
