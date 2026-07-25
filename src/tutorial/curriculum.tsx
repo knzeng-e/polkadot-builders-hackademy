@@ -1879,7 +1879,7 @@ export async function publishCareRequest(
                         </p>
                         <p>
                             CASH can support an attested Care Request or express gratitude to the Hackademy
-                            steward or a helpful builder. It must never create Builder Proofs, Etymon evolution,
+                            steward or a helpful builder. It must never create Builder Proofs, Epistemon evolution,
                             medical priority or reputation by itself.
                         </p>
                     </>
@@ -1906,7 +1906,7 @@ export function createCashSupportDisclosure(intent: CashSupportIntent) {
     amount: \`\${intent.amountCash} CASH\`,
     network: "Products Devnet",
     warning:
-      "CASH is devnet value. This transfer does not create Builder Proofs, Etymon evolution, medical priority or reputation.",
+      "CASH is devnet value. This transfer does not create Builder Proofs, Epistemon evolution, medical priority or reputation.",
   };
 }`,
                 },
@@ -1952,7 +1952,7 @@ export function createCashSupportDisclosure(intent: CashSupportIntent) {
                         type: "debug",
                         title: "Audit the CASH support flow",
                         rationale: "Payments create trust and UX risk even on a devnet.",
-                        prompt: `Review this CASH support flow for a Polkadot Products Devnet app. Check recipient resolution, request linkage, amount display, cancellation, host approval, devnet-only wording, failure states, medical coercion risk, and whether money can influence Builder Proofs, Etymon evolution, priority or reputation. Return blockers first.`,
+                        prompt: `Review this CASH support flow for a Polkadot Products Devnet app. Check recipient resolution, request linkage, amount display, cancellation, host approval, devnet-only wording, failure states, medical coercion risk, and whether money can influence Builder Proofs, Epistemon evolution, priority or reputation. Return blockers first.`,
                     },
                 ],
                 resources: [

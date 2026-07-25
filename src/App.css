@@ -1880,9 +1880,9 @@ header.header--wide { padding: 10px 24px; }
 .evolution-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .evolution-stage--after { transform: scale(1.1); }
 .evolution-stage--mutating {
-  animation: etymon-mutate 900ms cubic-bezier(.2,.8,.2,1) both;
+  animation: epistemon-mutate 900ms cubic-bezier(.2,.8,.2,1) both;
 }
-@keyframes etymon-mutate {
+@keyframes epistemon-mutate {
   0% { transform: scale(.55) rotate(-8deg); opacity: .15; filter: brightness(2); }
   55% { transform: scale(1.25) rotate(3deg); opacity: 1; filter: brightness(1.35); }
   100% { transform: scale(1.1) rotate(0); opacity: 1; filter: brightness(1); }
@@ -1930,7 +1930,7 @@ header.header--wide { padding: 10px 24px; }
   padding: 0;
 }
 .collection-kicker,
-.etymon-eyebrow,
+.epistemon-eyebrow,
 .builder-proof-ledger-header p {
   color: var(--accent);
   font-family: var(--font-mono);
@@ -2002,24 +2002,24 @@ header.header--wide { padding: 10px 24px; }
   align-items: center;
   margin: 0;
 }
-.etymon-orbit {
+.epistemon-orbit {
   position: absolute;
   width: 230px;
   height: 230px;
   border: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);
   border-radius: 50%;
-  animation: etymon-orbit 18s linear infinite;
+  animation: epistemon-orbit 18s linear infinite;
 }
-.etymon-orbit::before,
-.etymon-orbit::after {
+.epistemon-orbit::before,
+.epistemon-orbit::after {
   position: absolute;
   content: "";
   border-radius: 50%;
   background: var(--accent);
 }
-.etymon-orbit::before { top: 18px; left: 22px; width: 7px; height: 7px; }
-.etymon-orbit::after { right: 16px; bottom: 44px; width: 4px; height: 4px; }
-@keyframes etymon-orbit { to { transform: rotate(360deg); } }
+.epistemon-orbit::before { top: 18px; left: 22px; width: 7px; height: 7px; }
+.epistemon-orbit::after { right: 16px; bottom: 44px; width: 4px; height: 4px; }
+@keyframes epistemon-orbit { to { transform: rotate(360deg); } }
 .epistemon-card-identity { display: grid; justify-items: start; }
 .epistemon-card-name {
   font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); font-weight: 800;
@@ -2029,7 +2029,7 @@ header.header--wide { padding: 10px 24px; }
   font-family: var(--font-body); font-size: 13px; font-weight: 800;
   color: var(--accent); margin-bottom: 12px;
 }
-.etymon-definition {
+.epistemon-definition {
   max-width: 560px;
   color: var(--text2);
   font-size: 12px;
@@ -2050,29 +2050,29 @@ header.header--wide { padding: 10px 24px; }
 .builder-power > div span { color: var(--text2); font-size: 10px; font-weight: 700; text-transform: uppercase; }
 .builder-power > div strong { color: var(--text); font-family: var(--font-display); font-size: 28px; }
 .builder-power-bonus { color: var(--accent); font-size: 10px; font-weight: 800; }
-.etymon-progress { width: min(100%, 470px); margin-top: 16px; }
-.etymon-progress-label {
+.epistemon-progress { width: min(100%, 470px); margin-top: 16px; }
+.epistemon-progress-label {
   display: flex;
   justify-content: space-between;
   margin-bottom: 6px;
   color: var(--text2);
   font-size: 10px;
 }
-.etymon-progress-label strong { color: var(--text); }
-.etymon-progress-track {
+.epistemon-progress-label strong { color: var(--text); }
+.epistemon-progress-track {
   height: 7px;
   overflow: hidden;
   border-radius: 999px;
   background: var(--surface2);
 }
-.etymon-progress-track span {
+.epistemon-progress-track span {
   display: block;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--accent), #8b5cf6, #14b8a6);
   transition: width 500ms ease;
 }
-.etymon-next-mutation {
+.epistemon-next-mutation {
   margin-top: 8px;
   color: var(--accent);
   font-size: 10px;

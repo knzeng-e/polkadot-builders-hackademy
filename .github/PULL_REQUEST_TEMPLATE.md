@@ -28,7 +28,7 @@ Please review with these questions in mind:
 - Is the user or learner journey clearer after the change?
 - Are the technical boundaries explicit enough for a less experienced builder to follow?
 - Are privacy, consent, failure states and Devnet limitations handled honestly?
-- Does the implementation keep Builder Proofs, Builder Power and Etymon evolution tied to
+- Does the implementation keep Builder Proofs, Builder Power and Epistemon evolution tied to
   verified learning evidence rather than money, status or arbitrary engagement?
 
 ## Validation

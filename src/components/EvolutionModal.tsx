@@ -63,14 +63,14 @@ export default function EvolutionModal({ data, previousCount, newCount, onClose 
                 className="evolution-modal"
                 role="dialog"
                 aria-modal="true"
-                aria-labelledby="etymon-evolution-title"
-                aria-describedby="etymon-evolution-description"
+                aria-labelledby="epistemon-evolution-title"
+                aria-describedby="epistemon-evolution-description"
             >
                 <div className="evolution-power-burst" aria-hidden="true">+1</div>
                 <div className="evolution-modal-header">
                     <div className="evolution-kicker">Builder Proof verified · +1 Builder Power</div>
-                    <div className="evolution-modal-title" id="etymon-evolution-title">
-                        Etymon evolution unlocked
+                    <div className="evolution-modal-title" id="epistemon-evolution-title">
+                        Epistemon evolution unlocked
                     </div>
                     <div className="evolution-modal-subtitle">
                         Your demonstrated practice changed your knowledge companion
@@ -99,8 +99,8 @@ export default function EvolutionModal({ data, previousCount, newCount, onClose 
                     <span>/ {CORE_BUILDER_PROOF_TOTAL}</span>
                 </div>
 
-                <div className="evolution-modal-desc" id="etymon-evolution-description">
-                    {newStage === 1 && "You turned intention into your first observable result. Your Etymon has awakened."}
+                <div className="evolution-modal-desc" id="epistemon-evolution-description">
+                    {newStage === 1 && "You turned intention into your first observable result. Your Epistemon has awakened."}
                     {newStage === 2 && "You can now map user intent, honest interfaces and explicit consent to working behaviour."}
                     {newStage === 3 && "You are producing evidence across network and content boundaries, not merely trusting a success message."}
                     {newStage === 4 && "You completed the Core Builder Proof set: a human-tested Product, owned release and minimal shared rule."}
@@ -108,7 +108,7 @@ export default function EvolutionModal({ data, previousCount, newCount, onClose 
 
                 <p className="evolution-rule">
                     Only a verified lab Builder Proof adds Builder Power. Concept lessons strengthen
-                    judgement, but never evolve your Etymon by themselves.
+                    judgement, but never evolve your Epistemon by themselves.
                 </p>
 
                 <button className="btn btn-primary" onClick={onClose}>

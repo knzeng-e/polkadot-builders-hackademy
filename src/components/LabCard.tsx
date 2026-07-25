@@ -85,7 +85,7 @@ export default function LabCard({
                 <small>
                     Collect this Builder Proof only when you can point to the UI, command output,
                     URL, CID, address or contract state that demonstrates the result. It strengthens your
-                    Etymon because it proves practice, not because you reached the bottom of the page.
+                    Epistemon because it proves practice, not because you reached the bottom of the page.
                 </small>
                 {proof && (
                     <span className="lab-checkpoint-mindset">

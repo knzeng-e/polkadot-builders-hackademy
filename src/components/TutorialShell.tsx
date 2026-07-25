@@ -175,7 +175,7 @@ export default function TutorialShell({
                     <div>
                         <strong>Builder Power +1</strong>
                         <span>{reward.proof.title} proof collected</span>
-                        <small>Your Etymon now holds {reward.power} Builder Power.</small>
+                        <small>Your Epistemon now holds {reward.power} Builder Power.</small>
                     </div>
                     <button
                         type="button"
@@ -255,7 +255,7 @@ export default function TutorialShell({
             <div className={`tutorial-layout ${sidebarOpen ? "tutorial-layout--sidebar" : ""}`}>
                 {sidebarOpen && (
                     <aside className="sidebar" id="course-sidebar">
-                        {/* Etymon and Builder Power widget */}
+                        {/* Epistemon and Builder Power widget */}
                         <div className="sidebar-epistemon">
                             <EpistemonWidget
                                 data={progress.epistemon}

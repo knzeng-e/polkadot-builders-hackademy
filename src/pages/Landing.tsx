@@ -150,7 +150,7 @@ export default function Landing({
                     </dl>
 
                     <p className="academy-learning-note">
-                        Verified labs earn Builder Proofs, add Builder Power and evolve your Etymon.
+                        Verified labs earn Builder Proofs, add Builder Power and evolve your Epistemon.
                     </p>
 
                     <div className="academy-actions">
@@ -187,7 +187,7 @@ export default function Landing({
                         </div>
                         <div>
                             <dt>Finish line</dt>
-                            <dd>Final core Etymon evolution + a verified Humanity Care Commons .dot Product</dd>
+                            <dd>Final core Epistemon evolution + a verified Humanity Care Commons .dot Product</dd>
                         </div>
                     </dl>
                 </div>

@@ -73,7 +73,7 @@ documents and contract state.
 - Do not store diagnosis, prescriptions, medical notes or private chat transcripts in
   public storage or contract state.
 - Do not turn failed personhood checks into denial of care.
-- Do not let CASH amount change reputation, priority, Builder Proofs or Etymon evolution.
+- Do not let CASH amount change reputation, priority, Builder Proofs or Epistemon evolution.
 - Do not present the Devnet prototype as insurance, medical advice or production health
   coverage.
 - Always offer a human appeal path for disputes, false attestations and abuse reports.

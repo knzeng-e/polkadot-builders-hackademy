@@ -1476,10 +1476,10 @@ summary:focus-visible {
 }
 
 .epistemon-widget--stage-0 .epistemon-widget-avatar {
-  animation: etymon-breathe 3.4s ease-in-out infinite;
+  animation: epistemon-breathe 3.4s ease-in-out infinite;
 }
 
-@keyframes etymon-breathe {
+@keyframes epistemon-breathe {
   0%, 100% { transform: translateY(0) scale(1); }
   50% { transform: translateY(-2px) scale(1.035); }
 }
@@ -2015,7 +2015,7 @@ summary:focus-visible {
     var(--surface);
 }
 
-.etymon-progress-track {
+.epistemon-progress-track {
   background: var(--surface2);
 }
 

@@ -16,7 +16,7 @@ import {
 } from "../tutorial/builderProofs.ts";
 import type { EpistemonData, TutorialProgress } from "../tutorial/types.ts";
 
-function EtymonCard({
+function EpistemonCard({
     data,
     progress,
 }: {
@@ -42,15 +42,15 @@ function EtymonCard({
 
             <div className="epistemon-card-hero">
                 <div className="epistemon-card-svg" aria-hidden="true">
-                    <span className="etymon-orbit" />
+                    <span className="epistemon-orbit" />
                     <EpistemonSVG traits={traits} stage={stage} size={176} />
                 </div>
 
                 <div className="epistemon-card-identity">
-                    <p className="etymon-eyebrow">Your evolving Etymon</p>
+                    <p className="epistemon-eyebrow">Your evolving Epistemon</p>
                     <h2 className="epistemon-card-name">{epistemonName(data, proofCount)}</h2>
                     <p className="epistemon-card-stage">{STAGE_NAMES[stage]}</p>
-                    <p className="etymon-definition">
+                    <p className="epistemon-definition">
                         It does not grow because you clicked “next”. It evolves when a lab leaves
                         evidence of technical skill and human-centred judgement.
                     </p>
@@ -66,15 +66,15 @@ function EtymonCard({
                         )}
                     </div>
 
-                    <div className="etymon-progress">
-                        <div className="etymon-progress-label">
+                    <div className="epistemon-progress">
+                        <div className="epistemon-progress-label">
                             <span>Core evolution path</span>
                             <strong>{corePower}/{CORE_BUILDER_PROOF_TOTAL}</strong>
                         </div>
                         <div
-                            className="etymon-progress-track"
+                            className="epistemon-progress-track"
                             role="progressbar"
-                            aria-label="Core Etymon evolution progress"
+                            aria-label="Core Epistemon evolution progress"
                             aria-valuemin={0}
                             aria-valuemax={CORE_BUILDER_PROOF_TOTAL}
                             aria-valuenow={corePower}
@@ -83,7 +83,7 @@ function EtymonCard({
                         </div>
                     </div>
 
-                    <p className="etymon-next-mutation">
+                    <p className="epistemon-next-mutation">
                         {nextAt === null
                             ? "All core evolutions unlocked. Hero Builder Proofs now deepen mastery."
                             : `${toNext} verified Builder Proof${toNext === 1 ? "" : "s"} until ${STAGE_NAMES[stage + 1]}.`}
@@ -154,22 +154,22 @@ export default function Collection({
     accountAddress?: string;
 }) {
     const data = progress?.epistemon
-        ?? createEpistemonData(accountAddress ?? "guest-etymon", 0);
+        ?? createEpistemonData(accountAddress ?? "guest-epistemon", 0);
 
     return (
         <div className="collection-page">
             <header className="collection-header">
-                <p className="collection-kicker">Etymon sanctuary · persistent learning state</p>
-                <h1 className="collection-title">See how verified practice evolves your Etymon.</h1>
+                <p className="collection-kicker">Epistemon sanctuary · persistent learning state</p>
+                <h1 className="collection-title">See how verified practice evolves your Epistemon.</h1>
                 <p className="collection-subtitle">
-                    Your Etymon reflects your builder practice. Verified lab results become Builder
+                    Your Epistemon reflects your builder practice. Verified lab results become Builder
                     Proofs and increase Builder Power. Evolution stages express stronger technical
                     capability and a more human-centred Web3 mindset.
                 </p>
             </header>
 
             <div className="collection-grid">
-                <EtymonCard data={data} progress={progress} />
+                <EpistemonCard data={data} progress={progress} />
             </div>
 
             <aside className="collection-contract-note">

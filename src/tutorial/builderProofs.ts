@@ -10,7 +10,7 @@ export type BuilderProofDefinition = {
  * Labs are the only course actions that create Builder Power.
  *
  * Keep this list aligned with curriculum lab lesson IDs. Concept lessons can be
- * marked understood, but they never evolve an Etymon without observable proof.
+ * marked understood, but they never evolve an Epistemon without observable proof.
  */
 export const BUILDER_PROOFS: readonly BuilderProofDefinition[] = [
     {
