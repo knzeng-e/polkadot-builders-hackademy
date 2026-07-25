@@ -67,14 +67,16 @@ export default function LessonView({
                     {completed && <span className="lesson-done-badge">✓ Completed</span>}
                 </div>
                 <h1 className="lesson-title">{lesson.title}</h1>
-                <div className="lesson-objective">
-                    <span>Outcome</span>
-                    <p>{lesson.objective}</p>
-                </div>
                 {module && (
-                    <div className="builder-principle">
-                        <span>Builder mindset</span>
-                        <p>{module.principle}</p>
+                    <div className="lesson-builder-lens" aria-label="Mission and technical outcome">
+                        <div className="lesson-builder-lens__mission">
+                            <span>Why we build</span>
+                            <p>{module.principle}</p>
+                        </div>
+                        <div className="lesson-builder-lens__technical">
+                            <span>What you will engineer</span>
+                            <p>{lesson.objective}</p>
+                        </div>
                     </div>
                 )}
             </header>
@@ -158,19 +160,29 @@ export default function LessonView({
             <nav className="lesson-nav">
                 {prev ? (
                     <button
-                        className="btn btn-ghost lesson-nav-btn"
+                        className="lesson-nav-card lesson-nav-card--prev"
                         onClick={() => onNavigate(prev.moduleId, prev.lessonId)}
+                        aria-label={`Previous lesson: ${prev.lesson.title}`}
                     >
-                        ← {prev.lesson.title}
+                        <span className="lesson-nav-direction" aria-hidden="true">Previous</span>
+                        <span className="lesson-nav-title">
+                            <span className="lesson-nav-arrow" aria-hidden="true">←</span>
+                            <span className="lesson-nav-label">{prev.lesson.title}</span>
+                        </span>
                     </button>
-                ) : <span />}
+                ) : <span className="lesson-nav-spacer" aria-hidden="true" />}
 
                 {next ? (
                     <button
-                        className="btn btn-primary lesson-nav-btn"
+                        className="lesson-nav-card lesson-nav-card--next"
                         onClick={() => onNavigate(next.moduleId, next.lessonId)}
+                        aria-label={`Next lesson: ${next.lesson.title}`}
                     >
-                        {next.lesson.title} →
+                        <span className="lesson-nav-direction" aria-hidden="true">Next</span>
+                        <span className="lesson-nav-title">
+                            <span className="lesson-nav-label">{next.lesson.title}</span>
+                            <span className="lesson-nav-arrow" aria-hidden="true">→</span>
+                        </span>
                     </button>
                 ) : (
                     <div className="lesson-finish">

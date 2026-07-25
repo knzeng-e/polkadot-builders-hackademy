@@ -85,7 +85,7 @@ export function markLessonComplete(
         completedLessons: [...progress.completedLessons, lessonId],
         lastLesson: lessonId,
     };
-    // Older progress records gain their account-derived Etymon without losing history.
+    // Older progress records gain their account-derived Epistemon without losing history.
     if (!next.epistemon && address) {
         next.epistemon = createEpistemonData(address, 0);
     }

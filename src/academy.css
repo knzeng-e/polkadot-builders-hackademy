@@ -323,6 +323,11 @@ summary:focus-visible {
   line-height: 1.65;
 }
 
+.academy-lede strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
 .academy-lede code {
   padding: 1px 5px;
   border-radius: 5px;
@@ -330,6 +335,45 @@ summary:focus-visible {
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.88em;
+}
+
+.academy-product-brief {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 760px;
+  margin-top: 22px;
+}
+
+.academy-product-brief div {
+  min-width: 0;
+  padding: 0 18px 0 16px;
+  border-left: 3px solid var(--accent);
+}
+
+.academy-product-brief dt {
+  margin-bottom: 7px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.academy-product-brief dd {
+  color: var(--text-body);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.academy-learning-note {
+  max-width: 680px;
+  margin-top: 18px;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
 }
 
 .academy-actions {
@@ -948,6 +992,227 @@ summary:focus-visible {
   line-height: 1.65;
 }
 
+.academy-summit {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.academy-summit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.8fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.academy-summit-feature,
+.academy-summit-playlist,
+.academy-summit-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-soft);
+}
+
+.academy-summit-feature {
+  overflow: hidden;
+}
+
+.academy-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #171717;
+}
+
+.academy-video-frame iframe,
+.academy-video-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.academy-video-frame iframe {
+  border: 0;
+}
+
+.academy-video-frame img {
+  object-fit: cover;
+  opacity: 0.88;
+  transform: scale(1.02);
+  transition: opacity 0.18s, transform 0.18s;
+}
+
+.academy-video-link {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+}
+
+.academy-video-link:hover img {
+  opacity: 0.74;
+  transform: scale(1.06);
+}
+
+.academy-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 74px;
+  height: 74px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+  color: #fff;
+  font-size: 25px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s, background 0.18s;
+}
+
+.academy-video-link:hover .academy-video-play {
+  background: var(--accent2);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.academy-video-platform {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  padding: 8px 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.68);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.academy-summit-feature-copy {
+  display: grid;
+  gap: 12px;
+  padding: 26px;
+}
+
+.academy-summit-feature-copy span,
+.academy-playlist-card span,
+.academy-summit-card span {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.academy-summit-feature-copy h3,
+.academy-summit-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.academy-summit-feature-copy h3 {
+  max-width: 720px;
+  font-size: clamp(28px, 3vw, 44px);
+}
+
+.academy-summit-feature-copy p,
+.academy-summit-card p {
+  margin: 0;
+  color: var(--text2);
+  line-height: 1.65;
+}
+
+.academy-summit-feature-copy p {
+  max-width: 760px;
+  font-size: 13px;
+}
+
+.academy-summit-feature-copy a,
+.academy-summit-playlist a,
+.academy-summit-card a {
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.academy-summit-feature-copy a:hover,
+.academy-summit-playlist a:hover,
+.academy-summit-card a:hover {
+  color: var(--accent);
+}
+
+.academy-summit-playlist {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.academy-playlist-card {
+  display: grid;
+  min-height: 300px;
+  gap: 14px;
+  align-content: end;
+  padding: 26px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 78% 12%, rgba(230, 0, 122, 0.22), transparent 32%),
+    linear-gradient(145deg, #1d1d24, #111);
+  color: #fff;
+}
+
+.academy-playlist-card strong {
+  max-width: 280px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 46px);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.academy-playlist-card p {
+  max-width: 320px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.academy-summit-playlist a {
+  padding: 0 2px 2px;
+}
+
+.academy-summit-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.academy-summit-card {
+  display: grid;
+  min-height: 250px;
+  gap: 12px;
+  align-content: start;
+  padding: 24px;
+}
+
+.academy-summit-card h3 {
+  font-size: 24px;
+}
+
+.academy-summit-card p {
+  font-size: 12px;
+}
+
+.academy-summit-card a {
+  align-self: end;
+  margin-top: auto;
+}
+
 .academy-paths {
   display: grid;
   grid-template-columns: minmax(260px, 0.85fr) repeat(2, minmax(280px, 1fr));
@@ -1211,10 +1476,10 @@ summary:focus-visible {
 }
 
 .epistemon-widget--stage-0 .epistemon-widget-avatar {
-  animation: etymon-breathe 3.4s ease-in-out infinite;
+  animation: epistemon-breathe 3.4s ease-in-out infinite;
 }
 
-@keyframes etymon-breathe {
+@keyframes epistemon-breathe {
   0%, 100% { transform: translateY(0) scale(1); }
   50% { transform: translateY(-2px) scale(1.035); }
 }
@@ -1392,32 +1657,6 @@ summary:focus-visible {
   font-weight: 800;
   letter-spacing: -0.06em;
   line-height: 0.98;
-}
-
-.lesson-objective {
-  display: grid;
-  grid-template-columns: 74px 1fr;
-  gap: 18px;
-  align-items: start;
-  max-width: 700px;
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-}
-
-.lesson-objective span {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.lesson-objective p {
-  color: var(--text-body);
-  font-size: 14px;
-  line-height: 1.6;
 }
 
 .lesson-concept {
@@ -1776,7 +2015,7 @@ summary:focus-visible {
     var(--surface);
 }
 
-.etymon-progress-track {
+.epistemon-progress-track {
   background: var(--surface2);
 }
 
@@ -1880,6 +2119,14 @@ summary:focus-visible {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .academy-summit-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .academy-summit-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .academy-paths {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1961,6 +2208,10 @@ summary:focus-visible {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .academy-summit-highlights {
+    grid-template-columns: 1fr;
+  }
+
   .academy-paths {
     padding: 10px 24px 90px;
   }
@@ -2023,6 +2274,10 @@ summary:focus-visible {
 
   .academy-lede {
     font-size: 15px;
+  }
+
+  .academy-product-brief {
+    grid-template-columns: 1fr;
   }
 
   .academy-actions,
@@ -2104,11 +2359,6 @@ summary:focus-visible {
 
   .lesson-title {
     font-size: 39px;
-  }
-
-  .lesson-objective {
-    grid-template-columns: 1fr;
-    gap: 8px;
   }
 
   .lesson-phase-line > span:last-child {

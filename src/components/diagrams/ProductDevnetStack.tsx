@@ -44,7 +44,7 @@ export default function ProductDevnetStack() {
 
                 <rect x="250" y="276" width="220" height="46" rx="12" className="d-box d-box--network" />
                 <text x="360" y="296" className="d-label d-label--network">People</text>
-                <text x="360" y="314" className="d-label d-label--sub">identity · personhood · CASH</text>
+                <text x="360" y="314" className="d-label d-label--sub">identity · personhood · aliases</text>
 
                 <rect x="472" y="276" width="220" height="46" rx="12" className="d-box d-box--network" />
                 <text x="582" y="296" className="d-label d-label--network">Bulletin</text>

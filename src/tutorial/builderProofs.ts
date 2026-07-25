@@ -10,7 +10,7 @@ export type BuilderProofDefinition = {
  * Labs are the only course actions that create Builder Power.
  *
  * Keep this list aligned with curriculum lab lesson IDs. Concept lessons can be
- * marked understood, but they never evolve an Etymon without observable proof.
+ * marked understood, but they never evolve an Epistemon without observable proof.
  */
 export const BUILDER_PROOFS: readonly BuilderProofDefinition[] = [
     {
@@ -43,8 +43,8 @@ export const BUILDER_PROOFS: readonly BuilderProofDefinition[] = [
     },
     {
         lessonId: "store-build-log",
-        title: "Bulletin persistence",
-        skill: "Store, reload and verify a Build Log document by CID.",
+        title: "Human Key persistence",
+        skill: "Store, reload and verify a Human Key manifest by CID.",
         mindset: "Portable evidence over platform dependence.",
         path: "core",
     },
@@ -57,16 +57,16 @@ export const BUILDER_PROOFS: readonly BuilderProofDefinition[] = [
     },
     {
         lessonId: "deploy-contract",
-        title: "Shared contract rule",
-        skill: "Publish and independently resolve one minimal contract invariant.",
+        title: "Care Circle rule",
+        skill: "Publish and independently resolve one minimal attestation invariant.",
         mindset: "Public rules with limited authority.",
         path: "core",
     },
     {
         lessonId: "contract-from-product",
-        title: "Contract read and signed write",
-        skill: "Separate permissionless reads from explicit signed writes.",
-        mindset: "Consent must remain visible in programmable systems.",
+        title: "Attestation read and write",
+        skill: "Separate public attestation reads from explicit signed verifier writes.",
+        mindset: "Care legitimacy must be verifiable without exposing medical details.",
         path: "hero",
     },
     {
@@ -75,6 +75,34 @@ export const BUILDER_PROOFS: readonly BuilderProofDefinition[] = [
         skill: "Verify the complete journey with a fresh person and release evidence.",
         mindset: "Products for humans and humanity.",
         path: "core",
+    },
+    {
+        lessonId: "presence-statement-store",
+        title: "Opt-in presence signal",
+        skill: "Publish expiring Care Circle presence through Statement Store.",
+        mindset: "Social features must start with consent.",
+        path: "hero",
+    },
+    {
+        lessonId: "help-request-stream",
+        title: "Attested care request",
+        skill: "Publish a minimal care request and attach a clinician legitimacy attestation.",
+        mindset: "Trust can increase without turning medical life into public data.",
+        path: "hero",
+    },
+    {
+        lessonId: "chat-call-boundary",
+        title: "Private care conversation",
+        skill: "Separate public care signals, private chat, optional calls and text fallback.",
+        mindset: "Live collaboration requires explicit consent and graceful degradation.",
+        path: "hero",
+    },
+    {
+        lessonId: "cash-tip-flow",
+        title: "Consentful CASH support",
+        skill: "Explain recipient, amount, reason and non-reputation before support approval.",
+        mindset: "Money can thank people, but it must not buy trust.",
+        path: "hero",
     },
 ] as const;
 

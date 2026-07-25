@@ -14,7 +14,7 @@ export type EpistemonStage = 0 | 1 | 2 | 3 | 4;
 
 // ─── Stage thresholds ──────────────────────────────────────────────
 export const STAGE_NAMES = [
-    "Dormant Etymon",
+    "Dormant Epistemon",
     "Builder Spark",
     "Trust Mapper",
     "Network Crafter",
@@ -75,7 +75,7 @@ export function deriveTraits(seed: number): EpistemonTraits {
 
 export function epistemonName(data: EpistemonData, _completedCount: number): string {
     const genSuffix = data.generation > 0 ? ` #${data.generation + 1}` : "";
-    return `Etymon${genSuffix}`;
+    return `Epistemon${genSuffix}`;
 }
 
 export function createEpistemonData(address: string, generation = 0): EpistemonData {
