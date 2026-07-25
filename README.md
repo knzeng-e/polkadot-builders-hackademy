@@ -146,6 +146,10 @@ hashes, CIDs for non-sensitive manifests, consent receipts and minimal public st
 See [docs/HUMANITY_CARE_COMMONS.md](docs/HUMANITY_CARE_COMMONS.md) for the product brief,
 attestation model and curriculum mapping.
 
+See [docs/ROADMAP.md](docs/ROADMAP.md) for the structured implementation backlog and
+the order in which the Hackademy should gain shared community, presence, help, CASH and
+attestation capabilities.
+
 ## Publish on the Products Devnet
 
 The academy teaches the official distribution path:

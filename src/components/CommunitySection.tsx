@@ -1,7 +1,11 @@
 import { useState, useEffect, useCallback, useId } from "react";
 import CommentCard from "./CommentCard.tsx";
 import CommentForm from "./CommentForm.tsx";
-import { loadComments } from "../tutorial/community.ts";
+import {
+    getCommunityIndexStatus,
+    loadCommunityComments,
+    type CommunityIndexStatus,
+} from "../tutorial/community.ts";
 import type { CommentEntry } from "../tutorial/types.ts";
 
 export default function CommunitySection({
@@ -13,6 +17,7 @@ export default function CommunitySection({
 }) {
     const [open, setOpen] = useState(false);
     const [comments, setComments] = useState<CommentEntry[]>([]);
+    const [indexStatus, setIndexStatus] = useState<CommunityIndexStatus>(getCommunityIndexStatus);
     const [loading, setLoading] = useState(false);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [showForm, setShowForm] = useState(false);
@@ -23,7 +28,8 @@ export default function CommunitySection({
         setLoading(true);
         setLoadError(null);
         try {
-            const entries = await loadComments(lessonId);
+            const { entries, status } = await loadCommunityComments(lessonId);
+            setIndexStatus(status);
             setComments(entries);
         } catch (error) {
             setLoadError(error instanceof Error ? error.message : "Discussion could not be loaded.");
@@ -48,7 +54,9 @@ export default function CommunitySection({
             >
                 <span className="community-toggle-icon" aria-hidden="true">💬</span>
                 <span className="community-toggle-label">Community</span>
-                <span className="community-preview-badge">Devnet preview</span>
+                <span className={`community-preview-badge ${indexStatus.shared ? "community-preview-badge--shared" : ""}`}>
+                    {indexStatus.shared ? "Shared index" : "Local recovery"}
+                </span>
                 {comments.length > 0 && (
                     <span className="community-count" aria-label={`${comments.length} contributions`}>
                         {comments.length}
@@ -60,12 +68,20 @@ export default function CommunitySection({
             {open && (
                 <div className="community-body" id={bodyId}>
                     <div className="community-context">
-                        <strong>Learn in public, without giving a platform custody of the conversation.</strong>
+                        <strong>{indexStatus.label}</strong>
                         <p>
-                            Contributions are stored as public, content-addressed bytes on Bulletin.
-                            During this preview, this device keeps the lesson index until the shared
-                            Community contract is activated.
+                            {indexStatus.description}
                         </p>
+                        {indexStatus.reason && (
+                            <div className="community-index-warning">
+                                {indexStatus.reason}
+                            </div>
+                        )}
+                        <ul className="community-data-boundaries">
+                            <li>Public: lesson ID, author account, category, CID pointer and timestamp.</li>
+                            <li>Public: the message body and resource URL stored at the Bulletin CID.</li>
+                            <li>Never post: secrets, seed phrases, medical details or private chat transcripts.</li>
+                        </ul>
                     </div>
 
                     {loadError ? (
@@ -121,6 +137,7 @@ export default function CommunitySection({
                                 <CommentForm
                                     lessonId={lessonId}
                                     authorAddress={account.address}
+                                    indexStatus={indexStatus}
                                     onPosted={() => { setShowForm(false); refresh(); }}
                                 />
                             )}

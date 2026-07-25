@@ -90,13 +90,18 @@ export interface TutorialProgress {
 
 // Community types
 export type CommentType = "question" | "tip" | "resource" | "correction" | "experience";
+export type CommunityIndexSource = "shared-contract" | "local-recovery";
+export type ModerationStatus = "visible" | "hidden" | "reported";
 
 export interface CommentContent {
+    schemaVersion?: 1;
     lessonId: string;
+    author?: string;
     text: string;
     type: CommentType;
     resources?: Array<{ title: string; url: string }>;
     timestamp: number;
+    visibility?: "public";
 }
 
 export interface CommentEntry {
@@ -106,5 +111,7 @@ export interface CommentEntry {
     type: CommentType;
     timestamp: number;
     upvotes: number;
+    source?: CommunityIndexSource;
+    moderationStatus?: ModerationStatus;
     content?: CommentContent;
 }

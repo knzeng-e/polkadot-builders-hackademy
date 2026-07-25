@@ -2282,6 +2282,11 @@ header.header--wide { padding: 10px 24px; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.community-preview-badge--shared {
+  border-color: color-mix(in srgb, var(--success) 38%, var(--border));
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+  color: var(--success);
+}
 .community-count {
   background: var(--accent);
   color: white;
@@ -2319,6 +2324,25 @@ header.header--wide { padding: 10px 24px; }
 .community-context p {
   color: var(--text2);
   font-size: 11px;
+  line-height: 1.55;
+}
+.community-index-warning {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--warning);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--warning) 9%, var(--surface));
+  color: var(--text-body);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.community-data-boundaries {
+  display: grid;
+  gap: 4px;
+  margin: 5px 0 0;
+  padding-left: 18px;
+  color: var(--text2);
+  font-size: 10px;
   line-height: 1.55;
 }
 
@@ -2404,6 +2428,20 @@ header.header--wide { padding: 10px 24px; }
 
 .comment-author { font-family: var(--font-mono); font-size: 11px; color: var(--text2); }
 .comment-time { font-family: var(--font-body); font-size: 11px; color: var(--text2); margin-left: auto; }
+.comment-source-badge {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 1px 6px;
+  color: var(--text2);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.comment-source-badge--shared-contract {
+  border-color: color-mix(in srgb, var(--success) 34%, var(--border));
+  color: var(--success);
+}
 
 .comment-text { font-family: var(--font-body); font-size: 13px; line-height: 1.65; color: var(--text); margin-bottom: 8px; }
 .comment-loading { color: var(--text2); font-style: italic; }
@@ -2434,6 +2472,12 @@ header.header--wide { padding: 10px 24px; }
   text-align: center;
 }
 .comment-upvote:hover { border-color: var(--accent); color: var(--accent); }
+.comment-upvote:disabled { cursor: progress; opacity: 0.65; }
+.comment-action-error {
+  margin-left: 8px;
+  color: var(--danger);
+  font-size: 10px;
+}
 
 /* Comment form */
 .comment-form {
@@ -2454,6 +2498,12 @@ header.header--wide { padding: 10px 24px; }
 .comment-form-intro span {
   color: var(--text2);
   font-size: 11px;
+  line-height: 1.5;
+}
+.comment-form-intro small {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
   line-height: 1.5;
 }
 

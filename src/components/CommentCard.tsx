@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { short } from "../utils.ts";
 import { upvoteComment } from "../tutorial/community.ts";
 import type { CommentEntry } from "../tutorial/types.ts";
@@ -25,14 +26,24 @@ export default function CommentCard({
 }: {
     entry: CommentEntry;
     lessonId: string;
-    onUpvoted: () => void;
+    onUpvoted: () => void | Promise<void>;
 }) {
     const meta = TYPE_META[entry.type];
     const content = entry.content;
+    const [voting, setVoting] = useState(false);
+    const [voteError, setVoteError] = useState<string | null>(null);
 
-    const handleUpvote = () => {
-        upvoteComment(lessonId, entry.index);
-        onUpvoted();
+    const handleUpvote = async () => {
+        setVoting(true);
+        setVoteError(null);
+        try {
+            await upvoteComment(lessonId, entry.index);
+            await onUpvoted();
+        } catch (error) {
+            setVoteError(error instanceof Error ? error.message : "Vote could not be recorded.");
+        } finally {
+            setVoting(false);
+        }
     };
 
     return (
@@ -43,6 +54,9 @@ export default function CommentCard({
                 </span>
                 <span className="comment-author">{short(entry.author)}</span>
                 <span className="comment-time">{timeAgo(entry.timestamp)}</span>
+                <span className={`comment-source-badge comment-source-badge--${entry.source ?? "local-recovery"}`}>
+                    {entry.source === "shared-contract" ? "shared" : "local"}
+                </span>
             </div>
 
             <div className="comment-text">
@@ -62,9 +76,10 @@ export default function CommentCard({
             )}
 
             <div className="comment-card-footer">
-                <button className="comment-upvote" onClick={handleUpvote}>
-                    ▲ {entry.upvotes > 0 ? entry.upvotes : ""}
+                <button className="comment-upvote" onClick={handleUpvote} disabled={voting}>
+                    {voting ? "…" : "▲"} {entry.upvotes > 0 ? entry.upvotes : ""}
                 </button>
+                {voteError && <span className="comment-action-error">{voteError}</span>}
             </div>
         </div>
     );
