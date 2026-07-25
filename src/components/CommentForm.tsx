@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { postComment } from "../tutorial/community.ts";
+import { postComment, type CommunityIndexStatus } from "../tutorial/community.ts";
 import type { CommentType } from "../tutorial/types.ts";
 import {
     BULLETIN_AUTHORIZATION_URL,
@@ -56,10 +56,12 @@ function describePostError(error: unknown): FormError {
 export default function CommentForm({
     lessonId,
     authorAddress,
+    indexStatus,
     onPosted,
 }: {
     lessonId: string;
     authorAddress: string;
+    indexStatus: CommunityIndexStatus;
     onPosted: () => void;
 }) {
     const [type, setType] = useState<CommentType>("tip");
@@ -110,7 +112,15 @@ export default function CommentForm({
         <div className="comment-form" aria-busy={posting}>
             <div className="comment-form-intro">
                 <strong>Contribute to this lesson</strong>
-                <span>Your message is public and content-addressed. Do not include secrets or personal data.</span>
+                <span>
+                    Your message is public and content-addressed. Do not include secrets,
+                    medical details or private support conversations.
+                </span>
+                <small>
+                    {indexStatus.shared
+                        ? "Flow: message body → Bulletin CID; lesson index → Community contract."
+                        : "Flow: message body → Bulletin CID; lesson index → local recovery cache until the Community contract is deployed."}
+                </small>
             </div>
 
             <div className="comment-form-type-row" role="group" aria-label="Contribution type">
@@ -205,7 +215,11 @@ export default function CommentForm({
             )}
 
             <div className="comment-form-footer">
-                <span className="comment-form-note">Stored as public bytes on Bulletin · Products Devnet</span>
+                <span className="comment-form-note">
+                    {indexStatus.shared
+                        ? "Public Bulletin bytes + shared Devnet index"
+                        : "Public Bulletin bytes + local index preview"}
+                </span>
                 <button
                     type="button"
                     className="btn btn-primary btn-sm"
