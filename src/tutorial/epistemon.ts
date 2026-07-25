@@ -1,4 +1,5 @@
 import type { EpistemonData } from "./types.ts";
+import { CORE_BUILDER_PROOF_TOTAL } from "./builderProofs.ts";
 
 // ─── Trait types ───────────────────────────────────────────────────
 export interface EpistemonTraits {
@@ -13,25 +14,35 @@ export type EpistemonStage = 0 | 1 | 2 | 3 | 4;
 
 // ─── Stage thresholds ──────────────────────────────────────────────
 export const STAGE_NAMES = [
-    "Dormant Seed",
-    "Curious Spark",
-    "Explorer",
-    "Architect",
-    "Enlightened",
+    "Dormant Etymon",
+    "Builder Spark",
+    "Trust Mapper",
+    "Network Crafter",
+    "Human-Centred Builder",
 ] as const;
 
-export const STAGE_THRESHOLDS = [0, 1, 4, 9, 15] as const;
+/**
+ * The final evolution lands on the eighth and final Core Build lab.
+ * The Hero Path can add mastery proofs without inventing an unreachable stage.
+ */
+export const STAGE_THRESHOLDS = [
+    0,
+    1,
+    3,
+    5,
+    CORE_BUILDER_PROOF_TOTAL,
+] as const;
 
 export const PALETTE_NAMES = [
     "Flame", "Bloom", "Wave", "Storm", "Shadow", "Dawn",
 ] as const;
 
 export function calcStage(completedCount: number): EpistemonStage {
-    if (completedCount === 0) return 0;
-    if (completedCount <= 3) return 1;
-    if (completedCount <= 8) return 2;
-    if (completedCount <= 14) return 3;
-    return 4;
+    if (completedCount >= STAGE_THRESHOLDS[4]) return 4;
+    if (completedCount >= STAGE_THRESHOLDS[3]) return 3;
+    if (completedCount >= STAGE_THRESHOLDS[2]) return 2;
+    if (completedCount >= STAGE_THRESHOLDS[1]) return 1;
+    return 0;
 }
 
 export function nextStageAt(stage: EpistemonStage): number | null {
@@ -62,13 +73,9 @@ export function deriveTraits(seed: number): EpistemonTraits {
     };
 }
 
-export function epistemonName(data: EpistemonData, completedCount: number): string {
-    const stage = calcStage(completedCount);
-    const traits = deriveTraits(data.traitSeed);
-    const colour = PALETTE_NAMES[traits.colorPalette];
-    const stageName = STAGE_NAMES[stage];
+export function epistemonName(data: EpistemonData, _completedCount: number): string {
     const genSuffix = data.generation > 0 ? ` #${data.generation + 1}` : "";
-    return `${colour} ${stageName}${genSuffix}`;
+    return `Etymon${genSuffix}`;
 }
 
 export function createEpistemonData(address: string, generation = 0): EpistemonData {

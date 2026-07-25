@@ -1,5 +1,5 @@
 {
-  "name": "rps-game",
+  "name": "product-builders-hackademy",
   "version": "0.1.0",
   "private": true,
   "license": "GPL-3.0-only",
@@ -10,20 +10,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@novasamatech/host-api": "^0.8.6",
-    "@novasamatech/host-api-wrapper": "^0.8.6",
-    "@parity/product-sdk-cloud-storage": "^0.6.6",
-    "@parity/product-sdk-host": "^0.8.0",
-    "@parity/product-sdk-signer": "^0.6.3",
+    "@parity/product-sdk": "^0.19.1",
+    "@parity/product-sdk-descriptors": "^0.8.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.0",
+    "@vitejs/plugin-react": "^6.0.4",
     "typescript": "^5.9.0",
-    "vite": "^7.0.0"
+    "vite": "^8.1.5"
   },
   "overrides": {
     "@polkadot-api/json-rpc-provider": "0.2.0"

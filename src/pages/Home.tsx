@@ -16,7 +16,7 @@ export default function Home({ account, onSolo, refreshKey }: {
                 <div className="home-modes">
                     <div className="mode-card" onClick={onSolo}>
                         <div className="mode-card-title">Solo</div>
-                        <div className="mode-card-desc">Best of 3 vs computer — results saved to network</div>
+                        <div className="mode-card-desc">Best of 3 vs computer. Results are saved to the network.</div>
                     </div>
                 </div>
             </div>

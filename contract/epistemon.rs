@@ -1,4 +1,4 @@
-/// Epistemon — on-chain evolving builder NFT for the Polkadot Product Builders Tutorial.
+/// Epistemon - on-chain evolving builder NFT for the Polkadot Product Builders Tutorial.
 ///
 /// Each account can own multiple Epistemon generations (one per full tutorial run).
 /// Traits are derived client-side from the stored seed; the contract stores only

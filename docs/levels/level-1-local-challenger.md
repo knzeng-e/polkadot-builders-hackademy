@@ -1,6 +1,6 @@
 ---
 quest: level-1
-title: Local Challenger — AI context
+title: Local Challenger - AI context
 ---
 
 # Context for Claude / AI pair
@@ -31,20 +31,20 @@ trash-talk, sound). Contract/chain changes are out of scope for this level.
 
 ## Runtime requirements
 
-- **A Polkadot host** — `dot.li` in a browser, or the Polkadot Desktop app
+- **A Polkadot host** - `dot.li` in a browser, or the Polkadot Desktop app
   (≥ 0.7.5). The host ships the host-api 0.8.x wire protocol the current SDK
   targets.
 - **Polkadot mobile (v2)** if signing on a paired phone.
 - Plain browser works for UI iteration via the `DevProvider` fallback (dev
-  accounts: Alice, Bob, …) — but host signing and deploy verification need
+  accounts: Alice, Bob, …) - but host signing and deploy verification need
   a Polkadot host (`dot.li` or the Polkadot Desktop app).
 
 ## Packages in play
 
 Use the **latest** published versions (do not pin):
 
-- `@parity/product-sdk-signer` — `SignerManager`, `HostProvider`, `DevProvider`
-- `@parity/product-sdk-host` — `isInsideContainerSync()`
+- `@parity/product-sdk-signer` - `SignerManager`, `HostProvider`, `DevProvider`
+- `@parity/product-sdk-host` - `isInsideContainerSync()`
 
 Do not import `@novasamatech/product-sdk` (frozen) or
 `@novasamatech/host-api-wrapper` (low-level layer the signer wraps) directly.
@@ -76,39 +76,39 @@ if (result.ok && result.value.length > 0) {
 
 // Everywhere else, read state (React: useSyncExternalStore via useSignerState()):
 const { status, accounts, selectedAccount, error } = signerManager.getState();
-selectedAccount?.address;       // SS58 — localStorage key, tx origin
-selectedAccount?.h160Address;   // 0x… H160 — contract keying (Level 3)
-selectedAccount?.getSigner();   // PolkadotSigner — txs (Levels 2-4)
+selectedAccount?.address;       // SS58 - localStorage key, tx origin
+selectedAccount?.h160Address;   // 0x… H160 - contract keying (Level 3)
+selectedAccount?.getSigner();   // PolkadotSigner - txs (Levels 2-4)
 ```
 
 The `productAccount` option makes `HostProvider` use the host's
 product-account flow (`getProductAccount`) and pin the `createTransaction`
-signing path internally — no manual signer wiring, no `signerType` to pass.
+signing path internally - no manual signer wiring, no `signerType` to pass.
 
 ## Common gotchas
 
 - **Host login only works inside a Polkadot host (`dot.li` or the Polkadot Desktop app).** In a plain
-  browser the app falls back to `DevProvider` dev accounts — fine for UI
+  browser the app falls back to `DevProvider` dev accounts - fine for UI
   modding, useless for verifying host signing.
 - **Keep `PRODUCT_ID` consistent.** It scopes the host product account and is
   reused by the Level 4 statement-store identity. When deploying to the
   developer's own domain, change it to `"<their-name>.dot"`.
 - **localStorage keys are per-account** (`rps-game:<ss58Address>`). Switching
   accounts swaps the profile.
-- **Don't prompt to add contracts/Bulletin** — that's Level 2 / Level 3.
+- **Don't prompt to add contracts/Bulletin** - that's Level 2 / Level 3.
 
 ## Ship checklist
 
 1. `npm run build` produces `dist/`
-2. Deploy: `pg deploy` from the terminal (the playground CLI — `pg` is the short
+2. Deploy: `pg deploy` from the terminal (the playground CLI - `pg` is the short
    alias for `playground`); in RevX, use its built-in `.dot` deploy if the
-   environment has it enabled — otherwise hand off to the playground CLI (`pg`)
+   environment has it enabled - otherwise hand off to the playground CLI (`pg`)
 3. Open `<name>.dot` inside a Polkadot host (`dot.li` in a browser, or Polkadot Desktop ≥ 0.7.5) to verify
 
 ## Do NOT
 
 - Don't reintroduce `@novasamatech/product-sdk` or import
-  `@novasamatech/host-api-wrapper` directly — the `@parity/product-sdk-*`
+  `@novasamatech/host-api-wrapper` directly - the `@parity/product-sdk-*`
   packages are the supported surface.
-- Don't build signers by hand or pass a `signerType` — `HostProvider` handles it.
-- Don't pin SDK versions — install `@latest`.
+- Don't build signers by hand or pass a `signerType` - `HostProvider` handles it.
+- Don't pin SDK versions - install `@latest`.

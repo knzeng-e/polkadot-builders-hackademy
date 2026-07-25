@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import EpistemonSVG from "./EpistemonSVG.tsx";
 import { deriveTraits, calcStage, STAGE_NAMES } from "../tutorial/epistemon.ts";
+import { CORE_BUILDER_PROOF_TOTAL } from "../tutorial/builderProofs.ts";
 import type { EpistemonStage } from "../tutorial/epistemon.ts";
 import type { EpistemonData } from "../tutorial/types.ts";
 
@@ -39,7 +40,11 @@ export default function EvolutionModal({ data, previousCount, newCount, onClose 
 
     const overlayRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
+        const previousFocus = document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
         overlayRef.current?.focus();
+        return () => previousFocus?.focus();
     }, []);
 
     return (
@@ -50,15 +55,25 @@ export default function EvolutionModal({ data, previousCount, newCount, onClose 
             onKeyDown={e => e.key === "Escape" && onClose()}
             onClick={e => e.target === overlayRef.current && onClose()}
         >
-            <div className="confetti-container">
+            <div className="confetti-container" aria-hidden="true">
                 {Array.from({ length: 22 }, (_, i) => <ConfettiPiece key={i} i={i} />)}
             </div>
 
-            <div className="evolution-modal">
+            <div
+                className="evolution-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="etymon-evolution-title"
+                aria-describedby="etymon-evolution-description"
+            >
+                <div className="evolution-power-burst" aria-hidden="true">+1</div>
                 <div className="evolution-modal-header">
-                    <div className="evolution-modal-title">Your Epistemon evolved!</div>
+                    <div className="evolution-kicker">Builder Proof verified · +1 Builder Power</div>
+                    <div className="evolution-modal-title" id="etymon-evolution-title">
+                        Etymon evolution unlocked
+                    </div>
                     <div className="evolution-modal-subtitle">
-                        A new stage of knowledge unlocked
+                        Your demonstrated practice changed your knowledge companion
                     </div>
                 </div>
 
@@ -70,23 +85,34 @@ export default function EvolutionModal({ data, previousCount, newCount, onClose 
 
                     <div className="evolution-arrow">→</div>
 
-                    <div className="evolution-stage evolution-stage--after">
+                    <div className="evolution-stage evolution-stage--after evolution-stage--mutating">
                         <EpistemonSVG traits={traits} stage={newStage} size={120} />
                         <span className="evolution-stage-label evolution-stage-label--new">
-                            ✦ {STAGE_NAMES[newStage]}
+                            {STAGE_NAMES[newStage]}
                         </span>
                     </div>
                 </div>
 
-                <div className="evolution-modal-desc">
-                    {newStage === 1 && "Your Epistemon hatched — curiosity takes form."}
-                    {newStage === 2 && "The Explorer emerges — you're building real things now."}
-                    {newStage === 3 && "An Architect rises — you understand the full stack."}
-                    {newStage === 4 && "Enlightened. You've mastered the Polkadot product stack."}
+                <div className="evolution-power-meter" aria-label={`${newCount} of ${CORE_BUILDER_PROOF_TOTAL} Core Builder Proofs`}>
+                    <span>Core Builder Proofs</span>
+                    <strong>{newCount}</strong>
+                    <span>/ {CORE_BUILDER_PROOF_TOTAL}</span>
                 </div>
 
+                <div className="evolution-modal-desc" id="etymon-evolution-description">
+                    {newStage === 1 && "You turned intention into your first observable result. Your Etymon has awakened."}
+                    {newStage === 2 && "You can now map user intent, honest interfaces and explicit consent to working behaviour."}
+                    {newStage === 3 && "You are producing evidence across network and content boundaries, not merely trusting a success message."}
+                    {newStage === 4 && "You completed the Core Builder Proof set: a human-tested Product, owned release and minimal shared rule."}
+                </div>
+
+                <p className="evolution-rule">
+                    Only a verified lab Builder Proof adds Builder Power. Concept lessons strengthen
+                    judgement, but never evolve your Etymon by themselves.
+                </p>
+
                 <button className="btn btn-primary" onClick={onClose}>
-                    Continue building →
+                    Continue the journey
                 </button>
             </div>
         </div>

@@ -14,9 +14,9 @@ One run, three legs (the single-app `playground deploy` command runs headless wh
 all of `--signer/--domain/--buildDir/--playground/--contracts` are specified):
 
 1. **Build** the Vite SPA → `dist/` (relative `base`, so it works from a Bulletin/IPFS gateway).
-2. **Host + bind** — upload `dist/` to Summit Bulletin and point DotNS
+2. **Host + bind** - upload `dist/` to Summit Bulletin and point DotNS
    `playground-tutorial.dot` at it (`setContenthash`).
-3. **Publish (moddable)** — write the app into the `@w3s/playground-registry` with
+3. **Publish (moddable)** - write the app into the `@w3s/playground-registry` with
    `repository = this repo` + the inlined README, so it appears in the Apps grid
    and `playground mod` can fetch the source.
 
@@ -26,18 +26,18 @@ all of `--signer/--domain/--buildDir/--playground/--contracts` are specified):
 |---|---|---|
 | `MNEMONIC` | the canonical PCF deployer **`5Fk8…`** mnemonic | It is **Bulletin-authorized** on Summit (uploads are feeless but authorization-gated), owns `playground-tutorial.dot`, and is the **playground-registry sudo** (so it may `publish`). The same account deploys `playground.dot` and the other PCF Summit apps. |
 
-`--signer dev --suri "$MNEMONIC"` signs everything with that account — no phone, no
+`--signer dev --suri "$MNEMONIC"` signs everything with that account - no phone, no
 `playground login`. (Bare `--signer dev` without `--suri` would fall back to a
 public dev mnemonic; the workflow always passes `--suri`.)
 
 ## Triggers
 
-- **`workflow_dispatch`** — run the **first (greenfield) deploy** this way so it can
+- **`workflow_dispatch`** - run the **first (greenfield) deploy** this way so it can
   be watched; it registers the DotNS name (~2 SUM, one-time) on top of the upload.
   The `publish` input (default `true`) can be turned off to host + bind only.
-- **`push` to `main`** (app-content paths only) — day-2 redeploys. Re-deploying a
+- **`push` to `main`** (app-content paths only) - day-2 redeploys. Re-deploying a
   name `5Fk8` already owns just updates the contenthash + republishes metadata
-  (an upsert) — it does **not** re-register, so it stays cheap.
+  (an upsert) - it does **not** re-register, so it stays cheap.
 
 ## Network / tooling notes
 
@@ -55,7 +55,7 @@ public dev mnemonic; the workflow always passes `--suri`.)
 
 ## Lifecycle / upkeep
 
-- The Bulletin upload **expires (~14 days)** like every Summit app upload — re-run
+- The Bulletin upload **expires (~14 days)** like every Summit app upload - re-run
   the workflow before it lapses. See the suite's `OPS_BULLETIN_RENEWAL_RUNBOOK`.
 - The Summit network is wiped at the event's closing ceremony; nothing here
   survives it.

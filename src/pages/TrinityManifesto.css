@@ -1,0 +1,333 @@
+.trinity-page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+/* ── Base card shell ── */
+.trinity-hero,
+.trinity-section,
+.trinity-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1e2353;
+  border-radius: 40px;
+  box-shadow: 0 3px 68px rgba(69, 42, 124, 0.12);
+}
+
+/* ── Hero ── */
+.trinity-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 40px;
+  margin-bottom: 22px;
+  /* Magenta gradient accent on hero */
+  background: linear-gradient(135deg, #1e2353 0%, rgba(236, 72, 189, 0.25) 100%);
+}
+
+.trinity-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 72, 189, 0.28), transparent 60%);
+  pointer-events: none;
+}
+
+.trinity-eyebrow {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--magenta, #ec48bd);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.trinity-hero h1,
+.trinity-section h2,
+.trinity-card h2 {
+  font-family: "Space Grotesk", sans-serif;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.trinity-hero h1 {
+  font-size: clamp(40px, 10vw, 88px);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.trinity-hero h1 span {
+  color: var(--magenta, #ec48bd);
+}
+
+.trinity-lede {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.55;
+}
+
+.trinity-hero p,
+.trinity-section p,
+.trinity-card p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #b9bbbe;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  margin: 0 0 16px;
+}
+
+.trinity-hero p:last-child,
+.trinity-section p:last-child,
+.trinity-card p:last-child {
+  margin-bottom: 0;
+}
+
+.trinity-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.trinity-grid {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.trinity-card {
+  padding: 28px;
+}
+
+.trinity-card-kicker {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--magenta, #ec48bd);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+/* ── Architecture map ── */
+.trinity-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.trinity-map-col {
+  display: grid;
+  gap: 10px;
+}
+
+.trinity-map-col span,
+.trinity-map-center {
+  border: 1px solid rgba(236, 72, 189, 0.3);
+  background: rgba(10, 13, 58, 0.6);
+  border-radius: 16px;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.trinity-map-center {
+  border-color: rgba(236, 72, 189, 0.7);
+  background: rgba(236, 72, 189, 0.15);
+  color: #ec48bd;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 24px 14px;
+  box-shadow: 0 0 40px rgba(236, 72, 189, 0.2);
+}
+
+/* ── Section ── */
+.trinity-section {
+  margin-top: 22px;
+  padding: 32px;
+}
+
+.trinity-section h2,
+.trinity-card h2 {
+  font-size: clamp(24px, 5vw, 44px);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+/* ── Goals pills ── */
+.trinity-goals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.trinity-goals li {
+  border: 1px solid rgba(236, 72, 189, 0.35);
+  background: rgba(236, 72, 189, 0.1);
+  border-radius: 9999px;
+  color: #f0b8e0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+}
+
+/* ── Superpowers grid ── */
+.trinity-superpowers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.trinity-power {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 13, 58, 0.5);
+  border-radius: 24px;
+  padding: 22px;
+}
+
+.trinity-power-name {
+  font-family: "Space Grotesk", sans-serif;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.trinity-power-label {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--magenta, #ec48bd);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.trinity-power p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ── Manifesto speech — Blurple band ── */
+.trinity-speech {
+  background: linear-gradient(135deg, #5865f2 0%, rgba(88, 101, 242, 0.7) 50%, #1e2353 100%);
+  border-color: rgba(88, 101, 242, 0.5);
+}
+
+.trinity-speech p {
+  color: #dbeafe;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ── Builder path ── */
+.trinity-path {
+  counter-reset: path;
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin-top: 18px;
+}
+
+.trinity-path li {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 13, 58, 0.4);
+  border-radius: 16px;
+  color: #b9bbbe;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  padding: 14px 16px 14px 56px;
+  position: relative;
+}
+
+.trinity-path li::before {
+  align-items: center;
+  background: rgba(88, 101, 242, 0.2);
+  border: 1px solid rgba(88, 101, 242, 0.5);
+  border-radius: 9999px;
+  color: #a5b4fc;
+  content: counter(path, decimal-leading-zero);
+  counter-increment: path;
+  display: flex;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  height: 28px;
+  justify-content: center;
+  left: 14px;
+  position: absolute;
+  top: 13px;
+  width: 28px;
+}
+
+/* ── Reality check — warning tint ── */
+.trinity-note {
+  border-color: rgba(254, 231, 92, 0.25);
+}
+
+/* ── Links ── */
+.trinity-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.trinity-links a {
+  border: 1px solid rgba(88, 101, 242, 0.4);
+  border-radius: 9999px;
+  color: #a5b4fc;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 14px;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.trinity-links a:hover {
+  border-color: var(--magenta, #ec48bd);
+  color: #f0b8e0;
+  background: rgba(236, 72, 189, 0.08);
+}
+
+@media (max-width: 760px) {
+  .trinity-page {
+    padding: 20px 14px 56px;
+  }
+
+  .trinity-hero,
+  .trinity-section,
+  .trinity-card {
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .trinity-map {
+    grid-template-columns: 1fr;
+  }
+
+  .trinity-superpowers {
+    grid-template-columns: 1fr;
+  }
+}

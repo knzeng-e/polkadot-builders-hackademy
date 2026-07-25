@@ -22,14 +22,18 @@ function TipBlock({ tip }: { tip: AiTip }) {
 
     return (
         <div className={`ai-tip ${meta.color}`}>
-            <div className="ai-tip-header" onClick={() => setExpanded(e => !e)}>
-                <div className="ai-tip-meta">
-                    <span className="ai-tip-icon">{meta.icon}</span>
+            <button
+                className="ai-tip-header"
+                onClick={() => setExpanded(e => !e)}
+                aria-expanded={expanded}
+            >
+                <span className="ai-tip-meta">
+                    <span className="ai-tip-icon" aria-hidden="true">{meta.icon}</span>
                     <span className={`ai-tip-badge ai-tip-badge--${tip.type}`}>{meta.label}</span>
                     <span className="ai-tip-title">{tip.title}</span>
-                </div>
-                <span className="ai-tip-toggle">{expanded ? "▲" : "▼"}</span>
-            </div>
+                </span>
+                <span className="ai-tip-toggle" aria-hidden="true">{expanded ? "▲" : "▼"}</span>
+            </button>
 
             {expanded && (
                 <div className="ai-tip-body">
@@ -52,24 +56,28 @@ export default function AiTipsCard({ tips }: { tips: AiTip[] }) {
 
     return (
         <div className="ai-tips-card">
-            <button className="ai-tips-header" onClick={() => setOpen(o => !o)}>
-                <div className="ai-tips-header-left">
-                    <span className="ai-tips-robot">🤖</span>
-                    <div>
-                        <div className="ai-tips-title">AI-Assisted Learning</div>
-                        <div className="ai-tips-subtitle">
-                            Use these prompts with Claude, ChatGPT, or any LLM — as a <em>tutor</em>, not a code generator.
-                        </div>
-                    </div>
-                </div>
-                <span className="ai-tips-toggle">{open ? "▲" : "▼"} {tips.length} prompts</span>
+            <button
+                className="ai-tips-header"
+                onClick={() => setOpen(o => !o)}
+                aria-expanded={open}
+            >
+                <span className="ai-tips-header-left">
+                    <span className="ai-tips-robot" aria-hidden="true">AI</span>
+                    <span>
+                        <span className="ai-tips-title">AI learning coach</span>
+                        <span className="ai-tips-subtitle">
+                            Use focused prompts to reason, review and debug before generating code.
+                        </span>
+                    </span>
+                </span>
+                <span className="ai-tips-toggle">{open ? "▲" : "▼"} {tips.length} {tips.length === 1 ? "prompt" : "prompts"}</span>
             </button>
 
             {open && (
                 <div className="ai-tips-body">
                     <div className="ai-tips-philosophy">
-                        <strong>Not vibe coding.</strong> Ask AI to explain concepts before generating code.
-                        Understanding what you ship is what makes you a builder, not a copy-paster.
+                        <strong>Keep the decision yours.</strong> Ask the model to expose assumptions,
+                        failure modes and trade-offs before it proposes an implementation.
                     </div>
                     <div className="ai-tips-list">
                         {tips.map((tip, i) => <TipBlock key={i} tip={tip} />)}

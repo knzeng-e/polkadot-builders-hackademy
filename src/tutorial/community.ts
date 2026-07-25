@@ -18,8 +18,9 @@ export async function uploadComment(content: CommentContent): Promise<string> {
 export async function fetchCommentContent(cid: string): Promise<CommentContent | null> {
     try {
         const client = await getStorageClient();
-        const bytes = await client.fetchBytes(cid);
-        return JSON.parse(new TextDecoder().decode(bytes)) as CommentContent;
+        const fetched = await client.fetchBytes(cid);
+        if (!fetched.ok) return null;
+        return JSON.parse(new TextDecoder().decode(fetched.value)) as CommentContent;
     } catch {
         return null;
     }

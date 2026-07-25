@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# setup.sh — prepare a fresh checkout of this tutorial for development.
+# setup.sh - prepare a fresh checkout of this tutorial for development.
 #
 #   1. installs npm dependencies (if missing)
 #   2. fetches the @parity/product-sdk skills into .claude/skills/ so AI
@@ -9,7 +9,7 @@
 #
 # The fetched @parity/product-sdk skills are DIRECTORIES under .claude/skills/ and
 # are NOT committed (gitignored, fetched fresh so they never go stale). The
-# tutorial's own hand-written guides — `00-overview.md` and `level-N-*.md` — live
+# tutorial's own hand-written guides - `00-overview.md` and `level-N-*.md` - live
 # separately in docs/levels/ and ARE committed, so this script never touches them.
 # It only ever creates/replaces the fetched subdirectories. Safe to re-run.
 # Pass --refresh to re-pull the skills even if they're already present.
@@ -30,7 +30,7 @@ SKILLS_DEST=".claude/skills"
 # --- 1. dependencies ---------------------------------------------------------
 if [ ! -d node_modules ]; then
   if ! command -v npm >/dev/null 2>&1; then
-    echo "    npm not found — install Node.js (>= 20) and re-run." >&2
+    echo "    npm not found - install Node.js (>= 20) and re-run." >&2
     exit 1
   fi
   echo "==> Installing npm dependencies..."
@@ -48,7 +48,7 @@ if [ -n "$(find "$SKILLS_DEST" -mindepth 1 -maxdepth 1 -type d 2>/dev/null || tr
 fi
 
 if ! command -v git >/dev/null 2>&1; then
-  echo "    git not found — skipping SDK skills fetch (the tutorial's own level guides in docs/levels/ are unaffected)." >&2
+  echo "    git not found - skipping SDK skills fetch (the tutorial's own level guides in docs/levels/ are unaffected)." >&2
   exit 0
 fi
 
@@ -58,13 +58,13 @@ trap 'rm -rf "$tmp"' EXIT
 
 if ! git clone --quiet --depth 1 --branch "$SKILLS_REF" \
       --filter=blob:none --sparse "$SKILLS_REPO" "$tmp" 2>/dev/null; then
-  echo "    Could not clone ${SKILLS_REPO}@${SKILLS_REF} (offline?) — skipping." >&2
+  echo "    Could not clone ${SKILLS_REPO}@${SKILLS_REF} (offline?) - skipping." >&2
   exit 0
 fi
 git -C "$tmp" sparse-checkout set "$SKILLS_SUBDIR" >/dev/null 2>&1
 
 if [ ! -d "$tmp/$SKILLS_SUBDIR" ]; then
-  echo "    No ${SKILLS_SUBDIR} found in the repo — skipping." >&2
+  echo "    No ${SKILLS_SUBDIR} found in the repo - skipping." >&2
   exit 0
 fi
 

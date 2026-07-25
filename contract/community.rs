@@ -1,7 +1,7 @@
-/// Community — per-lesson comment index for the Polkadot Product Builders Tutorial.
+/// Community - per-lesson comment index for the Polkadot Product Builders Tutorial.
 ///
 /// Comment content (text, resources) is stored on Bulletin Chain.
-/// This contract stores only the CID pointers, metadata, and upvote counts —
+/// This contract stores only the CID pointers, metadata, and upvote counts -
 /// acting as a permanent, queryable index.
 #[ink::contract]
 mod community {

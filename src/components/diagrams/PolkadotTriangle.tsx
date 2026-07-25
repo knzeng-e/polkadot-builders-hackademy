@@ -1,7 +1,7 @@
 export default function PolkadotTriangle() {
     return (
         <figure className="diagram">
-            <figcaption className="diagram-caption">The Polkadot Triangle — three host environments, one app</figcaption>
+            <figcaption className="diagram-caption">The Polkadot Triangle: three host environments, one app</figcaption>
             <svg viewBox="0 0 520 280" className="diagram-svg" aria-label="Polkadot Triangle architecture diagram">
                 {/* App at top */}
                 <rect x="160" y="12" width="200" height="52" rx="10" className="d-box d-box--app" />

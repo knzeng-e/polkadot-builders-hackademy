@@ -23,14 +23,21 @@ export default function Sidebar({
     })).filter(m => m.visibleLessons.length > 0);
 
     return (
-        <nav className="sidebar-nav">
+        <nav className="sidebar-nav" aria-label="Course phases">
+            <div className="sidebar-course-label">
+                <span>Product path</span>
+                <strong>{track === "fast" ? "Core Build" : "Hero Path"}</strong>
+            </div>
             {visibleModules.map(mod => {
                 const allDone = mod.visibleLessons.every(l => completed.has(l.id));
                 return (
                     <div key={mod.id} className="sidebar-module">
                         <div className={`sidebar-module-title ${allDone ? "sidebar-module-title--done" : ""}`}>
-                            <span>{mod.icon}</span>
-                            <span>{mod.title}</span>
+                            <span className="sidebar-module-number">{mod.number}</span>
+                            <span className="sidebar-module-copy">
+                                <small>{mod.kicker}</small>
+                                <span>{mod.title}</span>
+                            </span>
                             {allDone && <span className="sidebar-done-mark">✓</span>}
                         </div>
                         <ul className="sidebar-lessons">
@@ -42,6 +49,7 @@ export default function Sidebar({
                                         <button
                                             className={`sidebar-lesson ${isCurrent ? "sidebar-lesson--active" : ""} ${isDone ? "sidebar-lesson--done" : ""}`}
                                             onClick={() => onSelect(mod.id, lesson.id)}
+                                            aria-current={isCurrent ? "step" : undefined}
                                         >
                                             <span className="sidebar-lesson-icon">
                                                 {isDone ? "✓" : isCurrent ? "›" : "○"}

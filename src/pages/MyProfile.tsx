@@ -42,7 +42,7 @@ export default function MyProfile({ account, refreshKey }: {
                 <div className="profile-header">
                     <div className="profile-address">{short(account.address)}</div>
                 </div>
-                <div className="profile-empty">Loading game history...</div>
+                <div className="profile-empty">Loading game history…</div>
             </div>
         );
     }
@@ -64,7 +64,7 @@ export default function MyProfile({ account, refreshKey }: {
                 <div className="profile-header">
                     <div className="profile-address">{short(account.address)}</div>
                 </div>
-                <div className="profile-empty">No games yet — play your first match!</div>
+                <div className="profile-empty">No games yet. Play your first match!</div>
             </div>
         );
     }
@@ -110,7 +110,7 @@ export default function MyProfile({ account, refreshKey }: {
                         </div>
                     ))}
                     {data.games.length > 10 && (
-                        <div className="profile-more">...and {data.games.length - 10} more</div>
+                        <div className="profile-more">…and {data.games.length - 10} more</div>
                     )}
                 </div>
             )}

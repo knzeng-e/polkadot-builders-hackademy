@@ -1,7 +1,7 @@
 export default function SignerFlow() {
     return (
         <figure className="diagram">
-            <figcaption className="diagram-caption">SignerManager — your app never sees private keys</figcaption>
+            <figcaption className="diagram-caption">SignerManager: your app never sees private keys</figcaption>
             <svg viewBox="0 0 520 230" className="diagram-svg" aria-label="SignerManager architecture">
                 {/* Host */}
                 <rect x="10" y="10" width="160" height="70" rx="8" className="d-box d-box--host" />
@@ -37,7 +37,7 @@ export default function SignerFlow() {
                 {/* Network access note */}
                 <rect x="10" y="160" width="500" height="56" rx="8" className="d-box d-box--note" />
                 <text x="260" y="182" className="d-label">The host also gates network access</text>
-                <text x="260" y="200" className="d-label d-label--sub">Bulletin reads · Asset Hub writes · Statement Store — all routed via the host</text>
+                <text x="260" y="200" className="d-label d-label--sub">Bulletin reads · Asset Hub writes · Statement Store, all routed via the host</text>
                 <text x="260" y="216" className="d-label d-label--sub">Your app never opens a direct WebSocket</text>
 
                 <defs>

@@ -1,10 +1,12 @@
+import type { CSSProperties } from "react";
 import type { TutorialProgress } from "../tutorial/types.ts";
-import { findLesson, adjacentLessons } from "../tutorial/curriculum.tsx";
+import { findLesson, findModule, adjacentLessons, modules } from "../tutorial/curriculum.tsx";
 import CodeBlock from "./CodeBlock.tsx";
 import LabCard from "./LabCard.tsx";
 import AiTipsCard from "./AiTipsCard.tsx";
 import ResourceLinks from "./ResourceLinks.tsx";
 import CommunitySection from "./CommunitySection.tsx";
+import { findBuilderProof } from "../tutorial/builderProofs.ts";
 
 export default function LessonView({
     moduleId,
@@ -24,26 +26,57 @@ export default function LessonView({
     onOpenDemo: () => void;
 }) {
     const lesson = findLesson(moduleId, lessonId);
+    const module = findModule(moduleId);
     const { prev, next } = adjacentLessons(moduleId, lessonId, progress.track);
     const completed = progress.completedLessons.includes(lessonId);
+    const builderProof = findBuilderProof(lessonId);
 
     if (!lesson) {
         return <div className="empty">Lesson not found.</div>;
     }
 
     const trackLabel =
-        lesson.track === "both" ? "Fast + Deep" :
-        lesson.track === "fast" ? "Fast track" : "Deep dive";
+        lesson.track === "both" ? "Both paths" :
+        lesson.track === "fast" ? "Core Build" : "Hero Path";
+
+    const kindLabel = {
+        orient: "Orientation",
+        build: "Hands-on tutorial",
+        explain: "Explanation",
+        launch: "Release checkpoint",
+    }[lesson.kind];
+
+    const modulePosition = Math.max(0, modules.findIndex(item => item.id === moduleId));
 
     return (
         <article className="lesson-content">
             <header className="lesson-header">
+                {module && (
+                    <div className="lesson-phase-line">
+                        <span style={{ "--lesson-accent": module.accent } as CSSProperties}>
+                            Phase {module.number}
+                        </span>
+                        <span>{module.kicker}</span>
+                        <span>{modulePosition + 1} of {modules.length}</span>
+                    </div>
+                )}
                 <div className="lesson-meta">
+                    <span className={`lesson-kind lesson-kind--${lesson.kind}`}>{kindLabel}</span>
                     <span className="lesson-track-badge">{trackLabel}</span>
                     <span className="lesson-duration">{lesson.duration}</span>
                     {completed && <span className="lesson-done-badge">✓ Completed</span>}
                 </div>
                 <h1 className="lesson-title">{lesson.title}</h1>
+                <div className="lesson-objective">
+                    <span>Outcome</span>
+                    <p>{lesson.objective}</p>
+                </div>
+                {module && (
+                    <div className="builder-principle">
+                        <span>Builder mindset</span>
+                        <p>{module.principle}</p>
+                    </div>
+                )}
             </header>
 
             {/* Core concept */}
@@ -72,8 +105,8 @@ export default function LessonView({
                 <details className="deep-dive">
                     <summary className="deep-dive-summary">
                         <span className="deep-dive-icon">🌊</span>
-                        <span className="deep-dive-label">Deep dive</span>
-                        <span className="deep-dive-sub">Concepts, philosophy &amp; web3 stakes</span>
+                        <span className="deep-dive-label">Why this matters</span>
+                        <span className="deep-dive-sub">Architecture, trust and trade-offs</span>
                     </summary>
                     <div className="deep-dive-body">
                         {lesson.deepDive}
@@ -85,23 +118,26 @@ export default function LessonView({
             {lesson.lab && (
                 <LabCard
                     title={lesson.lab.title}
+                    purpose={lesson.lab.purpose}
                     file={lesson.lab.file}
+                    prerequisites={lesson.lab.prerequisites}
                     steps={lesson.lab.steps}
                     checkpoint={lesson.lab.checkpoint}
                     completed={completed}
                     onComplete={() => onMarkComplete(lessonId)}
-                    hasDemo={lesson.lab.demo === "rps-game"}
+                    demo={lesson.lab.demo}
                     onOpenDemo={onOpenDemo}
+                    proof={builderProof}
                 />
             )}
 
-            {/* Mark as read (no lab) */}
+            {/* Concept completion for lessons without a hands-on LAB */}
             {!lesson.lab && !completed && (
                 <button
                     className="btn btn-primary btn-sm lesson-read-btn"
                     onClick={() => onMarkComplete(lessonId)}
                 >
-                    ✓ Mark as read
+                    Mark concept understood
                 </button>
             )}
 
@@ -138,7 +174,7 @@ export default function LessonView({
                     </button>
                 ) : (
                     <div className="lesson-finish">
-                        Track complete — check your profile in playground.dot
+                        Final checkpoint reached. Verify the complete Product journey.
                     </div>
                 )}
             </nav>
