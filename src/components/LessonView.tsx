@@ -158,19 +158,29 @@ export default function LessonView({
             <nav className="lesson-nav">
                 {prev ? (
                     <button
-                        className="btn btn-ghost lesson-nav-btn"
+                        className="lesson-nav-card lesson-nav-card--prev"
                         onClick={() => onNavigate(prev.moduleId, prev.lessonId)}
+                        aria-label={`Previous lesson: ${prev.lesson.title}`}
                     >
-                        ← {prev.lesson.title}
+                        <span className="lesson-nav-direction" aria-hidden="true">Previous</span>
+                        <span className="lesson-nav-title">
+                            <span aria-hidden="true">←</span>
+                            {prev.lesson.title}
+                        </span>
                     </button>
-                ) : <span />}
+                ) : <span className="lesson-nav-spacer" aria-hidden="true" />}
 
                 {next ? (
                     <button
-                        className="btn btn-primary lesson-nav-btn"
+                        className="lesson-nav-card lesson-nav-card--next"
                         onClick={() => onNavigate(next.moduleId, next.lessonId)}
+                        aria-label={`Next lesson: ${next.lesson.title}`}
                     >
-                        {next.lesson.title} →
+                        <span className="lesson-nav-direction" aria-hidden="true">Next</span>
+                        <span className="lesson-nav-title">
+                            {next.lesson.title}
+                            <span aria-hidden="true">→</span>
+                        </span>
                     </button>
                 ) : (
                     <div className="lesson-finish">
