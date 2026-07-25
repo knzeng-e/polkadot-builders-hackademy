@@ -1,278 +1,343 @@
 import type React from "react";
-import { flatLessons } from "../tutorial/curriculum.tsx";
-import EpistemonSVG from "../components/EpistemonSVG.tsx";
-import { deriveTraits } from "../tutorial/epistemon.ts";
+import { flatLessons, modules } from "../tutorial/curriculum.tsx";
+import {
+    builderProofsForTrack,
+    CORE_BUILDER_PROOF_TOTAL,
+} from "../tutorial/builderProofs.ts";
 
-// Fixed hero Epistemon — always an egg (stage 0), deterministic traits
-const HERO_TRAITS = deriveTraits(42007);
-
-const PILLARS = [
-    {
-        icon: "⚡",
-        title: "Ship live apps",
-        body: "Every level ends with a real deploy to a permanent .dot address you own. No staging environments, no mock deployments. Your first deploy earns 100 XP on the Summit leaderboard.",
-        accent: "#ff6b35",
-    },
-    {
-        icon: "🧠",
-        title: "Understand the why",
-        body: "Optional deep dives into philosophy, web3 stakes, and the principles behind every technology. Nick Szabo. The DAO. Content-addressed permanence. Because builders who understand what they're shipping, ship better.",
-        accent: "#6c5ce7",
-    },
-    {
-        icon: "🤖",
-        title: "AI as tutor, not ghostwriter",
-        body: "Structured AI prompts in every lesson — designed to deepen understanding before touching code. Understand, then build. Not vibe coding.",
-        accent: "#00b894",
-    },
+const STACK = [
+    { label: "Host", detail: "accounts · permissions · signing", tone: "host" },
+    { label: "Product SDK", detail: "typed APIs · one product surface", tone: "sdk" },
+    { label: "Asset Hub", detail: "contracts · assets · .dot", tone: "asset" },
+    { label: "People", detail: "identity · personhood · CASH", tone: "people" },
+    { label: "Bulletin", detail: "bundles · persistent bytes", tone: "bulletin" },
 ] as const;
 
-const LEVELS = [
-    {
-        num: "01",
-        icon: "🎨",
-        title: "Mod it",
-        body: "Customise design and logic. Make it yours.",
-        tags: ["CSS variables", "TypeScript", "pg deploy"],
-    },
-    {
-        num: "02",
-        icon: "🗄️",
-        title: "Store it",
-        body: "Game results saved permanently — no server, no database.",
-        tags: ["Bulletin Chain", "CloudStorageClient", "CIDs"],
-    },
-    {
-        num: "03",
-        icon: "📜",
-        title: "Contract it",
-        body: "Deploy a shared leaderboard as a smart contract on Polkadot Hub.",
-        tags: ["ink! Rust", "Polkadot Hub", "ContractManager"],
-    },
-    {
-        num: "04",
-        icon: "🔗",
-        title: "Play it",
-        body: "Challenge another player. No server coordinating it.",
-        tags: ["Statement Store", "Commit-reveal", "P2P"],
-    },
+const LEARNING_LOOP = [
+    { number: "01", title: "Observe", body: "See the full user and network flow before touching code." },
+    { number: "02", title: "Build", body: "Add one capability to the same continuous capstone Product." },
+    { number: "03", title: "Verify", body: "Prove the result with a reload, a second account or an on-chain read." },
+    { number: "04", title: "Reflect", body: "Use a focused AI prompt to inspect trade-offs and failure modes." },
 ] as const;
 
-const EXTRAS = [
+const BUILDER_COVENANT = [
     {
-        icon: "🐣",
-        title: "Epistemon NFT",
-        body: "An on-chain builder entity that evolves through 5 stages as you learn — from dormant egg to Enlightened. Unique generative traits per address. Real ink! contract on Polkadot Hub.",
+        number: "01",
+        title: "Human agency first",
+        body: "Use decentralisation to increase a person’s freedom, privacy or ability to leave, not to decorate a feature list.",
     },
     {
-        icon: "💬",
-        title: "Community knowledge",
-        body: "Tips, questions, corrections — stored permanently on Bulletin Chain under every lesson. Peer learning baked into the platform, not bolted on.",
+        number: "02",
+        title: "Truth over trust",
+        body: "Turn important claims into evidence another person can verify. Name every remaining trust assumption.",
     },
     {
-        icon: "🔀",
-        title: "This tutorial is moddable",
-        body: "Fork it, change the curriculum, add modules, deploy your version. Every mod earns you XP. Open source at a new level — not just code you can read, but a product you can build on.",
+        number: "03",
+        title: "Minimum necessary power",
+        body: "Collect less, request consent at the moment of value, and never retain control the Product does not need.",
+    },
+    {
+        number: "04",
+        title: "Right to continue",
+        body: "Keep rules inspectable, source moddable and user-held assets recoverable so the Product can outlive its original team.",
     },
 ] as const;
 
 export default function Landing({
     onStart,
-    onOpenTrinity,
     onResume,
     lastLesson,
 }: {
     onStart: (track: "fast" | "deep") => void;
-    onOpenTrinity: () => void;
     onResume?: () => void;
     lastLesson?: string;
 }) {
-    const fastCount = flatLessons("fast").length;
-    const deepCount = flatLessons("deep").length;
+    const coreLessonCount = flatLessons("fast").length;
+    const heroLessonCount = flatLessons("deep").length;
+    const heroProofCount = builderProofsForTrack("deep").length;
 
     return (
-        <div className="lp">
-
-            {/* ── Hero ── */}
-            <section className="lp-hero">
-                <div className="lp-event-badge">
-                    <span className="lp-event-dot" />
-                    Web3 Summit · Berlin · June 2026
-                </div>
-
-                <div className="lp-hero-grid">
-                    <div className="lp-hero-text">
-                        <h1 className="lp-title">
-                            Build on Polkadot.<br />
-                            <span className="lp-title-accent">For real.</span>
-                        </h1>
-                        <p className="lp-subtitle">
-                            Not exercises. Not demos. A hands-on journey where every level ships
-                            a live app to a permanent <code>.dot</code> address you own — from
-                            your first mod to smart contracts and peer-to-peer multiplayer.
-                        </p>
-                        <div className="lp-pills">
-                            <span className="lp-pill lp-pill--orange">⚡ 15 min to first deploy</span>
-                            <span className="lp-pill lp-pill--purple">🧠 Philosophy + mechanics</span>
-                            <span className="lp-pill lp-pill--green">🤖 AI prompts in every lesson</span>
-                        </div>
-                        <div className="lp-hero-ctas">
-                            <button className="btn btn-primary lp-cta-primary" onClick={() => onStart("fast")}>
-                                Start fast track ⚡
-                            </button>
-                            <button className="btn btn-ghost lp-cta-secondary" onClick={() => onStart("deep")}>
-                                Deep dive 🔬
-                            </button>
-                            <button className="btn btn-ghost lp-cta-secondary" onClick={onOpenTrinity}>
-                                Wake up Neo · Trinity
-                            </button>
-                        </div>
-                        {onResume && lastLesson && (
-                            <button className="lp-resume-btn" onClick={onResume}>
-                                ↩ Continue where you left off
-                            </button>
-                        )}
+        <div className="academy">
+            <section className="academy-hero" aria-labelledby="academy-title">
+                <div className="academy-hero-copy">
+                    <div className="academy-status">
+                        <span className="academy-status-dot" aria-hidden="true" />
+                        Public developer preview
+                        <span className="academy-status-separator">·</span>
+                        Products Devnet
                     </div>
 
-                    <div className="lp-hero-visual">
-                        <div className="lp-epistemon-orbit">
-                            <div className="lp-orbit-ring lp-orbit-ring--1" />
-                            <div className="lp-orbit-ring lp-orbit-ring--2" />
-                            <div className="lp-orbit-ring lp-orbit-ring--3" />
-                            <div className="lp-epistemon-center">
-                                <EpistemonSVG traits={HERO_TRAITS} stage={0} size={120} />
-                            </div>
+                    <p className="academy-overline">Product Builders Hackademy</p>
+                    <h1 id="academy-title" className="academy-title">
+                        From zero to a live
+                        <span> Polkadot Product.</span>
+                    </h1>
+                    <p className="academy-lede">
+                        Build one useful Product, from account connection to a live{" "}
+                        <code>.dot</code> release. Each verified lab earns a Builder Proof, adds
+                        Builder Power and evolves your Etymon.
+                    </p>
+
+                    <div className="academy-actions">
+                        <button
+                            className="academy-button academy-button--primary"
+                            onClick={() => onStart("fast")}
+                        >
+                            Start the Core Build
+                            <span aria-hidden="true">↗</span>
+                        </button>
+                        <button
+                            className="academy-button academy-button--secondary"
+                            onClick={() => onStart("deep")}
+                        >
+                            Take the Hero Path
+                        </button>
+                    </div>
+
+                    {onResume && lastLesson && (
+                        <button className="academy-resume" onClick={onResume}>
+                            <span aria-hidden="true">↳</span>
+                            Continue from your last checkpoint
+                        </button>
+                    )}
+
+                    <dl className="academy-hero-facts">
+                        <div>
+                            <dt>Core Build</dt>
+                            <dd>~2.5 hours · {CORE_BUILDER_PROOF_TOTAL} Builder Proofs · {coreLessonCount} lessons</dd>
                         </div>
-                        <div className="lp-epistemon-caption">
-                            Your Epistemon awaits — complete lessons to evolve it
+                        <div>
+                            <dt>Hero Path</dt>
+                            <dd>~4 hours · {heroProofCount} Builder Proofs · {heroLessonCount} lessons</dd>
                         </div>
+                        <div>
+                            <dt>Finish line</dt>
+                            <dd>Final core Etymon evolution + a verified .dot Product</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div
+                    className="academy-hero-visual"
+                    role="img"
+                    aria-label="Build Log capstone connected to a host account, a Bulletin content identifier and a PolkaVM rule"
+                >
+                    <div className="academy-visual-grid" aria-hidden="true" />
+                    <div className="academy-product-card">
+                        <span className="academy-product-kicker">Your capstone</span>
+                        <strong>Build Log</strong>
+                        <p>A public record of what you are building, owned and endorsed by its users.</p>
+                        <div className="academy-product-url">
+                            <span className="academy-url-dot" />
+                            your-build-log.dot
+                        </div>
+                    </div>
+                    <div className="academy-signal academy-signal--one">
+                        <span>01</span> Host account
+                    </div>
+                    <div className="academy-signal academy-signal--two">
+                        <span>02</span> Bulletin CID
+                    </div>
+                    <div className="academy-signal academy-signal--three">
+                        <span>03</span> PolkaVM rule
+                    </div>
+                    <div className="academy-visual-caption">
+                        The capstone gains one verifiable capability in each phase.
                     </div>
                 </div>
             </section>
 
-            {/* ── Three pillars ── */}
-            <section className="lp-pillars">
-                {PILLARS.map((p, i) => (
-                    <div
-                        key={i}
-                        className="lp-pillar"
-                        style={{ "--pillar-accent": p.accent } as React.CSSProperties}
-                    >
-                        <div className="lp-pillar-icon">{p.icon}</div>
-                        <div className="lp-pillar-title">{p.title}</div>
-                        <div className="lp-pillar-body">{p.body}</div>
-                    </div>
-                ))}
+            <section className="academy-proof" aria-label="Course qualities">
+                <div>
+                    <strong>Source-checked</strong>
+                    <span>Official Devnet docs + Parity repositories</span>
+                </div>
+                <div>
+                    <strong>Outcome-led</strong>
+                    <span>Every phase ends with evidence, not “it compiled”</span>
+                </div>
+                <div>
+                    <strong>AI-guided</strong>
+                    <span>Prompts teach reasoning, debugging and trade-offs</span>
+                </div>
             </section>
 
-            {/* ── Build journey ── */}
-            <section className="lp-journey">
-                <div className="lp-section-eyebrow">The build journey</div>
-                <div className="lp-levels">
-                    {LEVELS.map((lvl, i) => (
-                        <div key={i} className="lp-level">
-                            <div className="lp-level-header">
-                                <span className="lp-level-num">{lvl.num}</span>
-                                <span className="lp-level-icon">{lvl.icon}</span>
+            <section className="academy-covenant" aria-labelledby="covenant-title">
+                <div className="academy-covenant-intro">
+                    <p className="academy-section-index">00 / BUILDER COVENANT</p>
+                    <h2 id="covenant-title">Build technology for humans, not humans for technology.</h2>
+                    <p>
+                        The Hackademy treats Web3 values as product requirements. At every phase, ask:
+                    </p>
+                    <ul className="academy-covenant-questions">
+                        <li>Who controls the data?</li>
+                        <li>Who can change the rules?</li>
+                        <li>What can another person verify?</li>
+                        <li>Can someone leave without losing what is theirs?</li>
+                    </ul>
+                    <a href="https://polkadot.com/philosophy" target="_blank" rel="noreferrer">
+                        Read Polkadot’s human-centric philosophy ↗
+                    </a>
+                </div>
+                <ol className="academy-covenant-grid">
+                    {BUILDER_COVENANT.map(item => (
+                        <li key={item.number}>
+                            <span>{item.number}</span>
+                            <strong>{item.title}</strong>
+                            <p>{item.body}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+            <section className="academy-section academy-journey" aria-labelledby="journey-title">
+                <div className="academy-section-heading">
+                    <div>
+                        <p className="academy-section-index">01 / THE JOURNEY</p>
+                        <h2 id="journey-title">Build one Product across eight phases.</h2>
+                    </div>
+                    <p>
+                        Each phase adds a capability to the same Build Log, so the architecture stays
+                        visible while the Product becomes more useful.
+                    </p>
+                </div>
+
+                <ol className="academy-phases">
+                    {modules.map((module, index) => (
+                        <li
+                            key={module.id}
+                            className="academy-phase"
+                            style={{ "--phase-accent": module.accent } as React.CSSProperties}
+                        >
+                            <div className="academy-phase-top">
+                                <span className="academy-phase-number">{module.number}</span>
+                                <span className="academy-phase-icon" aria-hidden="true">{module.icon}</span>
                             </div>
-                            <div className="lp-level-title">{lvl.title}</div>
-                            <div className="lp-level-body">{lvl.body}</div>
-                            <div className="lp-level-tags">
-                                {lvl.tags.map((t, j) => (
-                                    <span key={j} className="lp-tag">{t}</span>
-                                ))}
-                            </div>
+                            <p className="academy-phase-kicker">{module.kicker}</p>
+                            <h3>{module.title}</h3>
+                            <p>{module.outcome}</p>
+                            <span className="academy-phase-progress">
+                                {index === 0 ? "Start here" : `After phase ${String(index - 1).padStart(2, "0")}`}
+                            </span>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+            <section className="academy-section academy-stack" aria-labelledby="stack-title">
+                <div className="academy-section-heading academy-section-heading--light">
+                    <div>
+                        <p className="academy-section-index">02 / THE STACK</p>
+                        <h2 id="stack-title">Learn the platform as a product system.</h2>
+                    </div>
+                    <p>
+                        Each service appears when the capstone needs it.
+                    </p>
+                </div>
+
+                <div className="academy-stack-grid">
+                    {STACK.map((item, index) => (
+                        <div key={item.label} className={`academy-stack-card academy-stack-card--${item.tone}`}>
+                            <span>{String(index + 1).padStart(2, "0")}</span>
+                            <strong>{item.label}</strong>
+                            <p>{item.detail}</p>
                         </div>
+                    ))}
+                </div>
+
+                <div className="academy-stack-note">
+                    <span>Network invariant</span>
+                    Every CLI command targets <code>devnet</code> explicitly. Every deployed address is
+                    resolved from the environment and never pasted from another network.
+                </div>
+            </section>
+
+            <section className="academy-section academy-loop" aria-labelledby="loop-title">
+                <div className="academy-section-heading">
+                    <div>
+                        <p className="academy-section-index">03 / THE METHOD</p>
+                        <h2 id="loop-title">Build, verify and reflect.</h2>
+                    </div>
+                    <p>
+                        The curriculum separates hands-on tutorials from explanations and reference,
+                        while keeping the next action obvious.
+                    </p>
+                </div>
+
+                <div className="academy-loop-grid">
+                    {LEARNING_LOOP.map(item => (
+                        <article key={item.number} className="academy-loop-card">
+                            <span>{item.number}</span>
+                            <h3>{item.title}</h3>
+                            <p>{item.body}</p>
+                        </article>
                     ))}
                 </div>
             </section>
 
-            {/* ── Track selector ── */}
-            <section className="lp-tracks">
-                <div className="lp-section-eyebrow">Pick your track</div>
-                <div className="lp-track-cards">
-                    <div className="lp-track-card lp-track-fast" onClick={() => onStart("fast")}>
-                        <div className="lp-track-top">
-                            <span className="lp-track-icon">⚡</span>
-                            <div>
-                                <div className="lp-track-name">Fast track</div>
-                                <div className="lp-track-time">~15–30 min · {fastCount} lessons</div>
-                            </div>
-                        </div>
-                        <ul className="lp-track-list">
-                            <li>Mod the app, save to the network, deploy live</li>
-                            <li>Earn <strong>100 XP</strong> on your first deploy</li>
-                            <li>Get on the Summit leaderboard fast</li>
-                        </ul>
-                        <button
-                            className="btn btn-primary btn-full"
-                            onClick={e => { e.stopPropagation(); onStart("fast"); }}
-                        >
-                            Start fast track →
-                        </button>
-                    </div>
+            <section className="academy-paths" aria-labelledby="paths-title">
+                <div className="academy-paths-copy">
+                    <p className="academy-section-index">04 / CHOOSE YOUR DEPTH</p>
+                    <h2 id="paths-title">Choose your learning depth.</h2>
+                    <p>
+                        Start with the Core Build and switch to the Hero Path at any time. Progress is
+                        saved against the selected Product account.
+                    </p>
+                </div>
 
-                    <div className="lp-track-card lp-track-deep" onClick={() => onStart("deep")}>
-                        <div className="lp-track-top">
-                            <span className="lp-track-icon">🔬</span>
-                            <div>
-                                <div className="lp-track-name">Deep dive</div>
-                                <div className="lp-track-time">~60–90 min · {deepCount} lessons</div>
-                            </div>
-                        </div>
-                        <ul className="lp-track-list">
-                            <li>Full stack — accounts, storage, contracts, P2P</li>
-                            <li>Philosophy + web3 stakes in every lesson</li>
-                            <li>Structured AI prompts to deepen understanding</li>
-                        </ul>
-                        <button
-                            className="btn btn-ghost btn-full"
-                            onClick={e => { e.stopPropagation(); onStart("deep"); }}
-                        >
-                            Start deep dive →
-                        </button>
-                    </div>
+                <article className="academy-path-card academy-path-card--core">
+                    <span className="academy-path-label">Recommended first pass</span>
+                    <strong>Core Build</strong>
+                    <span className="academy-path-meta">
+                        ~2.5 hours · {CORE_BUILDER_PROOF_TOTAL} Builder Proofs
+                    </span>
+                    <ul>
+                        <li>One working capability per phase</li>
+                        <li>Copyable commands and recovery steps</li>
+                        <li>Evidence-based launch checklist</li>
+                    </ul>
+                    <button className="academy-path-cta" type="button" onClick={() => onStart("fast")}>
+                        Begin Core Build ↗
+                    </button>
+                </article>
 
-                    <div className="lp-track-card lp-track-deep" onClick={onOpenTrinity}>
-                        <div className="lp-track-top">
-                            <span className="lp-track-icon">🕳️</span>
-                            <div>
-                                <div className="lp-track-name">Trinity manifesto</div>
-                                <div className="lp-track-time">~12 min · philosophy + architecture</div>
-                            </div>
-                        </div>
-                        <ul className="lp-track-list">
-                            <li>Wake up Neo — why Web3 is agency, not wallets</li>
-                            <li>Understand Trinity as one API across products and surfaces</li>
-                            <li>Read Celerity, Levity, and Humanity as product superpowers</li>
-                        </ul>
-                        <button
-                            className="btn btn-ghost btn-full"
-                            onClick={e => { e.stopPropagation(); onOpenTrinity(); }}
-                        >
-                            Open Trinity →
-                        </button>
+                <article className="academy-path-card academy-path-card--hero">
+                    <span className="academy-path-label">Architecture + trade-offs</span>
+                    <strong>Hero Path</strong>
+                    <span className="academy-path-meta">
+                        ~4 hours · {heroProofCount} Builder Proofs · {heroLessonCount} lessons
+                    </span>
+                    <ul>
+                        <li>Privacy, trust and state-placement decisions</li>
+                        <li>Contract integration and failure semantics</li>
+                        <li>Identity, CASH and messaging horizons</li>
+                    </ul>
+                    <button className="academy-path-cta" type="button" onClick={() => onStart("deep")}>
+                        Take the Hero Path ↗
+                    </button>
+                </article>
+            </section>
+
+            <footer className="academy-footer">
+                <div>
+                    <span className="academy-footer-mark" aria-hidden="true">P</span>
+                    <div>
+                        <strong>Build products for people.</strong>
+                        <p>Polkadot Products Devnet · public developer preview</p>
                     </div>
                 </div>
-            </section>
-
-            {/* ── Platform extras ── */}
-            <section className="lp-extras">
-                {EXTRAS.map((e, i) => (
-                    <div key={i} className="lp-extra">
-                        <div className="lp-extra-icon">{e.icon}</div>
-                        <div className="lp-extra-title">{e.title}</div>
-                        <div className="lp-extra-body">{e.body}</div>
-                    </div>
-                ))}
-            </section>
-
-            {/* ── Event note ── */}
-            <div className="lp-event-note">
-                <strong>Closing ceremony note:</strong> The Summit network switches off at the end
-                of the event. Push your code to GitHub before then — your code persists, the
-                network data doesn't.
-            </div>
+                <nav aria-label="Official learning sources">
+                    <a href="https://docs.polkadotcommunity.foundation/" target="_blank" rel="noreferrer">
+                        Official docs ↗
+                    </a>
+                    <a href="https://github.com/paritytech/product-sdk" target="_blank" rel="noreferrer">
+                        Product SDK ↗
+                    </a>
+                    <a href="https://docs.polkadot.com/reference/polkadot-hub/" target="_blank" rel="noreferrer">
+                        Polkadot Hub ↗
+                    </a>
+                </nav>
+            </footer>
         </div>
     );
 }

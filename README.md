@@ -1,259 +1,200 @@
 # Product Builders Hackademy
 
-![Product Builders Hackademy cover](docs/assets/builders-hackademy-cover.png)
+A source-checked, interactive “zero to hero” course for building useful Products on the
+[Polkadot Products Devnet](https://docs.polkadotcommunity.foundation/).
+
+The course follows one continuous capstone, **Build Log**. Learners connect an account,
+read live network state, persist content, publish at a `.dot` name, add a PolkaVM rule,
+and finish with an evidence-based launch review.
 
 > [!WARNING]
-> Prototype / reference implementation / proof-of-concept. Not audited. Use at your own risk.
+> The Products Devnet is a public developer preview. Tokens have no real value, services
+> can change or reset, and this repository is a learning reference rather than audited
+> production software.
 
-An interactive, deployable tutorial for building Polkadot product apps — from zero to deployed in 15 minutes, or a full deep-dive through the complete stack. Built with the Polkadot Product SDK and deployed as a moddable app on playground.dot.
+## The learning journey
 
-> **Live at Web3 Summit, Berlin, June 2026.**
+| Phase | Capability | Observable result |
+| --- | --- | --- |
+| 00 · Enter the Devnet | Understand Product → host → network | A scoped Product promise and architecture map |
+| 01 · Boot your Product | Initialise the Product SDK in a host | A truthful loading, ready, and unsupported-host flow |
+| 02 · Connect a Human | Request and select a host account | Rejection, retry, and account switching all work |
+| 03 · Read the Network | Query typed Asset Hub state | Live Devnet evidence with recovery from failure |
+| 04 · Give it Memory | Store and fetch Build Log data | A CID-backed entry survives a reload |
+| 05 · Put it on the Map | Register a name and publish | The same verified bundle opens at a `.dot` name |
+| 06 · Make it Programmable | Deploy and call a contract | Two accounts observe the same shared rule |
+| 07 · Launch for People | Test the complete journey | A new tester reaches the outcome without verbal help |
 
----
+Two depths share the same finish line:
 
-## What is this?
+- **Core Build** — about 2.5 hours and 8 hands-on checkpoints.
+- **Hero Path** — about 4 hours and 16 lessons, including architecture, trust,
+  privacy, failure semantics, identity, personhood, CASH, and messaging horizons.
 
-This app teaches developers how to build **Polkadot product apps** — sandboxed single-page apps that run inside Polkadot hosts (Desktop, Mobile, Web) and connect to decentralised infrastructure without traditional servers.
+You can switch tracks without losing progress.
 
-A Rock Paper Scissors game is the running lab example, progressively extended across four levels:
-
-| Level | What you build | Tech |
-| ----- | -------------- | ---- |
-| 1 — Mod | Customise design and game logic | CSS variables, TypeScript |
-| 2 — Storage | Save game results permanently | Bulletin Chain, `CloudStorageClient` |
-| 3 — Contracts | Deploy a shared leaderboard | ink!, Polkadot Hub, `ContractManager` |
-| 4 — Multiplayer | Peer-to-peer gameplay, no server | Statement Store, commit-reveal |
-
-At the end of every level, you deploy live to a `.dot` address you own.
-
----
-
-## Two learning tracks
-
-**⚡ Fast track (~15–30 min):** Mod the app, save to the network, deploy live. Your first deploy earns 100 XP on the playground leaderboard.
-
-**🔬 Deep dive (~60–90 min):** The full Polkadot product stack — accounts, storage, contracts, multiplayer — with philosophy, web3 stakes, and AI-assisted learning prompts at every step.
-
----
-
-## AI-assisted learning
-
-Every lesson includes structured **AI prompts** designed to be used with Claude, ChatGPT, or any LLM as a tutor — not a code generator.
-
-| Type | Purpose |
-| ---- | ------- |
-| 💡 Understand | Grasp the concept before touching code |
-| 🔭 Explore | Examine trade-offs and the broader landscape |
-| 🔨 Build | Pair-program while understanding every line |
-| 🐛 Debug | Diagnose specific failure modes |
-
-**Not vibe coding.** Ask AI to explain concepts first, then build together with full understanding.
-
----
-
-## Epistemon — your evolving builder NFT
-
-Completing lessons evolves your **Epistemon** — a generative on-chain creature that grows as you learn. Named after *episteme* (Greek: knowledge).
-
-| Stage | Threshold | Form |
-| ----- | --------- | ---- |
-| 🥚 Dormant Seed | 0 lessons | Inert egg with a faint inner glow |
-| ✨ Curious Spark | 1–3 lessons | Hatched creature with wide eyes |
-| 🔧 Explorer | 4–8 lessons | Shaped body, floating tools |
-| 🏛️ Architect | 9–14 lessons | Complex form, pattern, aura rings |
-| 💎 Enlightened | 15+ or 2nd run | Crown, rainbow border, sparkles |
-
-Each Epistemon is **unique**: traits (colour palette, body shape, eye type, accessory) are derived from a deterministic hash of your address and generation number. Repeating the full tutorial mints a new generation with different traits, building a collection.
-
-Epistemon visuals and progression work from local state immediately. True on-chain ownership (tradeable NFT) unlocks when you deploy the `contract/epistemon.rs` ink! contract via `pg deploy`.
-
----
-
-## Community layer
-
-Every lesson has a **community discussion thread**. Share tips, ask questions, add resources, flag corrections — all stored permanently on Bulletin Chain.
-
-- **Post**: Comment content is uploaded as JSON to Bulletin Chain (permanent, content-addressed). The CID is indexed locally.
-- **Upvote**: Highlight the most useful contributions.
-- **Types**: question · tip · resource · correction · experience
-
-Permanent shared indexing activates when you deploy `contract/community.rs` via `pg deploy`. Until then, comments are stored per-device via Bulletin + localStorage.
-
----
-
-## Tech stack
-
-| Layer | Technology |
-| ----- | ---------- |
-| Frontend | React 19 + TypeScript + Vite |
-| Accounts | `@parity/product-sdk-signer` (SignerManager, HostProvider) |
-| Storage | `@parity/product-sdk-cloud-storage` (Bulletin Chain) |
-| Contracts | `@parity/product-sdk-contracts` (ink! / PVM on Polkadot Hub) |
-| Deployment | playground CLI (`pg deploy`) |
-| Network | Paseo Next v2 / Summit event network |
-
----
-
-## Getting started
+## Start here
 
 ### Prerequisites
 
-- [Polkadot Desktop](https://polkadot.com/download) — for account signing and Bulletin reads
-- playground CLI — `pg login` to sign in
-- Node.js 20+ or [Bun](https://bun.sh)
+- Node.js 22 or newer
+- npm or Bun
+- A supported Polkadot host for real accounts, signing, chain calls, and Bulletin reads
+- The Product deployment tools when you are ready to publish
 
-### Run locally
-
-```bash
-bun install     # or: npm install
-bun run dev     # opens at localhost:5173
-```
-
-Without Polkadot Desktop, the app uses dev accounts (Alice, Bob…) via `DevProvider`. For full functionality — Bulletin reads, signed transactions, Epistemon saves — open inside Polkadot Desktop.
-
-### Deploy the app
+Run the repository setup first:
 
 ```bash
-pg deploy
-# Domain: 9+ characters, ending in exactly 2 digits
-# e.g.: mybuilder01
+./setup.sh
+npm run dev
 ```
 
-Your first deploy earns **100 XP** on the playground leaderboard.
+Open the local URL shown by Vite. In a normal browser, the academy uses development
+accounts so the interface can be explored. Network-backed checkpoints need a supported
+host; the course explains that boundary instead of hiding it.
 
-### Deploy the contracts (optional — unlocks on-chain Epistemon + shared community index)
+Create a production bundle with:
 
 ```bash
-pg deploy
-# The CLI reads cdm.json and deploys all three contracts:
-#   contract/epistemon.rs  → on-chain NFT ownership
-#   contract/community.rs  → permanent shared comment index
-#   contract/leaderboard.rs → RPS leaderboard (Level 3 lab)
+npm run build
 ```
 
----
+## How each lesson works
 
-## Project structure
+Every lesson follows the same learning loop:
 
-```
+1. **Orient** — understand the user outcome and architecture boundary.
+2. **Inspect** — read a small, current API example and the relevant failure modes.
+3. **Build** — add one capability to the capstone.
+4. **Verify** — produce observable evidence, not only a successful compilation.
+5. **Explain** — record why the implementation is trustworthy enough for this stage.
+
+AI prompts are intentionally framed as a learning coach. They ask for assumptions,
+trade-offs, debugging hypotheses, and review criteria before code generation.
+
+## Technical model
+
+A Product is a static web application running inside a Polkadot host. The host owns the
+account and permission boundary; the frontend never handles seed phrases.
+
+The Devnet exposes three specialised chains:
+
+- **Asset Hub** — contracts, assets, balances, and `.dot` naming.
+- **People / Individuality** — usernames, identity, and personhood signals.
+- **Bulletin** — Product bundles and content-addressed application data.
+
+The application uses the current umbrella package and explicit Devnet configuration:
+
+| Layer | Implementation |
+| --- | --- |
+| UI | React 19, TypeScript, Vite 8 |
+| Product APIs | `@parity/product-sdk` subpath imports |
+| Typed metadata | `@parity/product-sdk-descriptors` |
+| Accounts | Host `SignerManager`; development provider outside the host |
+| Course state | Bulletin-backed JSON with a local CID pointer |
+| Contracts taught | Solidity-shaped ABI, PolkaVM, `pallet-revive`, CDM |
+| Publishing taught | `pad`, `dotns`, and explicit `--env devnet` |
+
+## Progress and the learning artefact
+
+Course progress is associated with the selected Product account. The progress JSON is
+uploaded to Bulletin and the latest CID is retained locally under
+`tutorial-progress:<address>`. The UI updates immediately; if persistence is unavailable,
+the current learning session remains usable and the next checkpoint can be retried.
+
+Completing lessons also evolves an **Epistemon**, a deterministic visual learning
+artefact. It is a progress signal, not a financial product, not marketed as an NFT, and
+has no monetary value.
+
+The Rock Paper Scissors screen remains available from the first lab as a small Product
+fixture to inspect account and persistence behaviour. It is no longer the curriculum’s
+subject.
+
+## Publish on the Products Devnet
+
+The academy teaches the official distribution path:
+
+1. Build the static bundle.
+2. Map and fund the required Devnet accounts.
+3. Authorise Bulletin storage.
+4. Register a `.dot` name with `dotns --env devnet`.
+5. Publish with `pad --env devnet`.
+6. Resolve the name and verify the returned content identifier.
+
+Contracts use CDM with the explicit `devnet` network. Consult the current guides before
+publishing because the Devnet is evolving:
+
+- [Developer quickstart](https://docs.polkadotcommunity.foundation/getting-started/developers/)
+- [Build and publish](https://docs.polkadotcommunity.foundation/guides/build-and-publish/)
+- [Register a `.dot` name](https://docs.polkadotcommunity.foundation/guides/register-a-dot-name/)
+- [Deploy contracts with CDM](https://docs.polkadotcommunity.foundation/guides/deploy-contracts-cdm/)
+
+This repository can also be handed to the Playground wrapper with `pg deploy`; `pg` and
+`playground` are aliases for the same tutorial CLI.
+
+## Project map
+
+```text
 src/
   tutorial/
-    curriculum.tsx     — all 17 lessons (modules, AI tips, resources, diagrams)
-    progress.ts        — save/load tutorial progress to Bulletin Chain
-    epistemon.ts       — trait derivation, stage calculation, name generation
-    community.ts       — post/load lesson comments (Bulletin + local index)
-    types.ts           — all types: Lesson, TutorialProgress, EpistemonData,
-                         CommentEntry, AiTip, Resource…
+    curriculum.tsx       Eight phases, sixteen Hero Path lessons
+    progress.ts          Load/save course progress
+    community.ts         Bulletin content plus the current local index
+    types.ts             Curriculum and progress contracts
   components/
-    TutorialShell.tsx  — layout: sidebar + lesson pane + progress toolbar + evolution modal
-    Sidebar.tsx        — module/lesson navigation tree with completion state
-    LessonView.tsx     — concept, diagram, code, lab, deep dive, AI tips, resources, community
-    EpistemonSVG.tsx   — generative SVG creature renderer (5 stages × 5 traits)
-    EpistemonWidget.tsx— 48px sidebar widget with stage name and progress to next evolution
-    EvolutionModal.tsx — full-screen level-up overlay with CSS confetti
-    CommunitySection.tsx — collapsible per-lesson comment thread
-    CommentCard.tsx    — single comment with type badge and upvote
-    CommentForm.tsx    — post form: type selector, text, optional resource URL
-    CodeBlock.tsx      — syntax-highlighted code with copy button
-    LabCard.tsx        — hands-on exercise with steps, verify, and mark-complete
-    AiTipsCard.tsx     — collapsible AI prompt suggestions
-    ResourceLinks.tsx  — typed external reading links
-    diagrams/          — inline SVG architecture diagrams
+    TutorialShell.tsx    Track switcher, progress, sidebar, lesson pane
+    LessonView.tsx       Concept, code, lab, AI coach, resources
+    LabCard.tsx          Hands-on steps and evidence checkpoint
+    diagrams/            Accessible architecture diagrams
   pages/
-    Landing.tsx        — track selection page with feature overview
-    Collection.tsx     — Epistemon collection gallery
-    SoloGame.tsx       — Rock Paper Scissors game (the lab demo)
-    MyProfile.tsx      — player profile and game history
-  utils.ts             — SignerManager, CloudStorageClient singleton, game helpers
-  App.tsx              — routing: landing → lesson → solo demo → collection
-  App.css              — all styles (CSS variables, dark theme, tutorial, Epistemon, community)
-contract/
-  epistemon.rs         — ink! NFT contract: mint, evolve, get_collection
-  community.rs         — ink! index contract: post, upvote, getComments, getContributions
-  leaderboard.rs       — ink! leaderboard: update (cid + points), get
-cdm.json               — contract deployment manifest for pg deploy
+    Landing.tsx          Journey and track selection
+    SoloGame.tsx         Small Product inspection fixture
+    Collection.tsx       Non-financial learning artefact view
+  academy.css            Editorial academy design and responsive states
+  utils.ts               Devnet signer, storage, and sample helpers
+  App.tsx                Application navigation and account context
+contract/                Existing experimental contract examples
+docs/levels/             Playground’s four-level host tutorial guides
 ```
 
----
+## Add or revise a lesson
 
-## Tutorial progress
+Lessons live in `src/tutorial/curriculum.tsx` and use the following contract:
 
-Progress is saved to **Bulletin Chain** using the same `CloudStorageClient` taught in Level 2. A CID pointer lives in `localStorage` per account (`tutorial-progress:<address>`). This is self-demonstrating: the mechanism that saves your progress is the one you're learning to build.
-
-The progress object also stores your Epistemon's **trait seed** — so your Epistemon's appearance is deterministic and survives across devices as long as progress is saved to Bulletin.
-
-Progress falls back to local state when no account is connected.
-
----
-
-## Epistemon traits
-
-Traits are derived from `djb2(address + ":" + generation)` — a deterministic hash:
-
-| Trait | Values | Effect |
-| ----- | ------ | ------ |
-| `colorPalette` | Flame / Bloom / Wave / Storm / Shadow / Dawn | Overall colour scheme |
-| `bodyType` | round / hexagonal / star / diamond / cloud | Body silhouette (stage 2+) |
-| `eyeType` | dots / stars / circles / diamonds / crescents / spirals | Eye appearance (stage 1+) |
-| `accessory` | none / wrench / code brackets / badge / book / circuit / lightning / infinity | Floating accessory (stage 2+) |
-| `pattern` | plain / spotted / striped / inner circle | Body texture (stage 2+) |
-
----
-
-## Adding lessons
-
-Each lesson is a TypeScript object in `src/tutorial/curriculum.tsx`:
-
-```ts
+```tsx
 {
-  id: "unique-lesson-id",
-  title: "Lesson Title",
-  duration: "~10 min",
-  track: "both",            // "fast" | "deep" | "both"
-  concept: <JSX />,         // plain-English explanation (2–3 paragraphs)
-  deepDive: <JSX />,        // philosophy, web3 stakes, deeper theory
-  diagram: <Component />,   // optional SVG from src/components/diagrams/
-  code: { snippet, filename, language },
+  id: "stable-lesson-id",
+  title: "A user-facing title",
+  duration: "18 min",
+  track: "both", // "both" | "fast" | "deep"
+  kind: "build", // "orient" | "build" | "explain" | "launch"
+  objective: "One observable learning outcome.",
+  concept: <p>Plain-language explanation.</p>,
+  diagram: <AccessibleDiagram />,
+  code: { language, filename, snippet },
+  deepDive: <p>Trust, architecture, or product trade-offs.</p>,
   lab: { title, file, steps, checkpoint, demo? },
-  aiTips: [
-    { type: "understand" | "explore" | "build" | "debug",
-      title, rationale, prompt }
-  ],
-  resources: [
-    { title, url, type: "docs" | "spec" | "article" | "repo" | "video",
-      description }
-  ],
+  aiTips: [{ type, title, rationale, prompt }],
+  resources: [{ title, url, type, description }],
 }
 ```
 
----
+Before adding content:
 
-## Modding this app
+- prefer official Devnet documentation and primary repositories;
+- use the current umbrella SDK imports;
+- make the environment explicit;
+- describe rejection, unavailable-host, and network-failure states;
+- end with evidence a learner can observe or reproduce.
 
-This tutorial is itself a moddable playground app. Fork it, add modules, translate it, replace RPS with a different example, or extend the Epistemon trait system with new evolution stages. When you deploy as moddable, you earn XP every time someone mods your version.
+## Sources of truth
 
----
-
-## Network reference
-
-| Resource | Value |
-| -------- | ----- |
-| Bulletin Next RPC | `wss://paseo-bulletin-next-rpc.polkadot.io` |
-| Asset Hub Next RPC | `wss://paseo-asset-hub-next-rpc.polkadot.io` |
-| IPFS gateway | `https://paseo-bulletin-next-ipfs.polkadot.io/ipfs/<cid>` |
-| CDM registry | `0xf62c2ece29cd8df2e10040ecfa5a894a5c5d9cb0` |
-| CloudStorage env | `"paseo"` (dev) / `"summit"` (event) |
-
----
-
-## Event note
-
-The Summit network switches off at the closing ceremony. Push your code to GitHub before then — your code persists, the network data doesn't.
-
----
+- [Products Devnet documentation](https://docs.polkadotcommunity.foundation/)
+- [Product SDK repository](https://github.com/paritytech/product-sdk)
+- [Polkadot application development docs](https://docs.polkadot.com/apps/)
+- [Polkadot Hub reference](https://docs.polkadot.com/reference/polkadot-hub/)
+- [Parity Technologies repositories](https://github.com/paritytech)
 
 ## License
 
 GPL-3.0-only — see [LICENSE](LICENSE).
-
-Built with the [Polkadot Product SDK](https://docs.polkadot.com/apps/) at Web3 Summit 2026.

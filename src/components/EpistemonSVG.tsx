@@ -154,7 +154,15 @@ function Accessory({ accessory, primary, secondary }: { accessory: number; prima
 }
 
 // ─── Pattern overlay ──────────────────────────────────────────────
-function PatternOverlay({ pattern, glow }: { pattern: number; glow: string }) {
+function PatternOverlay({
+    pattern,
+    glow,
+    clipId,
+}: {
+    pattern: number;
+    glow: string;
+    clipId: string;
+}) {
     switch (pattern) {
         case 0: return null;
         case 1: // spots
@@ -167,7 +175,7 @@ function PatternOverlay({ pattern, glow }: { pattern: number; glow: string }) {
             );
         case 2: // stripes
             return (
-                <g opacity="0.15" clipPath="url(#body-clip)">
+                <g opacity="0.15" clipPath={`url(#${clipId})`}>
                     <line x1="26" y1="40" x2="74" y2="70" stroke="white" strokeWidth="5" />
                     <line x1="26" y1="50" x2="74" y2="80" stroke="white" strokeWidth="5" />
                     <line x1="26" y1="30" x2="74" y2="60" stroke="white" strokeWidth="5" />
@@ -225,12 +233,20 @@ export default function EpistemonSVG({
     const pal = PALETTES[traits.colorPalette];
     const gradId = `ep-grad-${uid}`;
     const glowId = `ep-glow-${uid}`;
+    const bodyClipId = `body-clip-${uid}`;
 
     // Glow radius grows with stage
     const glowR = [0, 28, 34, 40, 48][stage];
 
     return (
-        <svg viewBox="0 0 100 100" width={size} height={size} style={{ overflow: "visible" }}>
+        <svg
+            viewBox="0 0 100 100"
+            width={size}
+            height={size}
+            style={{ overflow: "visible" }}
+            aria-hidden="true"
+            focusable="false"
+        >
             <defs>
                 <radialGradient id={gradId} cx="38%" cy="32%" r="68%">
                     <stop offset="0%" stopColor={pal.secondary} />
@@ -294,7 +310,7 @@ export default function EpistemonSVG({
             {stage >= 1 && (
                 <g filter={stage >= 3 ? `url(#${glowId})` : undefined}>
                     {/* Pattern overlay clip */}
-                    <clipPath id={`body-clip-${uid}`}>
+                    <clipPath id={bodyClipId}>
                         <circle cx="50" cy="55" r="24" />
                     </clipPath>
 
@@ -312,7 +328,11 @@ export default function EpistemonSVG({
 
                     {/* Pattern (stage 2+) */}
                     {stage >= 2 && (
-                        <PatternOverlay pattern={traits.pattern} glow={pal.glow} />
+                        <PatternOverlay
+                            pattern={traits.pattern}
+                            glow={pal.glow}
+                            clipId={bodyClipId}
+                        />
                     )}
 
                     {/* Eyes */}

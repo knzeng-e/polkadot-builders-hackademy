@@ -2,7 +2,7 @@
   "schema_version": 1,
   "track_id": "rock-paper-scissors",
   "title": "Rock Paper Scissors",
-  "description": "Progress from a local rock-paper-scissors game to a full on-chain product with leaderboard and multiplayer. Each quest unlocks a new layer of the Polkadot stack. You stay on `main` the whole time — each level builds on top of the previous one in the same working tree.",
+  "description": "Progress from a local rock-paper-scissors game to a full on-chain product with leaderboard and multiplayer. Each quest unlocks a new layer of the Polkadot stack. You stay on `main` the whole time - each level builds on top of the previous one in the same working tree.",
   "quests": [
     {
       "id": "level-1",

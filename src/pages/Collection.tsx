@@ -1,86 +1,184 @@
 import EpistemonSVG from "../components/EpistemonSVG.tsx";
-import { deriveTraits, calcStage, epistemonName, STAGE_NAMES, PALETTE_NAMES } from "../tutorial/epistemon.ts";
-import type { EpistemonData } from "../tutorial/types.ts";
+import {
+    createEpistemonData,
+    deriveTraits,
+    calcStage,
+    epistemonName,
+    nextStageAt,
+    PALETTE_NAMES,
+    STAGE_NAMES,
+} from "../tutorial/epistemon.ts";
+import {
+    builderProofsForTrack,
+    countBuilderProofs,
+    countCoreBuilderProofs,
+    CORE_BUILDER_PROOF_TOTAL,
+} from "../tutorial/builderProofs.ts";
+import type { EpistemonData, TutorialProgress } from "../tutorial/types.ts";
 
-function EpistemonCard({
+function EtymonCard({
     data,
-    completedCount,
-    isCurrent,
+    progress,
 }: {
     data: EpistemonData;
-    completedCount: number;
-    isCurrent: boolean;
+    progress: TutorialProgress | null;
 }) {
+    const completedLessons = progress?.completedLessons ?? [];
+    const track = progress?.track ?? "fast";
+    const completed = new Set(completedLessons);
+    const proofCount = countBuilderProofs(completedLessons);
+    const corePower = countCoreBuilderProofs(completedLessons);
+    const stage = calcStage(corePower);
+    const nextAt = nextStageAt(stage);
+    const toNext = nextAt === null ? 0 : Math.max(0, nextAt - corePower);
     const traits = deriveTraits(data.traitSeed);
-    const stage = calcStage(completedCount);
-    const name = epistemonName(data, completedCount);
+    const proofDefinitions = builderProofsForTrack(track);
+    const bonusPower = Math.max(0, proofCount - corePower);
+    const progressPercent = Math.round((corePower / CORE_BUILDER_PROOF_TOTAL) * 100);
 
     return (
-        <div className={`epistemon-card ${isCurrent ? "epistemon-card--current" : ""}`}>
-            {isCurrent && <div className="epistemon-card-badge">Active</div>}
-            <div className="epistemon-card-svg">
-                <EpistemonSVG traits={traits} stage={stage} size={120} />
+        <article className={`epistemon-card epistemon-card--current epistemon-card--stage-${stage}`}>
+            <div className="epistemon-card-badge">Knowledge companion</div>
+
+            <div className="epistemon-card-hero">
+                <div className="epistemon-card-svg" aria-hidden="true">
+                    <span className="etymon-orbit" />
+                    <EpistemonSVG traits={traits} stage={stage} size={176} />
+                </div>
+
+                <div className="epistemon-card-identity">
+                    <p className="etymon-eyebrow">Your evolving Etymon</p>
+                    <h2 className="epistemon-card-name">{epistemonName(data, proofCount)}</h2>
+                    <p className="epistemon-card-stage">{STAGE_NAMES[stage]}</p>
+                    <p className="etymon-definition">
+                        It does not grow because you clicked “next”. It evolves when a lab leaves
+                        evidence of technical skill and human-centred judgement.
+                    </p>
+
+                    <div className="builder-power" aria-label={`${proofCount} Builder Power`}>
+                        <span className="builder-power-icon" aria-hidden="true">⚡</span>
+                        <div>
+                            <span>Builder Power</span>
+                            <strong>{proofCount}</strong>
+                        </div>
+                        {bonusPower > 0 && (
+                            <span className="builder-power-bonus">Hero mastery: +{bonusPower}</span>
+                        )}
+                    </div>
+
+                    <div className="etymon-progress">
+                        <div className="etymon-progress-label">
+                            <span>Core evolution path</span>
+                            <strong>{corePower}/{CORE_BUILDER_PROOF_TOTAL}</strong>
+                        </div>
+                        <div
+                            className="etymon-progress-track"
+                            role="progressbar"
+                            aria-label="Core Etymon evolution progress"
+                            aria-valuemin={0}
+                            aria-valuemax={CORE_BUILDER_PROOF_TOTAL}
+                            aria-valuenow={corePower}
+                        >
+                            <span style={{ width: `${progressPercent}%` }} />
+                        </div>
+                    </div>
+
+                    <p className="etymon-next-mutation">
+                        {nextAt === null
+                            ? "All core evolutions unlocked. Hero Builder Proofs now deepen mastery."
+                            : `${toNext} verified Builder Proof${toNext === 1 ? "" : "s"} until ${STAGE_NAMES[stage + 1]}.`}
+                    </p>
+
+                    <div className="epistemon-card-traits">
+                        <span className="epistemon-trait">Visual affinity · {PALETTE_NAMES[traits.colorPalette]}</span>
+                        <span className="epistemon-trait">Appearance generated from your selected account</span>
+                    </div>
+                </div>
             </div>
-            <div className="epistemon-card-name">{name}</div>
-            <div className="epistemon-card-stage">{STAGE_NAMES[stage]}</div>
-            <div className="epistemon-card-traits">
-                <span className="epistemon-trait">{PALETTE_NAMES[traits.colorPalette]}</span>
-                <span className="epistemon-trait">Gen {data.generation + 1}</span>
-                <span className="epistemon-trait">{completedCount} lessons</span>
-            </div>
-        </div>
+
+            <section className="builder-proof-ledger" aria-labelledby="builder-proof-title">
+                <div className="builder-proof-ledger-header">
+                    <div>
+                        <p>Proofs that power evolution</p>
+                        <h3 id="builder-proof-title">Builder Proofs</h3>
+                    </div>
+                    <span>{proofCount} collected</span>
+                </div>
+                <p className="builder-proof-explainer">
+                    Each Builder Proof points to evidence you checked:
+                </p>
+                <ul className="builder-proof-evidence-types">
+                    <li>UI state</li>
+                    <li>Command output</li>
+                    <li>CID or address</li>
+                    <li>Contract state</li>
+                    <li>Live URL</li>
+                </ul>
+                <p className="builder-proof-explainer">
+                    Understanding matters. Demonstrated practice is what becomes Builder Power.
+                </p>
+
+                <ol className="proof-item-list">
+                    {proofDefinitions.map((proof, index) => {
+                        const isDone = completed.has(proof.lessonId);
+                        return (
+                            <li
+                                key={proof.lessonId}
+                                className={isDone ? "proof-item proof-item--done" : "proof-item"}
+                            >
+                                <span className="proof-item-status" aria-hidden="true">
+                                    {isDone ? "✓" : String(index + 1).padStart(2, "0")}
+                                </span>
+                                <div className="proof-item-copy">
+                                    <strong>{proof.title}</strong>
+                                    <p>{proof.skill}</p>
+                                    <small>{proof.mindset}</small>
+                                </div>
+                                <span className="proof-item-power">
+                                    {isDone ? "+1 Builder Power" : "not yet"}
+                                </span>
+                            </li>
+                        );
+                    })}
+                </ol>
+            </section>
+        </article>
     );
 }
 
 export default function Collection({
-    currentData,
-    completedCount,
+    progress,
+    accountAddress,
 }: {
-    currentData: EpistemonData | undefined;
-    completedCount: number;
+    progress: TutorialProgress | null;
+    accountAddress?: string;
 }) {
-    if (!currentData) {
-        return (
-            <div className="collection-empty">
-                <div className="collection-empty-egg">🥚</div>
-                <h2>No Epistemon yet</h2>
-                <p>Complete your first lesson to hatch your first Epistemon.</p>
-            </div>
-        );
-    }
-
-    // In the future this would load all generations from the contract.
-    // For now, show the current one.
-    const allGenerations: Array<{ data: EpistemonData; count: number }> = [
-        { data: currentData, count: completedCount },
-    ];
+    const data = progress?.epistemon
+        ?? createEpistemonData(accountAddress ?? "guest-etymon", 0);
 
     return (
         <div className="collection-page">
-            <div className="collection-header">
-                <h1 className="collection-title">Your Epistemon</h1>
+            <header className="collection-header">
+                <p className="collection-kicker">Etymon sanctuary · persistent learning state</p>
+                <h1 className="collection-title">See how verified practice evolves your Etymon.</h1>
                 <p className="collection-subtitle">
-                    Epistemons evolve as you learn. Each run of the tutorial mints a new generation with unique traits.
-                    On-chain ownership via ink! contract unlocks tradability across Polkadot.
+                    Your Etymon reflects your builder practice. Verified lab results become Builder
+                    Proofs and increase Builder Power. Evolution stages express stronger technical
+                    capability and a more human-centred Web3 mindset.
                 </p>
-            </div>
+            </header>
 
             <div className="collection-grid">
-                {allGenerations.map(({ data, count }, i) => (
-                    <EpistemonCard
-                        key={i}
-                        data={data}
-                        completedCount={count}
-                        isCurrent={i === allGenerations.length - 1}
-                    />
-                ))}
+                <EtymonCard data={data} progress={progress} />
             </div>
 
-            <div className="collection-contract-note">
-                <strong>On-chain ownership:</strong> Deploy the Epistemon ink! contract to register your
-                Epistemon on Polkadot Hub — making it a true NFT, tradeable and composable.
-                Run <code>pg deploy</code> with the included <code>cdm.json</code>.
-            </div>
+            <aside className="collection-contract-note">
+                <strong>What this record represents</strong>
+                <span>
+                    This is a learning record anchored to your course progress, not an NFT, financial
+                    asset or public credential. Its value is the evidence and judgement you can reproduce.
+                </span>
+            </aside>
         </div>
     );
 }

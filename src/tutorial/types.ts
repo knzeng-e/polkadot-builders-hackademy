@@ -24,12 +24,27 @@ export interface CodeExample {
     language?: string;
 }
 
+export interface LabStep {
+    where: string;
+    action: ReactNode;
+    expected?: ReactNode;
+}
+
+export interface LabDemo {
+    id: "rps-game";
+    label: string;
+    purpose: ReactNode;
+    observe: ReactNode[];
+}
+
 export interface Lab {
     title: string;
+    purpose: ReactNode;
     file?: string;
-    steps: ReactNode[];
+    prerequisites?: ReactNode[];
+    steps: LabStep[];
     checkpoint: string;
-    demo?: "rps-game";
+    demo?: LabDemo;
 }
 
 export interface Lesson {
@@ -37,6 +52,8 @@ export interface Lesson {
     title: string;
     duration: string;
     track: Track;
+    kind: "orient" | "build" | "explain" | "launch";
+    objective: string;
     concept: ReactNode;
     deepDive?: ReactNode;
     diagram?: ReactNode;
@@ -48,8 +65,13 @@ export interface Lesson {
 
 export interface TutorialModule {
     id: string;
+    number: string;
     title: string;
     icon: string;
+    kicker: string;
+    outcome: string;
+    accent: string;
+    principle: ReactNode;
     lessons: Lesson[];
 }
 

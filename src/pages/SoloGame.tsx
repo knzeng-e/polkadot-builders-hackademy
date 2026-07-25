@@ -112,7 +112,7 @@ export default function SoloGame({ account, onDone }: {
 
     return (
         <div className="game-page">
-            <h2>Solo - Best of {BEST_OF}</h2>
+            <h2>Solo: best of {BEST_OF}</h2>
 
             <div className="score-display">
                 <div>You: <span>{playerWins}</span></div>
@@ -166,7 +166,7 @@ export default function SoloGame({ account, onDone }: {
                     </div>
                     <div className={`round-result-text ${currentRound.result}`}>
                         {timedOutRound
-                            ? "Time’s up — round lost"
+                            ? "Time’s up. Round lost."
                             : RESULT_TEXT[currentRound.result]}
                     </div>
                 </div>
@@ -179,7 +179,7 @@ export default function SoloGame({ account, onDone }: {
                          overallResult === "loss" ? "You lost the match!" : "Match drawn!"}
                     </div>
                     <div style={{ fontSize: 14, color: "var(--text2)", marginBottom: 16 }}>
-                        {playerWins} - {computerWins} ({pts > 0 ? `+${pts}` : pts} pts)
+                        {playerWins} : {computerWins} ({pts > 0 ? `+${pts}` : pts} pts)
                     </div>
 
                     <div className="history-card-rounds" style={{ justifyContent: "center", marginBottom: 16 }}>
@@ -191,7 +191,7 @@ export default function SoloGame({ account, onDone }: {
                     </div>
 
                     {saveStatus === "saving" && (
-                        <div className="status" style={{ color: "var(--text2)" }}>Saving to network...</div>
+                        <div className="status" style={{ color: "var(--text2)" }}>Saving to network…</div>
                     )}
                     {saveStatus === "saved" && (
                         <div className="status" style={{ color: "var(--success)" }}>Saved to network</div>

@@ -1,5 +1,5 @@
 {
-  "registry": "0xf62c2ece29cd8df2e10040ecfa5a894a5c5d9cb0",
+  "registry": "0x59b0245778917af55224e5f8fb55f7f8d452619f",
   "dependencies": {
     "@rps/leaderboard": "latest",
     "@tutorial/epistemon": "latest",

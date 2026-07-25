@@ -1,6 +1,6 @@
 ---
 quest: level-2
-title: On-Chain Record — AI context
+title: On-Chain Record - AI context
 ---
 
 # Context for Claude / AI pair
@@ -13,7 +13,7 @@ Read [00-overview.md](00-overview.md) first for the SDK package set and invarian
 
 Move the game history JSON itself to Bulletin Chain (content-addressed). Keep a **CID pointer in localStorage** per account (`rps-game-cid:<ss58Address>`) so the app can resolve the latest history back to the player on reload. In Level 3, this pointer moves out of localStorage and into the leaderboard smart contract.
 
-None of this exists in the repo yet — the developer builds it in this level (add the helpers to `src/utils.ts`).
+None of this exists in the repo yet - the developer builds it in this level (add the helpers to `src/utils.ts`).
 
 ## Network
 
@@ -25,17 +25,17 @@ Paseo Next v2 (v1 retired 2026-05-20):
 
 ## What to use (current SDK)
 
-`@parity/product-sdk-cloud-storage` (latest — do not pin). `CloudStorageClient`
+`@parity/product-sdk-cloud-storage` (latest - do not pin). `CloudStorageClient`
 wraps the Bulletin chain: `store()` submits a signed `TransactionStorage.store`
 extrinsic and handles chunking, manifests, and CID calculation; `fetchBytes()`
-reads back through the **host's preimage subscription** (container-only — there
+reads back through the **host's preimage subscription** (container-only - there
 is no public-gateway fetch in the client).
 
 ```ts
-// In src/utils.ts — signerManager is already defined in this file (Level 1).
+// In src/utils.ts - signerManager is already defined in this file (Level 1).
 import { CloudStorageClient, createLazySigner } from "@parity/product-sdk-cloud-storage";
 
-// Create once, lazily — the signer resolves at submit time, after connect.
+// Create once, lazily - the signer resolves at submit time, after connect.
 const client = await CloudStorageClient.create({
     environment: "paseo",
     signer: createLazySigner(() => signerManager.getSigner()),
@@ -58,7 +58,7 @@ async function fetchFromBulletin(cid: string): Promise<Uint8Array> {
 connected account is allowed to store on Bulletin. If the account has no
 Bulletin allowance, the fallback is the **host-sponsored** path for small blobs:
 `getPreimageManager()` from `@parity/product-sdk-host`, then
-`preimageManager.submit(bytes)` — the host's account pays for storage.
+`preimageManager.submit(bytes)` - the host's account pays for storage.
 
 ## CID pointer flow (the Level 2 addition)
 
@@ -83,21 +83,21 @@ if (cid) {
 ## Common gotchas
 
 - **`store()` needs a connected account.** The lazy signer resolves
-  `signerManager.getSigner()` at submit time — make sure connect has succeeded
+  `signerManager.getSigner()` at submit time - make sure connect has succeeded
   (Level 1 flow) before the first upload. Dev-provider accounts outside the
   host won't have Bulletin allowance.
 - **Reads are container-only.** `fetchBytes` routes through the host's
-  preimage subscription — it works inside a Polkadot host (`dot.li` or the
+  preimage subscription - it works inside a Polkadot host (`dot.li` or the
   Polkadot Desktop app), not in a plain browser. For manual verification, paste the CID into the public IPFS
   gateway URL instead.
 - **The SDK owns chunking and CIDs.** Don't hand-roll blake2b/multihash CID
-  computation — `store()` returns the CID, and `calculateCid` is exported if
+  computation - `store()` returns the CID, and `calculateCid` is exported if
   you need it standalone.
 - **CIDs are deterministic.** Re-uploading identical bytes returns the same CID
-  — useful for idempotency, but don't rely on it as a "did this upload
+  - useful for idempotency, but don't rely on it as a "did this upload
   succeed?" check; verify via the gateway instead.
 - **First store may prompt.** Inside the host, transaction submission shows a
-  host approval prompt — design the UX around it (e.g. a "saving…" state).
+  host approval prompt - design the UX around it (e.g. a "saving…" state).
 
 ## Acceptance check
 
@@ -106,10 +106,10 @@ if (cid) {
 
 ## Do NOT
 
-- Don't add a smart contract yet — Level 3
-- Don't add multiplayer — Level 4
-- Don't import `@novasamatech/host-api-wrapper` directly — `getPreimageManager()`
+- Don't add a smart contract yet - Level 3
+- Don't add multiplayer - Level 4
+- Don't import `@novasamatech/host-api-wrapper` directly - `getPreimageManager()`
   from `@parity/product-sdk-host` is the supported surface for the host-sponsored path
 - Don't open your own WS connection to Bulletin or hardcode old Paseo v1
   endpoints (`asset-hub-paseo-rpc.n.dwellir.com`, `paseo-ipfs.polkadot.io`, …)
-  — the SDK presets own the connection
+  - the SDK presets own the connection

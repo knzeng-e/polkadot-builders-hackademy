@@ -1,13 +1,13 @@
 ---
 quest: level-3
-title: The Leaderboard — AI context
+title: The Leaderboard - AI context
 ---
 
 # Context for Claude / AI pair
 
 You are helping a developer complete **Level 3: The Leaderboard**.
 
-Read [00-overview.md](00-overview.md) first — it covers the SDK package set,
+Read [00-overview.md](00-overview.md) first - it covers the SDK package set,
 the network, the registry, and the five critical invariants. This file is the
 contract + deploy specifics.
 
@@ -17,7 +17,7 @@ Deploy a Rust/PVM contract on **Paseo Asset Hub Next** that indexes players by
 address. The contract stores `(cid, points)` per player; the game JSON itself
 stays on Bulletin (Level 2). The contract is the index; Bulletin is the data.
 
-## How it builds and deploys — it's all `pg deploy`
+## How it builds and deploys - it's all `pg deploy`
 
 **There is no separate contract account, no mnemonic to import, and no faucet.**
 The contract is built, deployed, and registered as part of the same `pg deploy`
@@ -26,16 +26,16 @@ the developer runs to ship every level.
 - **The toolchain is already installed.** `pg login` installs the full Rust
   toolchain (rustup, nightly, rust-src) and `cargo-pvm-contract` (pinned to a
   `main` commit by the CLI). Never run `cargo install` by hand or pin an SDK
-  branch — if a tool is missing, the fix is `pg login`, not a manual install.
+  branch - if a tool is missing, the fix is `pg login`, not a manual install.
 - **The product account signs everything.** `pg deploy` builds the contract,
   deploys it to Asset Hub, publishes its metadata to Bulletin, and registers
-  the package — all signed by the developer's host-managed product account, the
+  the package - all signed by the developer's host-managed product account, the
   same account their app uses at runtime. There is no `~/.cdm/accounts.json`
   and no `cdm account set`.
 - **No funding step.** The active network uses allowances, not a faucet. There
   is no "grab test tokens" step; a payment-related deploy failure is an
   allowance/authorization issue, not a faucet trip.
-- **Mapping is automatic.** Revive maps the account on its first transaction —
+- **Mapping is automatic.** Revive maps the account on its first transaction -
   the developer never runs `cdm account map`.
 
 When the contract is ready, deploy is simply:
@@ -46,14 +46,14 @@ pg deploy        # answers "did your contracts change?" → yes → builds,
 ```
 
 `pg deploy` writes the deployed address + ABI into `cdm.json`. The deploy itself
-runs outside this session — see the deploy hand-off in CLAUDE.md.
+runs outside this session - see the deploy hand-off in CLAUDE.md.
 
 (For a quick local compile/ABI check before deploying, `cargo pvm-contract build
--p leaderboard` works, but it is optional — `pg deploy` builds for you.)
+-p leaderboard` works, but it is optional - `pg deploy` builds for you.)
 
 ## Cargo manifests
 
-**Workspace `Cargo.toml`** — one SDK dependency:
+**Workspace `Cargo.toml`** - one SDK dependency:
 
 ```toml
 [workspace.dependencies]
@@ -65,7 +65,7 @@ picoalloc = "5.2"
 No `cdm`, `pvm_contract`, or `parity-scale-codec` unless the contract starts
 importing other CDM packages (`cdm::import!`) or adds SCALE structs.
 
-**`contracts/leaderboard/Cargo.toml`** — the package name lives in Cargo
+**`contracts/leaderboard/Cargo.toml`** - the package name lives in Cargo
 metadata, NOT in the Rust macro:
 
 ```toml
@@ -81,10 +81,10 @@ polkavm-derive = { workspace = true }
 picoalloc = { workspace = true }
 ```
 
-Package names are globally owned in the registry — use an app-specific
+Package names are globally owned in the registry - use an app-specific
 namespace (`@rps/leaderboard`), not `@example/...`.
 
-## Contract shape — receiver-based SDK (`contracts/leaderboard/lib.rs`)
+## Contract shape - receiver-based SDK (`contracts/leaderboard/lib.rs`)
 
 The macro is `#[pvm_contract_sdk::contract(...)]` on a module with a storage
 `struct` (slots via `#[slot(N)]`), an `impl` with `#[constructor]` / `#[method]`
@@ -165,23 +165,23 @@ mod leaderboard {
 
 The build (run by `pg deploy`, or by an optional local `cargo pvm-contract
 build -p leaderboard`) produces `leaderboard.polkavm` and `leaderboard.abi.json`
-— the ABI should show `getPlayerAt() -> address`, `getPlayerCid(address)`, etc.,
+- the ABI should show `getPlayerAt() -> address`, `getPlayerCid(address)`, etc.,
 and `register` as `nonpayable`.
 
 ## What `pg deploy` produces
 
 `pg deploy` writes the deployed address + ABI into `cdm.json` for the frontend
-to read. The shape is **flat** — top-level `registry`, `dependencies:
+to read. The shape is **flat** - top-level `registry`, `dependencies:
 { "@rps/leaderboard": "latest" }`, and `contracts["@rps/leaderboard"]` with
 `version`, `address`, `abi`, `metadataCid`. There is no `targets` block and no
-target-hash key — those were the old shape.
+target-hash key - those were the old shape.
 
 ## Frontend integration
 
 Add the contract layer to `src/utils.ts`, lazy-initing it on first method call
 (holding a chain follow open at startup starves Bulletin submits). The account
 comes from the Level 1 `SignerManager` state
-(`const account = signerManager.getState().selectedAccount`) — `account.address`
+(`const account = signerManager.getState().selectedAccount`) - `account.address`
 is the SS58 origin, `account.getSigner()` the signer, `account.h160Address` the
 contract key.
 
@@ -189,10 +189,10 @@ contract key.
 > `product-sdk-contracts` skill** (fetched by `./setup.sh`, kept fresher than
 > this file). If the snippet below and that skill diverge, follow the skill.
 > In particular, on the current network Revive auto-maps accounts, so an
-> explicit `ensureContractAccountMapped` step may no longer be needed — check
+> explicit `ensureContractAccountMapped` step may no longer be needed - check
 > the skill before adding one.
 
-The pattern (illustrative — confirm against the skill):
+The pattern (illustrative - confirm against the skill):
 
 ```ts
 import { createChainClient } from "@parity/product-sdk-chain-client";
@@ -232,8 +232,8 @@ await lb.register.tx();                                   // returns Result<u64,
 await lb.updateResult.tx(newCid, BigInt(pointsDelta));    // returns Result<(), Error>
 ```
 
-Pass the `0x…` H160 string (`account.h160Address`) for `address` args — the
-encoder accepts it directly. Don't build `Binary`/`FixedSizeBinary` —
+Pass the `0x…` H160 string (`account.h160Address`) for `address` args - the
+encoder accepts it directly. Don't build `Binary`/`FixedSizeBinary` -
 cross-realm class identity breaks when substrate-bindings hoists multiple
 copies. (`ContractManager` also accepts a `signerManager` option instead of
 `defaultOrigin`/`defaultSigner` if you prefer to hand it the manager.)
@@ -248,7 +248,7 @@ copies. (`ContractManager` also accepts a `signerManager` option instead of
 - **`PJS does not support this signed-extension: AsPgas`** = the tx was signed
   outside the host product-account flow. Use `account.getSigner()` from the
   Level 1 `SignerManager` (its `HostProvider` pins the `createTransaction`
-  path internally) — never wire a signer by hand.
+  path internally) - never wire a signer by hand.
 - **`DuplicateContract`** on re-deploy is harmless (deterministic address).
 - **Payment / `Invalid::Payment`-style failures** = an allowance/authorization
   problem, not a funding one. The active network has no faucet; do not send the
@@ -257,7 +257,7 @@ copies. (`ContractManager` also accepts a `signerManager` option instead of
   by `SignerAccount`); SS58 (`account.address`) is only for origin/signing.
   Don't roll your own keccak.
 - **Points are `i64`** (losses subtract). **`register()` once per player** before
-  any `update_result()` — check `isRegistered()` and auto-register on first save.
+  any `update_result()` - check `isRegistered()` and auto-register on first save.
 
 ## Acceptance check
 
@@ -270,14 +270,14 @@ copies. (`ContractManager` also accepts a `signerManager` option instead of
 
 ## Do NOT
 
-- Don't use the old `#[pvm::storage]` / `#[pvm::contract(cdm = "...")]` macro —
+- Don't use the old `#[pvm::storage]` / `#[pvm::contract(cdm = "...")]` macro -
   that's the legacy SDK. Use `#[pvm_contract_sdk::contract]` with receivers.
 - Don't return `bytes20`; return `Address`.
 - Don't use `ContractManager.fromClient` (snapshot) unless you intentionally want
-  the installed address — the app wants live resolution.
-- Don't import `@polkadot-api/sdk-ink` — dropped from product-sdk-contracts.
+  the installed address - the app wants live resolution.
+- Don't import `@polkadot-api/sdk-ink` - dropped from product-sdk-contracts.
 - Don't set up a standalone `cdm` account, import a mnemonic, or run a manual
-  `cdm deploy` — `pg deploy` builds, deploys, and registers using the
+  `cdm deploy` - `pg deploy` builds, deploys, and registers using the
   developer's product account. A stale standalone `cdm` may already be on disk
-  from an older setup — ignore it; it's not part of this flow.
+  from an older setup - ignore it; it's not part of this flow.
 - Don't construct contract addresses by hand; deploy writes them into `cdm.json`.

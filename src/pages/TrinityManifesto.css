@@ -1,23 +1,27 @@
 .trinity-page {
   max-width: 920px;
   margin: 0 auto;
-  padding: 32px 20px 72px;
+  padding: 32px 20px 80px;
 }
 
+/* ── Base card shell ── */
 .trinity-hero,
 .trinity-section,
 .trinity-card {
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  background: linear-gradient(180deg, rgba(18, 18, 46, 0.94), rgba(8, 8, 20, 0.78));
-  border-radius: 22px;
-  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1e2353;
+  border-radius: 40px;
+  box-shadow: 0 3px 68px rgba(69, 42, 124, 0.12);
 }
 
+/* ── Hero ── */
 .trinity-hero {
   position: relative;
   overflow: hidden;
-  padding: 44px 34px;
+  padding: 48px 40px;
   margin-bottom: 22px;
+  /* Magenta gradient accent on hero */
+  background: linear-gradient(135deg, #1e2353 0%, rgba(236, 72, 189, 0.25) 100%);
 }
 
 .trinity-hero::before {
@@ -26,15 +30,16 @@
   inset: -40% -20% auto auto;
   width: 440px;
   height: 440px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.22), transparent 60%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 72, 189, 0.28), transparent 60%);
   pointer-events: none;
 }
 
 .trinity-eyebrow {
-  color: #a78bfa;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--magenta, #ec48bd);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.16em;
   margin-bottom: 14px;
   text-transform: uppercase;
@@ -43,31 +48,39 @@
 .trinity-hero h1,
 .trinity-section h2,
 .trinity-card h2 {
-  color: var(--text);
-  letter-spacing: -0.035em;
+  font-family: "Space Grotesk", sans-serif;
+  color: #ffffff;
+  letter-spacing: -0.02em;
   line-height: 1.08;
+  font-weight: 800;
 }
 
 .trinity-hero h1 {
-  font-size: clamp(42px, 10vw, 96px);
+  font-size: clamp(40px, 10vw, 88px);
+  text-transform: uppercase;
   margin-bottom: 20px;
 }
 
 .trinity-hero h1 span {
-  color: #c4b5fd;
+  color: var(--magenta, #ec48bd);
 }
 
 .trinity-lede {
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 18px;
-  color: var(--text);
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.55;
 }
 
 .trinity-hero p,
 .trinity-section p,
 .trinity-card p {
-  color: var(--text2);
-  font-size: 15px;
-  line-height: 1.78;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #b9bbbe;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
   margin: 0 0 16px;
 }
 
@@ -81,7 +94,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 26px;
+  margin-top: 28px;
 }
 
 .trinity-grid {
@@ -91,18 +104,20 @@
 }
 
 .trinity-card {
-  padding: 26px;
+  padding: 28px;
 }
 
 .trinity-card-kicker {
-  color: #a78bfa;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--magenta, #ec48bd);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   margin-bottom: 12px;
   text-transform: uppercase;
 }
 
+/* ── Architecture map ── */
 .trinity-map {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
@@ -118,52 +133,62 @@
 
 .trinity-map-col span,
 .trinity-map-center {
-  border: 1px solid rgba(167, 139, 250, 0.32);
-  background: rgba(2, 6, 23, 0.54);
-  border-radius: 12px;
-  color: var(--text);
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  border: 1px solid rgba(236, 72, 189, 0.3);
+  background: rgba(10, 13, 58, 0.6);
+  border-radius: 16px;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   padding: 12px 14px;
   text-align: center;
 }
 
 .trinity-map-center {
-  border-color: rgba(167, 139, 250, 0.72);
-  color: #c4b5fd;
+  border-color: rgba(236, 72, 189, 0.7);
+  background: rgba(236, 72, 189, 0.15);
+  color: #ec48bd;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 18px;
+  font-weight: 700;
   padding: 24px 14px;
-  box-shadow: 0 0 40px rgba(124, 58, 237, 0.16);
+  box-shadow: 0 0 40px rgba(236, 72, 189, 0.2);
 }
 
+/* ── Section ── */
 .trinity-section {
   margin-top: 22px;
-  padding: 30px;
+  padding: 32px;
 }
 
 .trinity-section h2,
 .trinity-card h2 {
-  font-size: clamp(26px, 5vw, 42px);
+  font-size: clamp(24px, 5vw, 44px);
   margin-bottom: 16px;
+  text-transform: uppercase;
 }
 
+/* ── Goals pills ── */
 .trinity-goals {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 20px 0 22px;
+  padding: 0;
+  list-style: none;
 }
 
-.trinity-goals span {
-  border: 1px solid rgba(167, 139, 250, 0.32);
-  background: rgba(124, 58, 237, 0.1);
-  border-radius: 999px;
-  color: #ddd6fe;
+.trinity-goals li {
+  border: 1px solid rgba(236, 72, 189, 0.35);
+  background: rgba(236, 72, 189, 0.1);
+  border-radius: 9999px;
+  color: #f0b8e0;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 12px;
-  font-weight: 700;
-  padding: 7px 11px;
+  font-weight: 600;
+  padding: 7px 14px;
 }
 
+/* ── Superpowers grid ── */
 .trinity-superpowers {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -172,22 +197,25 @@
 }
 
 .trinity-power {
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  background: rgba(2, 6, 23, 0.45);
-  border-radius: 16px;
-  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 13, 58, 0.5);
+  border-radius: 24px;
+  padding: 22px;
 }
 
 .trinity-power-name {
-  color: #f8fafc;
-  font-size: 19px;
-  font-weight: 800;
+  font-family: "Space Grotesk", sans-serif;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
   margin-bottom: 4px;
 }
 
 .trinity-power-label {
-  color: #a78bfa;
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-family: "JetBrains Mono", monospace;
+  color: var(--magenta, #ec48bd);
   font-size: 11px;
   letter-spacing: 0.08em;
   margin-bottom: 12px;
@@ -199,16 +227,19 @@
   line-height: 1.7;
 }
 
+/* ── Manifesto speech — Blurple band ── */
 .trinity-speech {
-  background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.2), transparent 32%),
-              linear-gradient(180deg, rgba(18, 18, 46, 0.98), rgba(8, 8, 20, 0.86));
+  background: linear-gradient(135deg, #5865f2 0%, rgba(88, 101, 242, 0.7) 50%, #1e2353 100%);
+  border-color: rgba(88, 101, 242, 0.5);
 }
 
 .trinity-speech p {
   color: #dbeafe;
   font-size: 16px;
+  font-weight: 500;
 }
 
+/* ── Builder path ── */
 .trinity-path {
   counter-reset: path;
   display: grid;
@@ -218,26 +249,28 @@
 }
 
 .trinity-path li {
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  background: rgba(2, 6, 23, 0.36);
-  border-radius: 12px;
-  color: var(--text2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 13, 58, 0.4);
+  border-radius: 16px;
+  color: #b9bbbe;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 14px;
+  font-weight: 400;
   line-height: 1.6;
-  padding: 14px 16px 14px 52px;
+  padding: 14px 16px 14px 56px;
   position: relative;
 }
 
 .trinity-path li::before {
   align-items: center;
-  background: rgba(124, 58, 237, 0.18);
-  border: 1px solid rgba(167, 139, 250, 0.35);
-  border-radius: 999px;
-  color: #c4b5fd;
+  background: rgba(88, 101, 242, 0.2);
+  border: 1px solid rgba(88, 101, 242, 0.5);
+  border-radius: 9999px;
+  color: #a5b4fc;
   content: counter(path, decimal-leading-zero);
   counter-increment: path;
   display: flex;
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   height: 28px;
   justify-content: center;
@@ -247,10 +280,12 @@
   width: 28px;
 }
 
+/* ── Reality check — warning tint ── */
 .trinity-note {
-  border-color: rgba(251, 191, 36, 0.25);
+  border-color: rgba(254, 231, 92, 0.25);
 }
 
+/* ── Links ── */
 .trinity-links {
   display: flex;
   flex-wrap: wrap;
@@ -259,17 +294,21 @@
 }
 
 .trinity-links a {
-  border: 1px solid rgba(167, 139, 250, 0.3);
-  border-radius: 999px;
-  color: #c4b5fd;
+  border: 1px solid rgba(88, 101, 242, 0.4);
+  border-radius: 9999px;
+  color: #a5b4fc;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 12px;
-  padding: 8px 12px;
+  font-weight: 500;
+  padding: 8px 14px;
   text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
 .trinity-links a:hover {
-  border-color: #c4b5fd;
-  color: #f8fafc;
+  border-color: var(--magenta, #ec48bd);
+  color: #f0b8e0;
+  background: rgba(236, 72, 189, 0.08);
 }
 
 @media (max-width: 760px) {
@@ -280,7 +319,8 @@
   .trinity-hero,
   .trinity-section,
   .trinity-card {
-    padding: 22px;
+    padding: 24px;
+    border-radius: 24px;
   }
 
   .trinity-map {

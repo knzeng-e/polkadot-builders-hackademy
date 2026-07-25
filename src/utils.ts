@@ -4,9 +4,8 @@ import {
     HostProvider,
     DevProvider,
     type SignerState,
-} from "@parity/product-sdk-signer";
-import { getPreimageManager, requestResourceAllocation } from "@parity/product-sdk-host";
-import { CloudStorageClient, createLazySigner, hashToCid } from "@parity/product-sdk-cloud-storage";
+} from "@parity/product-sdk/wallet";
+import type { CloudStorageClient } from "@parity/product-sdk/cloud-storage";
 import type { Move, RoundResult, PlayerData, GameData } from "./types.ts";
 
 // ---------------------------------------------------------------------------
@@ -16,27 +15,27 @@ import type { Move, RoundResult, PlayerData, GameData } from "./types.ts";
 const PRODUCT_ID = "polkadot-builders-hackademy42.dot";
 
 export const signerManager = new SignerManager({
-    dappName: "playground-tutorial",
-    createProvider: (type) => type === "host"
+    dappName: "product-builders-hackademy",
+    createProvider: (type) =>
+        type === "host"
             ? new HostProvider({
-                  productAccount: { dotNsIdentifier: PRODUCT_ID, derivationIndex: 0 },
-              })
-            : new DevProvider()
-    
+                productAccount: { dotNsIdentifier: PRODUCT_ID, derivationIndex: 0 },
+            })
+            : new DevProvider(),
 });
 
 export function useSignerState(): SignerState {
-   return useSyncExternalStore(
-    (cb) => signerManager.subscribe(cb),
-    () => signerManager.getState(),
-  );
+    return useSyncExternalStore(
+        (cb) => signerManager.subscribe(cb),
+        () => signerManager.getState(),
+    );
 }
 
 // ---------------------------------------------------------------------------
 // Game helpers
 // ---------------------------------------------------------------------------
 
-export const short = (addr: string) => addr.slice(0, 6) + "..." + addr.slice(-4);
+export const short = (addr: string) => addr.slice(0, 6) + "…" + addr.slice(-4);
 
 export function determineWinner(player: Move, opponent: Move): RoundResult {
     if (player === opponent) return "draw";
@@ -67,59 +66,78 @@ export function randomMove(): Move {
 // ---------------------------------------------------------------------------
 
 const CID_KEY = (addr: string) => `rps-game-cid:${addr}`;
-const MAX_HOST_SPONSORED_BYTES = 2 * 1024 * 1024;
+const MAX_SMALL_CONTENT_BYTES = 2 * 1024 * 1024;
 
-let _storageClient: CloudStorageClient | null = null;
-let _hostBulletinAllowanceReady = false;
+export const BULLETIN_AUTHORIZATION_URL =
+    "https://paritytech.github.io/polkadot-bulletin-chain/";
 
-export async function getStorageClient(): Promise<CloudStorageClient> {
-    if (!_storageClient) {
-        _storageClient = await CloudStorageClient.create({
-            environment: "summit",
-            signer: createLazySigner(() => signerManager.getSigner()),
-        });
+export class BulletinAuthorizationRequiredError extends Error {
+    readonly address: string;
+
+    constructor(address: string, message = "This account needs a Bulletin storage authorisation.") {
+        super(message);
+        this.name = "BulletinAuthorizationRequiredError";
+        this.address = address;
     }
-    return _storageClient;
 }
 
-async function ensureHostBulletinAllowance(): Promise<void> {
-    if (_hostBulletinAllowanceReady) return;
+let _storageClient: CloudStorageClient | null = null;
+let _storageClientPromise: Promise<CloudStorageClient> | null = null;
+
+export async function getStorageClient(): Promise<CloudStorageClient> {
+    if (_storageClient) return _storageClient;
+
+    if (!_storageClientPromise) {
+        _storageClientPromise = import("@parity/product-sdk/cloud-storage").then(
+            ({ CloudStorageClient, createLazySigner }) => CloudStorageClient.create({
+                environment: "devnet",
+                signer: createLazySigner(() => signerManager.getSigner()),
+            }),
+        );
+    }
 
     try {
-        const [outcome] = await requestResourceAllocation([
-            { tag: "BulletinAllowance", value: undefined },
-        ]);
-
-        if (outcome?.tag === "Rejected") {
-            throw new Error("Bulletin storage permission was rejected.");
-        }
-
-        if (outcome?.tag === "NotAvailable") {
-            throw new Error("Bulletin storage allowance is not available in this host.");
-        }
-
-        _hostBulletinAllowanceReady = true;
+        _storageClient = await _storageClientPromise;
+        return _storageClient;
     } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        if (!message.includes("TruAPI unavailable")) {
-            throw error;
-        }
+        _storageClientPromise = null;
+        throw error;
     }
 }
 
 export async function uploadSmallContentToBulletin(bytes: Uint8Array): Promise<string> {
-    if (bytes.byteLength > MAX_HOST_SPONSORED_BYTES) {
-        throw new Error("Content is too large for host-sponsored Bulletin storage.");
+    if (bytes.byteLength > MAX_SMALL_CONTENT_BYTES) {
+        throw new Error("This contribution is too large for the Community storage flow.");
     }
 
-    const manager = await getPreimageManager();
-    if (!manager) {
-        throw new Error("Host-sponsored Bulletin storage is only available inside a Polkadot host.");
+    const account = signerManager.getState().selectedAccount;
+    if (!account) {
+        throw new Error("Select a Product account before posting to Community.");
     }
 
-    await ensureHostBulletinAllowance();
-    const preimageKey = await manager.submit(bytes);
-    return hashToCid(preimageKey as `0x${string}`);
+    const client = await getStorageClient();
+    const authorization = await client.checkAuthorization(account.address);
+    if (!authorization.ok) {
+        throw new Error(
+            `Could not verify Bulletin storage authorisation: ${authorization.error.message}`,
+        );
+    }
+
+    const requiredBytes = BigInt(bytes.byteLength);
+    if (
+        !authorization.value.authorized ||
+        authorization.value.remainingTransactions < 1 ||
+        authorization.value.remainingBytes < requiredBytes
+    ) {
+        throw new BulletinAuthorizationRequiredError(account.address);
+    }
+
+    const result = await client.store(bytes).send();
+    if (!result.cid) {
+        throw new Error("Bulletin accepted the upload but returned no content identifier.");
+    }
+
+    return result.cid.toString();
 }
 
 export async function loadPlayerData(address: string): Promise<PlayerData> {
@@ -127,8 +145,9 @@ export async function loadPlayerData(address: string): Promise<PlayerData> {
         const cid = localStorage.getItem(CID_KEY(address));
         if (cid) {
             const client = await getStorageClient();
-            const bytes = await client.fetchBytes(cid);
-            return JSON.parse(new TextDecoder().decode(bytes));
+            const fetched = await client.fetchBytes(cid);
+            if (!fetched.ok) throw fetched.error;
+            return JSON.parse(new TextDecoder().decode(fetched.value));
         }
     } catch { /* fall through */ }
     return {

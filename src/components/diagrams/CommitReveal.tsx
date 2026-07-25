@@ -1,7 +1,7 @@
 export default function CommitReveal() {
     return (
         <figure className="diagram">
-            <figcaption className="diagram-caption">Commit-reveal — fair play without a referee</figcaption>
+            <figcaption className="diagram-caption">Commit-reveal: fair play without a referee</figcaption>
             <svg viewBox="0 0 540 260" className="diagram-svg" aria-label="Commit-reveal anti-cheat protocol">
                 {/* Player columns */}
                 <text x="110" y="22" className="d-label d-label--player">Player A</text>
@@ -25,7 +25,7 @@ export default function CommitReveal() {
                 <text x="270" y="78" className="d-hint">← commit</text>
 
                 {/* Phase divider */}
-                <text x="270" y="100" className="d-phase-label">Both commits received — safe to reveal</text>
+                <text x="270" y="100" className="d-phase-label">Both commits received; safe to reveal</text>
                 <line x1="10" y1="106" x2="530" y2="106" className="d-divider" />
 
                 {/* Phase 2: Reveal */}
@@ -43,8 +43,8 @@ export default function CommitReveal() {
                 <line x1="10" y1="176" x2="530" y2="176" className="d-divider" />
 
                 <rect x="100" y="184" width="340" height="52" rx="8" className="d-box d-box--result" />
-                <text x="270" y="205" className="d-label" style={{ fill: "#22c55e" }}>paper beats rock — Player B wins</text>
-                <text x="270" y="225" className="d-label d-label--sub">Neither player could cheat — the hash locked the choice in</text>
+                <text x="270" y="205" className="d-label" style={{ fill: "#22c55e" }}>paper beats rock; Player B wins</text>
+                <text x="270" y="225" className="d-label d-label--sub">Neither player could cheat because the hash locked the choice in</text>
 
                 <defs>
                     <marker id="a4" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">

@@ -70,7 +70,7 @@ export default function TrinityManifesto({
             <section className="trinity-grid trinity-grid--diagram" aria-label="Trinity architecture diagram">
                 <div className="trinity-card trinity-card--wide">
                     <div className="trinity-card-kicker">Mental model</div>
-                    <h2>One interface — every product, every surface.</h2>
+                    <h2>One interface for every product and surface.</h2>
                     <p>
                         Polkadot App, Polkadot Web, and Polkadot Desktop should feel like different
                         doors into the same house. Trinity is the hallway: the API layer that lets product
@@ -103,7 +103,7 @@ export default function TrinityManifesto({
                 </p>
                 <p>
                     Trinity asks a sharper question: can Web3 keep the comfort while removing the invisible
-                    landlord? Can we give people applications that are familiar, coherent, and usable —
+                    landlord? Can we give people applications that are familiar, coherent and usable
                     while no single company owns the switch?
                 </p>
             </section>
@@ -111,11 +111,11 @@ export default function TrinityManifesto({
             <section className="trinity-section">
                 <div className="trinity-eyebrow">The product promise</div>
                 <h2>Web3 should not smell like infrastructure.</h2>
-                <div className="trinity-goals">
+                <ul className="trinity-goals">
                     {GOALS.map(goal => (
-                        <span key={goal}>{goal}</span>
+                        <li key={goal}>{goal}</li>
                     ))}
-                </div>
+                </ul>
                 <p>
                     These are not UX decorations. They are philosophical constraints translated into product
                     requirements. No login means identity is not rented from a platform. No crypto identifiers

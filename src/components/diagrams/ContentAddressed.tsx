@@ -1,13 +1,25 @@
 export default function ContentAddressed() {
     return (
         <figure className="diagram">
-            <figcaption className="diagram-caption">Content-addressed storage — same bytes, same address, forever</figcaption>
-            <svg viewBox="0 0 560 180" className="diagram-svg" aria-label="Content-addressed storage flow">
+            <figcaption className="diagram-caption">
+                Content-addressed storage: same bytes, same content address
+            </figcaption>
+            <svg
+                viewBox="0 0 560 180"
+                className="diagram-svg"
+                role="img"
+                aria-labelledby="content-addressed-title content-addressed-description"
+            >
+                <title id="content-addressed-title">Content-addressed Build Log storage</title>
+                <desc id="content-addressed-description">
+                    Build Log bytes are hashed into a deterministic CID stored through Bulletin.
+                    The Product retains the latest CID as its pointer.
+                </desc>
                 {/* Data box */}
                 <rect x="10" y="60" width="120" height="64" rx="8" className="d-box d-box--data" />
                 <text x="70" y="83" className="d-label d-label--sm">Your data</text>
-                <text x="70" y="100" className="d-mono">{"{ wins: 5,"}</text>
-                <text x="70" y="115" className="d-mono">{"  games: […] }"}</text>
+                <text x="70" y="100" className="d-mono">{"{ title: \"Day 1\","}</text>
+                <text x="70" y="115" className="d-mono">{"  notes: […] }"}</text>
 
                 {/* Arrow 1 */}
                 <line x1="130" y1="92" x2="168" y2="92" className="d-arrow" markerEnd="url(#a2)" />
@@ -35,9 +47,9 @@ export default function ContentAddressed() {
                 <text x="520" y="90" className="d-label d-label--sm">Bulletin</text>
                 <text x="520" y="107" className="d-label d-label--sm">Network</text>
 
-                {/* localStorage pointer note */}
+                {/* Local pointer note */}
                 <rect x="170" y="150" width="300" height="24" rx="6" className="d-box d-box--note" />
-                <text x="320" y="166" className="d-label d-label--note">localStorage stores only the CID (tiny pointer)</text>
+                <text x="320" y="166" className="d-label d-label--note">Your Product keeps only the latest CID pointer</text>
 
                 <line x1="390" y1="124" x2="320" y2="150" className="d-dashed" />
 
