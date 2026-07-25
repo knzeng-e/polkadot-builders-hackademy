@@ -948,6 +948,145 @@ summary:focus-visible {
   line-height: 1.65;
 }
 
+.academy-summit {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.academy-summit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.8fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.academy-summit-feature,
+.academy-summit-playlist,
+.academy-summit-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-soft);
+}
+
+.academy-summit-feature {
+  overflow: hidden;
+}
+
+.academy-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #171717;
+}
+
+.academy-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.academy-summit-feature-copy {
+  display: grid;
+  gap: 12px;
+  padding: 26px;
+}
+
+.academy-summit-feature-copy span,
+.academy-summit-card span {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.academy-summit-feature-copy h3,
+.academy-summit-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.academy-summit-feature-copy h3 {
+  max-width: 720px;
+  font-size: clamp(28px, 3vw, 44px);
+}
+
+.academy-summit-feature-copy p,
+.academy-summit-card p {
+  margin: 0;
+  color: var(--text2);
+  line-height: 1.65;
+}
+
+.academy-summit-feature-copy p {
+  max-width: 760px;
+  font-size: 13px;
+}
+
+.academy-summit-feature-copy a,
+.academy-summit-playlist a,
+.academy-summit-card a {
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.academy-summit-feature-copy a:hover,
+.academy-summit-playlist a:hover,
+.academy-summit-card a:hover {
+  color: var(--accent);
+}
+
+.academy-summit-playlist {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.academy-video-frame--playlist {
+  border-radius: 12px;
+}
+
+.academy-summit-playlist a {
+  padding: 0 2px 2px;
+}
+
+.academy-summit-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.academy-summit-card {
+  display: grid;
+  min-height: 250px;
+  gap: 12px;
+  align-content: start;
+  padding: 24px;
+}
+
+.academy-summit-card h3 {
+  font-size: 24px;
+}
+
+.academy-summit-card p {
+  font-size: 12px;
+}
+
+.academy-summit-card a {
+  align-self: end;
+  margin-top: auto;
+}
+
 .academy-paths {
   display: grid;
   grid-template-columns: minmax(260px, 0.85fr) repeat(2, minmax(280px, 1fr));
@@ -1880,6 +2019,14 @@ summary:focus-visible {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .academy-summit-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .academy-summit-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .academy-paths {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1959,6 +2106,10 @@ summary:focus-visible {
 
   .academy-stack-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .academy-summit-highlights {
+    grid-template-columns: 1fr;
   }
 
   .academy-paths {

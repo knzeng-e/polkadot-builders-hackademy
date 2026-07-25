@@ -43,6 +43,29 @@ const BUILDER_COVENANT = [
     },
 ] as const;
 
+const SUMMIT_PLAYLIST_ID = "PLxVihxZC42nGa4LGhIGKNzn1ZZJMuv7Fg";
+
+const SUMMIT_VIDEO_HIGHLIGHTS = [
+    {
+        label: "Product infrastructure",
+        title: "Apps built on Polkadot",
+        body: "Alex Bird and Anton Khvorov show the direction behind Product SDK, host capabilities and apps that feel like products first.",
+        href: "https://www.youtube.com/watch?v=f2vQe04_cS8&list=PLxVihxZC42nGa4LGhIGKNzn1ZZJMuv7Fg",
+    },
+    {
+        label: "Builder mindset",
+        title: "Human Web3 and agency",
+        body: "Use the Summit talks to connect each LAB with the deeper product question: does this give people more control, privacy and freedom to leave?",
+        href: `https://www.youtube.com/playlist?list=${SUMMIT_PLAYLIST_ID}`,
+    },
+    {
+        label: "Culture and systems",
+        title: "Privacy, identity and convivial tools",
+        body: "Watch the broader playlist as reference material for why the Hackademy treats identity, payments, messaging and storage as human-centric capabilities.",
+        href: `https://www.youtube.com/playlist?list=${SUMMIT_PLAYLIST_ID}`,
+    },
+] as const;
+
 export default function Landing({
     onStart,
     onResume,
@@ -275,9 +298,87 @@ export default function Landing({
                 </div>
             </section>
 
+            <section className="academy-section academy-summit" aria-labelledby="summit-title">
+                <div className="academy-section-heading">
+                    <div>
+                        <p className="academy-section-index">04 / HACKER SPACE CINEMA</p>
+                        <h2 id="summit-title">Watch the ideas behind the Devnet.</h2>
+                    </div>
+                    <p>
+                        Web3 Summit 2026 is useful learning material for the Hackademy. These talks
+                        explain why the Products Devnet exists: make decentralised capabilities feel
+                        natural enough for real product builders.
+                    </p>
+                </div>
+
+                <div className="academy-summit-layout">
+                    <article className="academy-summit-feature">
+                        <div className="academy-video-frame">
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/f2vQe04_cS8?rel=0"
+                                title="Alex Bird and Anton Khvorov, Web3 Summit Apps Built on Polkadot"
+                                loading="lazy"
+                                referrerPolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                            />
+                        </div>
+                        <div className="academy-summit-feature-copy">
+                            <span>Start here</span>
+                            <h3>Alex Bird and Anton Khvorov: Web3 Summit apps built on Polkadot.</h3>
+                            <p>
+                                This is the closest Summit talk to the Hackademy mission: products,
+                                host capabilities, Product SDK and the move from blockchain plumbing
+                                to builder-ready experiences.
+                            </p>
+                            <a
+                                href="https://www.youtube.com/watch?v=f2vQe04_cS8&list=PLxVihxZC42nGa4LGhIGKNzn1ZZJMuv7Fg"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                Open on YouTube ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <aside className="academy-summit-playlist" aria-label="Web3 Summit 2026 playlist">
+                        <div className="academy-video-frame academy-video-frame--playlist">
+                            <iframe
+                                src={`https://www.youtube-nocookie.com/embed/videoseries?list=${SUMMIT_PLAYLIST_ID}`}
+                                title="Web3 Summit 2026 official playlist"
+                                loading="lazy"
+                                referrerPolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                            />
+                        </div>
+                        <a
+                            href={`https://www.youtube.com/playlist?list=${SUMMIT_PLAYLIST_ID}`}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            Browse the full Web3 Summit 2026 playlist ↗
+                        </a>
+                    </aside>
+                </div>
+
+                <div className="academy-summit-highlights" aria-label="Suggested watching path">
+                    {SUMMIT_VIDEO_HIGHLIGHTS.map(item => (
+                        <article key={item.title} className="academy-summit-card">
+                            <span>{item.label}</span>
+                            <h3>{item.title}</h3>
+                            <p>{item.body}</p>
+                            <a href={item.href} target="_blank" rel="noreferrer">
+                                Watch ↗
+                            </a>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
             <section className="academy-paths" aria-labelledby="paths-title">
                 <div className="academy-paths-copy">
-                    <p className="academy-section-index">04 / CHOOSE YOUR DEPTH</p>
+                    <p className="academy-section-index">05 / CHOOSE YOUR DEPTH</p>
                     <h2 id="paths-title">Choose your learning depth.</h2>
                     <p>
                         Start with the Core Build and switch to the Hero Path at any time. Progress is
