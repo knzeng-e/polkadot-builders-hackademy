@@ -63,6 +63,14 @@ const HUMANITY_CARE_COMMONS_ARTIFACTS = [
 
 const SUMMIT_PLAYLIST_ID = "PLxVihxZC42nGa4LGhIGKNzn1ZZJMuv7Fg";
 
+const SUMMIT_FEATURE_VIDEO = {
+    label: "Start here",
+    videoId: "f2vQe04_cS8",
+    title: "Alex Bird and Anton Khvorov: Web3 Summit apps built on Polkadot.",
+    body: "This is the closest Summit talk to the Hackademy mission: products, host capabilities, Product SDK and the move from blockchain plumbing to builder-ready experiences.",
+    href: "https://www.youtube.com/watch?v=f2vQe04_cS8&list=PLxVihxZC42nGa4LGhIGKNzn1ZZJMuv7Fg",
+} as const;
+
 const SUMMIT_VIDEO_HIGHLIGHTS = [
     {
         label: "Product infrastructure",
@@ -83,6 +91,10 @@ const SUMMIT_VIDEO_HIGHLIGHTS = [
         href: `https://www.youtube.com/playlist?list=${SUMMIT_PLAYLIST_ID}`,
     },
 ] as const;
+
+function youtubeThumbnail(videoId: string) {
+    return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+}
 
 export default function Landing({
     onStart,
@@ -114,9 +126,9 @@ export default function Landing({
                         <span> Polkadot Product.</span>
                     </h1>
                     <p className="academy-lede">
-                        Build Humanity Care Commons: shared Web3 infrastructure that lets people
-                        carry their identity, coordinate trusted care and mobilise solidarity
-                        across borders without surrendering their story to a platform.
+                        Build <strong>Humanity Care Commons</strong>: shared Web3 infrastructure
+                        that lets people carry their identity, coordinate trusted care and mobilise
+                        solidarity across borders without surrendering their story to a platform.
                     </p>
 
                     <dl className="academy-product-brief" aria-label="Humanity Care Commons product definition">
@@ -378,26 +390,28 @@ export default function Landing({
 
                 <div className="academy-summit-layout">
                     <article className="academy-summit-feature">
-                        <div className="academy-video-frame">
-                            <iframe
-                                src="https://www.youtube-nocookie.com/embed/f2vQe04_cS8?rel=0"
-                                title="Alex Bird and Anton Khvorov, Web3 Summit Apps Built on Polkadot"
+                        <a
+                            className="academy-video-frame academy-video-link academy-video-link--large"
+                            href={SUMMIT_FEATURE_VIDEO.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`Watch ${SUMMIT_FEATURE_VIDEO.title} on YouTube`}
+                        >
+                            <img
+                                src={youtubeThumbnail(SUMMIT_FEATURE_VIDEO.videoId)}
+                                alt=""
                                 loading="lazy"
-                                referrerPolicy="strict-origin-when-cross-origin"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowFullScreen
+                                referrerPolicy="no-referrer"
                             />
-                        </div>
+                            <span className="academy-video-play" aria-hidden="true">▶</span>
+                            <span className="academy-video-platform">Watch on YouTube</span>
+                        </a>
                         <div className="academy-summit-feature-copy">
-                            <span>Start here</span>
-                            <h3>Alex Bird and Anton Khvorov: Web3 Summit apps built on Polkadot.</h3>
-                            <p>
-                                This is the closest Summit talk to the Hackademy mission: products,
-                                host capabilities, Product SDK and the move from blockchain plumbing
-                                to builder-ready experiences.
-                            </p>
+                            <span>{SUMMIT_FEATURE_VIDEO.label}</span>
+                            <h3>{SUMMIT_FEATURE_VIDEO.title}</h3>
+                            <p>{SUMMIT_FEATURE_VIDEO.body}</p>
                             <a
-                                href="https://www.youtube.com/watch?v=f2vQe04_cS8&list=PLxVihxZC42nGa4LGhIGKNzn1ZZJMuv7Fg"
+                                href={SUMMIT_FEATURE_VIDEO.href}
                                 target="_blank"
                                 rel="noreferrer"
                             >
@@ -407,15 +421,13 @@ export default function Landing({
                     </article>
 
                     <aside className="academy-summit-playlist" aria-label="Web3 Summit 2026 playlist">
-                        <div className="academy-video-frame academy-video-frame--playlist">
-                            <iframe
-                                src={`https://www.youtube-nocookie.com/embed/videoseries?list=${SUMMIT_PLAYLIST_ID}`}
-                                title="Web3 Summit 2026 official playlist"
-                                loading="lazy"
-                                referrerPolicy="strict-origin-when-cross-origin"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowFullScreen
-                            />
+                        <div className="academy-playlist-card">
+                            <span>Full playlist</span>
+                            <strong>Web3 Summit 2026</strong>
+                            <p>
+                                Open the playlist directly on YouTube for reliable playback in host
+                                environments that block or strip embedded-player referrers.
+                            </p>
                         </div>
                         <a
                             href={`https://www.youtube.com/playlist?list=${SUMMIT_PLAYLIST_ID}`}
