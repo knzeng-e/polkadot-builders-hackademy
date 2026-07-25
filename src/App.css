@@ -2345,6 +2345,39 @@ header.header--wide { padding: 10px 24px; }
   font-size: 10px;
   line-height: 1.55;
 }
+.community-activation-card {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  color: var(--text-body);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.community-activation-card strong {
+  color: var(--text);
+  font-size: 12px;
+}
+.community-activation-card ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+}
+.community-activation-card code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.community-activation-card span {
+  color: var(--text2);
+}
 
 .community-loading, .community-empty {
   font-size: 13px;

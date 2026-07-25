@@ -32,10 +32,10 @@ and products built for humans.
 - Builder Proofs, Builder Power and Epistemon evolution are connected to verified
   practice.
 - Community comment bodies are stored as public Bulletin CIDs.
-- This branch adds a contract-ready Community index adapter: when `cdm.json`
-  contains a deployed `@tutorial/community` address and ABI, the UI reads/writes
-  the shared Devnet index. Until then, it clearly labels the device-local recovery
-  index.
+- The Community panel has a contract-ready adapter: when `cdm.json` contains a
+  deployed `@tutorial/community` address and ABI, the UI reads/writes the shared
+  Devnet index. Until then, it clearly labels the device-local recovery index and
+  shows maintainer activation commands.
 
 ## Delivery slices
 
@@ -43,7 +43,8 @@ and products built for humans.
 
 Make the Community panel real across users.
 
-Status: adapter implemented, contract deployment/configuration pending.
+Status: adapter and CDM activation workflow implemented; deployable CDM workspace,
+live contract deployment and cross-account verification pending.
 
 Backlog:
 
@@ -52,6 +53,9 @@ Backlog:
 - [x] Add deterministic loading, empty, error and retry states.
 - [x] Clarify public vs private data before posting.
 - [x] Add contract-ready adapter for `@tutorial/community`.
+- [x] Add maintainer CDM activation commands, runbook and `cdm.json` verifier.
+- [ ] Convert the current flat `contract/community.rs` source into a deployable
+  CDM Cargo package.
 - [ ] Deploy/install the Community contract so `cdm.json` includes address and ABI.
 - [ ] Confirm a post created by one account reloads for another account.
 - [ ] Add hide/report/block controls and rate-limit copy.
@@ -131,7 +135,8 @@ Backlog:
 
 ## Suggested next implementation order
 
-1. Deploy/install the Community contract and verify cross-account comment reloads.
+1. Run the Community activation flow, deploy/install the contract and verify
+   cross-account comment reloads.
 2. Add opt-in presence with aliases and expiry.
 3. Add contextual help requests and private text sessions.
 4. Add CASH support/gratitude flows.

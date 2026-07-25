@@ -150,6 +150,9 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the structured implementation backlog
 the order in which the Hackademy should gain shared community, presence, help, CASH and
 attestation capabilities.
 
+See [docs/COMMUNITY_SHARED_INDEX.md](docs/COMMUNITY_SHARED_INDEX.md) when activating
+the Community panel as a cross-account shared Hacker Space.
+
 ## Publish on the Products Devnet
 
 The academy teaches the official distribution path:
@@ -179,7 +182,7 @@ src/
   tutorial/
     curriculum.tsx       Nine phases, full Hero Path curriculum
     progress.ts          Load/save course progress
-    community.ts         Bulletin content plus the current local index
+    community.ts         Bulletin content plus local/shared Community index adapters
     types.ts             Curriculum and progress contracts
   components/
     TutorialShell.tsx    Track switcher, progress, sidebar, lesson pane
