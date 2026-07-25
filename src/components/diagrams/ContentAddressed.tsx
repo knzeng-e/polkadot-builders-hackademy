@@ -10,16 +10,16 @@ export default function ContentAddressed() {
                 role="img"
                 aria-labelledby="content-addressed-title content-addressed-description"
             >
-                <title id="content-addressed-title">Content-addressed Build Log storage</title>
+                <title id="content-addressed-title">Content-addressed Human Key storage</title>
                 <desc id="content-addressed-description">
-                    Build Log bytes are hashed into a deterministic CID stored through Bulletin.
+                    Human Key bytes are hashed into a deterministic CID stored through Bulletin.
                     The Product retains the latest CID as its pointer.
                 </desc>
                 {/* Data box */}
                 <rect x="10" y="60" width="120" height="64" rx="8" className="d-box d-box--data" />
                 <text x="70" y="83" className="d-label d-label--sm">Your data</text>
-                <text x="70" y="100" className="d-mono">{"{ title: \"Day 1\","}</text>
-                <text x="70" y="115" className="d-mono">{"  notes: […] }"}</text>
+                <text x="70" y="100" className="d-mono">{"{ alias: \"knzeng\","}</text>
+                <text x="70" y="115" className="d-mono">{"  scope: \"public\" }"}</text>
 
                 {/* Arrow 1 */}
                 <line x1="130" y1="92" x2="168" y2="92" className="d-arrow" markerEnd="url(#a2)" />

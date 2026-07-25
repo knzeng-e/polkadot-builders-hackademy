@@ -67,14 +67,16 @@ export default function LessonView({
                     {completed && <span className="lesson-done-badge">✓ Completed</span>}
                 </div>
                 <h1 className="lesson-title">{lesson.title}</h1>
-                <div className="lesson-objective">
-                    <span>Outcome</span>
-                    <p>{lesson.objective}</p>
-                </div>
                 {module && (
-                    <div className="builder-principle">
-                        <span>Builder mindset</span>
-                        <p>{module.principle}</p>
+                    <div className="lesson-builder-lens" aria-label="Mission and technical outcome">
+                        <div className="lesson-builder-lens__mission">
+                            <span>Why we build</span>
+                            <p>{module.principle}</p>
+                        </div>
+                        <div className="lesson-builder-lens__technical">
+                            <span>What you will engineer</span>
+                            <p>{lesson.objective}</p>
+                        </div>
                     </div>
                 )}
             </header>
@@ -164,8 +166,8 @@ export default function LessonView({
                     >
                         <span className="lesson-nav-direction" aria-hidden="true">Previous</span>
                         <span className="lesson-nav-title">
-                            <span aria-hidden="true">←</span>
-                            {prev.lesson.title}
+                            <span className="lesson-nav-arrow" aria-hidden="true">←</span>
+                            <span className="lesson-nav-label">{prev.lesson.title}</span>
                         </span>
                     </button>
                 ) : <span className="lesson-nav-spacer" aria-hidden="true" />}
@@ -178,8 +180,8 @@ export default function LessonView({
                     >
                         <span className="lesson-nav-direction" aria-hidden="true">Next</span>
                         <span className="lesson-nav-title">
-                            {next.lesson.title}
-                            <span aria-hidden="true">→</span>
+                            <span className="lesson-nav-label">{next.lesson.title}</span>
+                            <span className="lesson-nav-arrow" aria-hidden="true">→</span>
                         </span>
                     </button>
                 ) : (

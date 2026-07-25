@@ -17,8 +17,9 @@ export const modules: TutorialModule[] = [
         accent: "#e6007a",
         principle: (
             <>
-                Start with a person and a freedom they should gain. Decentralisation is useful only when it
-                removes a real dependency, protects human agency or makes an important claim independently verifiable.
+                Start with a human freedom worth protecting. Humanity Care Commons exists so identity,
+                care and solidarity can travel across borders without a platform owning the relationship.
+                Decentralisation earns its place only when it expands that agency.
             </>
         ),
         lessons: [
@@ -53,8 +54,8 @@ export const modules: TutorialModule[] = [
                         </ul>
                         <div className="lesson-callout lesson-callout--pink">
                             <strong>Course outcome:</strong> by the end, a person can open your Product at a
-                            memorable <code>.dot</code> name, create a signed Build Log entry, reload it, and
-                            verify the shared state.
+                            memorable <code>.dot</code> name, create a Human Key manifest, reload it, and
+                            verify a Care Circle support rule.
                         </div>
                     </>
                 ),
@@ -69,12 +70,12 @@ export const modules: TutorialModule[] = [
                     ),
                     prerequisites: [
                         <>Create a scratch file named <code>PRODUCT-NOTES.md</code> in the repository root, or use paper.</>,
-                        <>Keep the Build Log capstone unless you already have an equally small Product idea.</>,
+                        <>Use the Humanity Care Commons capstone unless you already have an equally small Product idea.</>,
                     ],
                     steps: [
                         {
                             where: "PRODUCT-NOTES.md · Product intent",
-                            action: <>Name one concrete person or role you want to help, such as “a hackathon builder reviewing yesterday’s work”.</>,
+                            action: <>Name one concrete person or role you want to help, such as “a traveller who needs trusted community support for urgent care”.</>,
                             expected: <>One audience narrow enough that you could interview a real person.</>,
                         },
                         {
@@ -82,20 +83,20 @@ export const modules: TutorialModule[] = [
                             action: (
                                 <>
                                     Complete: <code>For [person], my Product helps [outcome] without [central dependency].</code>
-                                    {" "}Example: <code>For a hackathon builder, my Product proves daily progress without relying on a private SaaS database.</code>
+                                    {" "}Example: <code>For a community member seeking care, Humanity Care Commons coordinates trusted support without exposing medical details to a platform.</code>
                                 </>
                             ),
                             expected: <>A sentence that names both user value and the dependency being removed.</>,
                         },
                         {
                             where: "PRODUCT-NOTES.md · Data",
-                            action: <>Write the smallest public record needed for that promise: title, note, author account and timestamp.</>,
-                            expected: <>A short field list with no secrets, private messages or unnecessary identity data.</>,
+                            action: <>Write the smallest public record needed for that promise: public alias, consent scope, request hash, attestation status and timestamp.</>,
+                            expected: <>A short field list with no diagnosis, private messages, seed phrases or unnecessary identity data.</>,
                         },
                         {
                             where: "Browser · systems sample",
                             action: <>Open the Rock Paper Scissors sample below and play one round. Observe the account, user action and changing result state; do not treat the game as the capstone.</>,
-                            expected: <>You can point to the three reusable Product boundaries that the Build Log will replace with its own domain logic.</>,
+                            expected: <>You can point to the three reusable Product boundaries that Humanity Care Commons will replace with its own domain logic.</>,
                         },
                     ],
                     checkpoint: "You have one audience, one outcome and one piece of persistent data.",
@@ -106,7 +107,7 @@ export const modules: TutorialModule[] = [
                             <>
                                 The game is a compact diagnostic Product: one obvious action produces state
                                 immediately, so account, persistence and shared-rule changes are easy to see.
-                                You are studying its boundaries, then applying them to the Build Log.
+                                You are studying its boundaries, then applying them to Humanity Care Commons.
                             </>
                         ),
                         observe: [
@@ -202,8 +203,8 @@ cdm build -n devnet`,
         accent: "#ff8a00",
         principle: (
             <>
-                Build truthful interfaces. If the host, account or network is unavailable, say so plainly and
-                give the person a recovery path instead of simulating success.
+                Trust begins with a truthful interface. When a person may be seeking care, never hide whether
+                the host, account or network is unavailable; show the real state and a clear recovery path.
             </>
         ),
         lessons: [
@@ -233,8 +234,8 @@ cdm build -n devnet`,
                     filename: "src/product.ts",
                     snippet: `import { createApp } from "@parity/product-sdk";
 
-export const buildLogProduct = createApp({
-  name: "build-log",
+export const humanityCareProduct = createApp({
+  name: "humanity-care",
   cloudStorage: { environment: "devnet" },
 });
 
@@ -260,8 +261,8 @@ export const buildLogProduct = createApp({
                             action: (
                                 <>
                                     If you do not already have a React project, run{" "}
-                                    <code>npm create vite@latest build-log -- --template react-ts</code>, then{" "}
-                                    <code>cd build-log</code> and <code>npm install</code>. If you are using the
+                                    <code>npm create vite@latest humanity-care -- --template react-ts</code>, then{" "}
+                                    <code>cd humanity-care</code> and <code>npm install</code>. If you are using the
                                     starter, open its root folder instead.
                                 </>
                             ),
@@ -379,9 +380,9 @@ export const buildLogProduct = createApp({
         accent: "#7c3aed",
         principle: (
             <>
-                Signing authority belongs to the person. The host may expose an app-scoped Product account,
-                but the Product never owns its key. Ask for consent at the moment of value, minimise what you
-                request and never turn possession of a key into a claim about someone’s identity.
+                Identity belongs with the person, not the Product. Ask for consent at the moment of value,
+                request the minimum authority and keep the Human Key portable so participation never becomes
+                dependence on one application.
             </>
         ),
         lessons: [
@@ -440,7 +441,7 @@ export async function connectFirstAccount() {
                     steps: [
                         {
                             where: "Editor · src/App.tsx",
-                            action: <>Add a short explanation beside the Connect action: the account authors Build Log entries and the Product never receives the private key.</>,
+                            action: <>Add a short explanation beside the Connect action: the account owns the Human Key and signs Care Circle actions, while the Product never receives the private key.</>,
                             expected: <>The purpose is visible before the host permission prompt opens.</>,
                         },
                         {
@@ -529,8 +530,9 @@ export async function connectFirstAccount() {
         accent: "#0070f3",
         principle: (
             <>
-                Prefer evidence over hidden authority. Show which network produced a result and design every
-                important claim so another person can verify it independently.
+                Solidarity needs trust without blind dependence. Show which network produced a result and
+                turn every important claim into evidence that a member, clinician or supporter can verify
+                independently.
             </>
         ),
         lessons: [
@@ -683,22 +685,23 @@ export async function readDevnetStatus(address: string) {
         title: "Give it memory",
         icon: "◇",
         kicker: "Persist",
-        outcome: "Store and recover a Build Log entry from Bulletin by CID.",
+        outcome: "Store and recover a Human Key manifest from Bulletin by CID.",
         accent: "#00a878",
         principle: (
             <>
-                Permanence creates responsibility. Store the minimum public data, explain who can read it and
-                treat deletion, privacy and consent as architecture decisions rather than policy copy.
+                Portability must not become surveillance. A Human Key should carry useful context between
+                communities while exposing as little as possible; privacy, consent and retention are
+                architecture decisions.
             </>
         ),
         lessons: [
             {
                 id: "store-build-log",
-                title: "Persist the Build Log",
+                title: "Persist the Human Key",
                 duration: "24 min",
                 track: "both",
                 kind: "build",
-                objective: "Upload bytes, retain the CID and fetch the exact content after reload.",
+                objective: "Upload a public Human Key manifest, retain the CID and fetch the exact content after reload.",
                 concept: (
                     <>
                         <p>
@@ -716,17 +719,19 @@ export async function readDevnetStatus(address: string) {
                 diagram: <ContentAddressed />,
                 code: {
                     language: "typescript",
-                    filename: "src/build-log.ts",
+                    filename: "src/human-key.ts",
                     snippet: `const cloud = app.cloudStorage;
 if (!cloud) throw new Error("Cloud Storage is disabled");
 
-const entry = {
-  title: "My first Devnet build",
-  note: "Connected an account and read Asset Hub",
+const manifest = {
+  schema: "human-key/v1",
+  publicAlias: "knzeng.01",
+  purpose: "Coordinate care support with consent",
+  consentScope: "public-profile-only",
   createdAt: new Date().toISOString(),
 };
 
-const bytes = new TextEncoder().encode(JSON.stringify(entry));
+const bytes = new TextEncoder().encode(JSON.stringify(manifest));
 const uploaded = await cloud.upload(bytes);
 if (!uploaded.ok) throw uploaded.error;
 
@@ -736,14 +741,14 @@ if (!fetched.ok) throw fetched.error;
 const restored = JSON.parse(new TextDecoder().decode(fetched.value));`,
                 },
                 lab: {
-                    title: "Prove persistence with a reload",
+                    title: "Prove the Human Key survives a reload",
                     purpose: (
                         <>
-                            Move the Build Log’s canonical bytes out of the browser while keeping the data
-                            model small and public. The reload is the proof that the record outlives React state.
+                            Move the Human Key’s public manifest out of the browser while keeping the data
+                            model small and consent-scoped. The reload is the proof that the record outlives React state.
                         </>
                     ),
-                    file: "src/features/build-log.ts",
+                    file: "src/features/human-key.ts",
                     prerequisites: [
                         <>
                             Copy the selected SS58 address shown by the Product. In the{" "}
@@ -751,13 +756,13 @@ const restored = JSON.parse(new TextDecoder().decode(fetched.value));`,
                                 Bulletin Chain Console
                             </a>, select <strong>Products Devnet → Faucet</strong> and authorise that address.
                         </>,
-                        <>Confirm the entry contains no secret or personal data; Bulletin content is public.</>,
+                        <>Confirm the manifest contains no medical data, diagnosis, prescription, seed phrase or private message; Bulletin content is public.</>,
                     ],
                     steps: [
                         {
-                            where: "Editor · src/features/build-log.ts",
-                            action: <>Create a typed entry with <code>title</code>, <code>note</code>, <code>author</code> and <code>createdAt: new Date().toISOString()</code>.</>,
-                            expected: <>A JSON-serialisable public record with no browser-only values.</>,
+                            where: "Editor · src/features/human-key.ts",
+                            action: <>Create a typed manifest with <code>schema</code>, <code>publicAlias</code>, <code>owner</code>, <code>consentScope</code> and <code>createdAt: new Date().toISOString()</code>.</>,
+                            expected: <>A JSON-serialisable public record with no browser-only values and no medical details.</>,
                         },
                         {
                             where: "Editor · Product initialisation",
@@ -765,22 +770,22 @@ const restored = JSON.parse(new TextDecoder().decode(fetched.value));`,
                             expected: <>Uploads target Products Devnet Bulletin, not Paseo or another preset.</>,
                         },
                         {
-                            where: "Editor · saveBuildLog()",
-                            action: <>Encode <code>JSON.stringify(entry)</code> with <code>TextEncoder</code>, call <code>cloud.upload(bytes)</code>, check <code>uploaded.ok</code>, and retain only <code>uploaded.value</code> as the latest CID pointer.</>,
+                            where: "Editor · saveHumanKey()",
+                            action: <>Encode <code>JSON.stringify(manifest)</code> with <code>TextEncoder</code>, call <code>cloud.upload(bytes)</code>, check <code>uploaded.ok</code>, and retain only <code>uploaded.value</code> as the latest CID pointer.</>,
                             expected: <>The UI shows the returned CID only after the SDK reports success.</>,
                         },
                         {
-                            where: "Editor · loadBuildLog()",
+                            where: "Editor · loadHumanKey()",
                             action: <>Read the CID pointer, call <code>cloud.fetch(cid)</code>, check the Result, decode the bytes and parse the JSON.</>,
                             expected: <>Missing CID, failed fetch and malformed JSON produce different recovery messages.</>,
                         },
                         {
                             where: "Polkadot host · manual test",
-                            action: <>Save “My first Devnet build”, copy its CID, perform a full page reload, and confirm the same title, note and author return.</>,
-                            expected: <>The recovered UI and copied CID match the entry created before reload.</>,
+                            action: <>Save “Human Key v1”, copy its CID, perform a full page reload, and confirm the same alias, consent scope and owner return.</>,
+                            expected: <>The recovered UI and copied CID match the manifest created before reload.</>,
                         },
                     ],
-                    checkpoint: "After a full reload, the same entry is reconstructed from its CID.",
+                    checkpoint: "After a full reload, the same Human Key manifest is reconstructed from its CID.",
                 },
                 aiTips: [
                     {
@@ -821,7 +826,7 @@ const restored = JSON.parse(new TextDecoder().decode(fetched.value));`,
                         </p>
                         <div className="lesson-callout lesson-callout--warning">
                             <strong>Public means public.</strong> Do not upload secrets, access tokens, seed
-                            phrases or personal data you expect to erase later.
+                            phrases, medical details or personal data you expect to erase later.
                         </div>
                     </>
                 ),
@@ -837,15 +842,17 @@ const restored = JSON.parse(new TextDecoder().decode(fetched.value));`,
                 ),
                 code: {
                     language: "typescript",
-                    filename: "src/types/build-log.ts",
-                    snippet: `type BuildLogDocument = {
-  schema: "build-log/v1";
+                    filename: "src/types/human-key.ts",
+                    snippet: `type HumanKeyDocument = {
+  schema: "human-key/v1";
   previous?: string;
-  author: string;
-  entries: Array<{
+  owner: string;
+  publicAlias: string;
+  consentScope: "public-profile-only";
+  evidence: Array<{
     id: string;
-    title: string;
-    note: string;
+    label: string;
+    cid: string;
     createdAt: string;
   }>;
 };`,
@@ -871,8 +878,9 @@ const restored = JSON.parse(new TextDecoder().decode(fetched.value));`,
         accent: "#e6007a",
         principle: (
             <>
-                A resilient Product should not disappear because one company changes its terms. Keep delivery
-                inspectable, ownership explicit and the source available so people can continue without you.
+                Access to a care commons should not disappear when one company changes its terms. Keep
+                delivery inspectable, ownership explicit and source moddable so communities can continue
+                without the original builder.
             </>
         ),
         lessons: [
@@ -906,14 +914,14 @@ npm run build               # emits ./dist
 
 dotns account address
 dotns account map --env devnet
-dotns lookup name build-log --env devnet
-dotns register domain -n build-log --env devnet
+dotns lookup name humanity-care --env devnet
+dotns register domain -n humanity-care --env devnet
 
-pad ./dist build-log.dot --env devnet --mnemonic "$MNEMONIC"
+pad ./dist humanity-care.dot --env devnet --mnemonic "$MNEMONIC"
 
 # Verify independently
-dotns lookup owner-of build-log --env devnet
-dotns content view build-log --env devnet`,
+dotns lookup owner-of humanity-care --env devnet
+dotns content view humanity-care --env devnet`,
                 },
                 lab: {
                     title: "Complete the three-proof deploy",
@@ -927,7 +935,7 @@ dotns content view build-log --env devnet`,
                     prerequisites: [
                         <>Open a terminal in the repository root, the folder containing <code>package.json</code>. The <code>dist/</code> folder is created later by <code>npm run build</code>.</>,
                         <>If <code>pad --version</code> or <code>dotns --version</code> fails, install the CLIs with <code>npm i -g @polkadot-community-foundation/dotns-cli @polkadot-community-foundation/polkadot-app-deploy</code>.</>,
-                        <>Choose a unique label such as <code>human-build-log42</code>. In commands below, replace <code>&lt;name&gt;</code> with the label only, without <code>.dot</code>.</>,
+                        <>Choose a unique label such as <code>humanity-care42</code>. In commands below, replace <code>&lt;name&gt;</code> with the label only, without <code>.dot</code>.</>,
                         <>Keep the mnemonic in the current shell as <code>$MNEMONIC</code>; never paste it into source, screenshots or command output.</>,
                     ],
                     steps: [
@@ -1025,8 +1033,8 @@ dotns content view build-log --env devnet`,
                             the static bundle from Bulletin.
                         </p>
                         <ol className="concept-steps">
-                            <li>The user opens <code>build-log.dev-dot.li</code>.</li>
-                            <li>The gateway resolves <code>build-log.dot</code>.</li>
+                            <li>The user opens <code>humanity-care.dev-dot.li</code>.</li>
+                            <li>The gateway resolves <code>humanity-care.dot</code>.</li>
                             <li>The resolver returns the bundle CID.</li>
                             <li>The gateway fetches bytes whose content matches that CID.</li>
                         </ol>
@@ -1062,24 +1070,25 @@ dotns content view build-log --env devnet`,
         accent: "#6d5dfc",
         principle: (
             <>
-                Put only necessary shared rules on the decentralised computer. Make those rules small, public
-                and predictable, especially for the participant with the least power.
+                Encode only the shared rule needed to make support trustworthy. The network may prove that a
+                clinician attested a request hash; it should never become a repository for someone’s medical
+                life. Keep rules small, public and predictable.
             </>
         ),
         lessons: [
             {
                 id: "deploy-contract",
-                title: "Deploy shared Product rules",
+                title: "Deploy Care Circle rules",
                 duration: "32 min",
                 track: "both",
                 kind: "build",
-                objective: "Publish a uniquely named contract package and verify its ABI and registry entry.",
+                objective: "Publish a Care Circle attestation package and verify its ABI and registry entry.",
                 concept: (
                     <>
                         <p>
-                            Move only the rule that must be shared into a contract. For the Build Log, a small
-                            endorsement counter is enough: one address can endorse a document CID once, and
-                            everyone reads the same count.
+                            Move only the rule that must be shared into a contract. For Humanity Care Commons, the
+                            first Care Circle rule is compact: a verifier account can attest a request hash once,
+                            and the contract stores no diagnosis, treatment note or private medical content.
                         </p>
                         <p>
                             Contracts run as PolkaVM bytecode through <code>pallet-revive</code> on Asset Hub.
@@ -1106,7 +1115,7 @@ cdm build -n devnet
 
 cdm deploy -n devnet
 # Verify the package by resolving it from an empty folder:
-# cdm install @yourname/build-log-endorsements -n devnet`,
+# cdm install @yourname/care-circle-attestations -n devnet`,
                 },
                 lab: {
                     title: "Publish a contract package you can consume",
@@ -1121,13 +1130,13 @@ cdm deploy -n devnet
                     prerequisites: [
                         <>Run this lab on a laptop with Node 22+. If <code>cdm --version</code> fails, install it with <code>npm i -g @polkadot-community-foundation/cdm-cli</code>.</>,
                         <>Use your own CDM account, not the shared dev account. Generate one with <code>cdm init -n devnet</code> or import one with <code>cdm account set -n devnet --mnemonic "&lt;12 or 24 words&gt;"</code>.</>,
-                        <>Choose a globally unique package such as <code>@yourname/build-log-endorsements</code>. Do not reuse tutorial placeholders.</>,
+                        <>Choose a globally unique package such as <code>@yourname/care-circle-attestations</code>. Do not reuse tutorial placeholders.</>,
                     ],
                     steps: [
                         {
                             where: "PRODUCT-NOTES.md · invariant",
-                            action: <>Write exactly one rule: “an account can endorse a given Build Log CID at most once.” List the minimum storage and read methods needed to verify it.</>,
-                            expected: <>Large Build Log text stays on Bulletin; the contract stores only the shared rule and compact index data.</>,
+                            action: <>Write exactly one rule: “a verifier account can attest a given Care Request hash at most once.” List the minimum storage and read methods needed to verify it.</>,
+                            expected: <>Private medical context stays off-chain and off public storage; the contract stores only the request hash, verifier and compact status data.</>,
                         },
                         {
                             where: "Terminal · repository root",
@@ -1166,7 +1175,7 @@ cdm deploy -n devnet
                         },
                         {
                             where: "Terminal · independent resolution check",
-                            action: <>From an empty temporary folder, run <code>cdm install @yourname/build-log-endorsements -n devnet</code>.</>,
+                            action: <>From an empty temporary folder, run <code>cdm install @yourname/care-circle-attestations -n devnet</code>.</>,
                             expected: <>Install resolves the package you just deployed. A “not found in registry” result means deployment/registration is incomplete or the name differs.</>,
                         },
                     ],
@@ -1177,7 +1186,7 @@ cdm deploy -n devnet
                         type: "build",
                         title: "Shrink the contract before writing it",
                         rationale: "The safest contract is the smallest enforceable shared rule.",
-                        prompt: `Design the smallest PolkaVM contract for this invariant: "an address can endorse a Build Log document CID at most once". Define storage, methods, events, errors and read APIs. Keep large document data on Bulletin. Explain replay, unbounded-growth and package-upgrade risks before producing code.`,
+                        prompt: `Design the smallest PolkaVM contract for this invariant: "a verifier account can attest a Care Request hash at most once". Define storage, methods, events, errors and read APIs. Keep diagnosis, prescriptions and medical act details out of contract state and public storage. Explain replay, unbounded-growth, verifier-governance and false-attestation risks before producing code.`,
                     },
                 ],
                 resources: [
@@ -1223,7 +1232,7 @@ cdm deploy -n devnet
                 ),
                 code: {
                     language: "typescript",
-                    filename: "src/contracts/endorsements.ts",
+                    filename: "src/contracts/careCircle.ts",
                     snippet: `import {
   createContract,
   createContractRuntimeFromClient,
@@ -1236,17 +1245,17 @@ const runtime = createContractRuntimeFromClient(
   devnet_asset_hub,
 );
 
-const endorsements = createContract(
+const careCircle = createContract(
   runtime,
   resolvedAddress,
   resolvedAbi,
   { signerManager: wallet },
 );
 
-const read = await endorsements.countFor.query(documentCid);
+const read = await careCircle.attestationCountFor.query(requestHash);
 if (!read.success) throw new Error("Contract query failed");
 
-await endorsements.endorse.tx(documentCid);`,
+await careCircle.attestLegitimateNeed.tx(requestHash);`,
                 },
                 lab: {
                     title: "Wire one read and one signed write",
@@ -1256,36 +1265,36 @@ await endorsements.endorse.tx(documentCid);`,
                             not open a signing prompt, while changing it should happen only after a deliberate action.
                         </>
                     ),
-                    file: "src/features/endorsements.ts",
+                    file: "src/features/care-circle.ts",
                     prerequisites: [
-                        <>The previous lab deployed the package and <code>cdm.json</code> contains its Devnet address and ABI.</>,
+                        <>The previous lab deployed the Care Circle package and <code>cdm.json</code> contains its Devnet address and ABI.</>,
                         <>The Product already has a selected host account; use its signer rather than importing a mnemonic into frontend code.</>,
                     ],
                     steps: [
                         {
-                            where: "Editor · src/features/endorsements.ts",
+                            where: "Editor · src/features/care-circle.ts",
                             action: <>Create the Devnet Asset Hub runtime, read the package address and ABI from the CDM output, and construct the contract with <code>&#123; signerManager: wallet &#125;</code>.</>,
                             expected: <>No address or registry value copied from Paseo, Summit or another package.</>,
                         },
                         {
-                            where: "Editor · loadEndorsementCount(cid)",
-                            action: <>Call <code>countFor.query(cid)</code>, check <code>read.success</code>, and return the decoded value without requesting a signature.</>,
-                            expected: <>Opening the Build Log displays the count with no host approval dialog.</>,
+                            where: "Editor · loadAttestationCount(requestHash)",
+                            action: <>Call <code>attestationCountFor.query(requestHash)</code>, check <code>read.success</code>, and return the decoded value without requesting a signature.</>,
+                            expected: <>Opening a Care Request displays its attestation status with no host approval dialog.</>,
                         },
                         {
-                            where: "Editor · Endorse button handler",
-                            action: <>Call <code>endorse.tx(cid)</code> only from the button click. Disable the button while pending and describe the exact rule being authorised.</>,
+                            where: "Editor · Attest button handler",
+                            action: <>Call <code>attestLegitimateNeed.tx(requestHash)</code> only from the button click. Disable the button while pending and describe the exact rule being authorised.</>,
                             expected: <>One understandable signature request follows one deliberate click.</>,
                         },
                         {
                             where: "Editor · result states",
                             action: <>Render distinct messages for query failure, rejected signature, contract revert, submitted transaction and confirmed inclusion.</>,
-                            expected: <>A duplicate endorsement is explained as a rule violation, not “something went wrong”.</>,
+                            expected: <>A duplicate attestation is explained as a rule violation, not “something went wrong”.</>,
                         },
                         {
                             where: "Polkadot host · two-account test",
-                            action: <>Endorse the same CID with account A, retry with A, then switch to account B and endorse once. Re-query after every included transaction.</>,
-                            expected: <>The shared count progresses 0 → 1, stays 1 on duplicate A, then becomes 2 for B.</>,
+                            action: <>Attest the same request hash with verifier account A, retry with A, then switch to verifier account B and attest once. Re-query after every included transaction.</>,
+                            expected: <>The shared count progresses 0 to 1, stays 1 on duplicate A, then becomes 2 for B.</>,
                         },
                         {
                             where: "Terminal · repository root",
@@ -1293,7 +1302,7 @@ await endorsements.endorse.tx(documentCid);`,
                             expected: <>The contract integration type-checks against the deployed ABI.</>,
                         },
                     ],
-                    checkpoint: "Two accounts see the same count, and duplicate endorsement returns a clear rule violation.",
+                    checkpoint: "Two accounts see the same attestation count, and duplicate attestation returns a clear rule violation.",
                 },
                 resources: [
                     {
@@ -1322,8 +1331,8 @@ await endorsements.endorse.tx(documentCid);`,
         accent: "#00a878",
         principle: (
             <>
-                Products are for humans, not metrics. Accessibility, privacy, recovery and comprehensible
-                consent are core functionality; adoption never justifies taking control away from the user.
+                A human-centred Product succeeds when people can understand it, consent, recover and leave.
+                Accessibility, privacy and continuity are core functionality, not polish added after launch.
             </>
         ),
         lessons: [
@@ -1343,8 +1352,8 @@ await endorsements.endorse.tx(documentCid);`,
                         <ol className="concept-steps">
                             <li>Open the Product from its <code>.dot</code> gateway URL.</li>
                             <li>Connect an account and explain the permission request.</li>
-                            <li>Create a Build Log entry and recover it after reload.</li>
-                            <li>Endorse it from a second account and observe shared contract state.</li>
+                            <li>Create a Human Key manifest and recover it after reload.</li>
+                            <li>Create a Care Request hash and attest it from a verifier account.</li>
                             <li>Verify the domain owner, bundle CID and contract package.</li>
                         </ol>
                     </>
@@ -1370,12 +1379,12 @@ await endorsements.endorse.tx(documentCid);`,
                         },
                         {
                             where: "Browser · live gateway URL",
-                            action: <>Use only the keyboard to connect, create a Build Log entry, reload it and endorse it. Repeat at 375 px width and with reduced motion enabled.</>,
+                            action: <>Use only the keyboard to connect, create a Human Key, reload it and view the Care Request attestation state. Repeat at 375 px width and with reduced motion enabled.</>,
                             expected: <>Focus stays visible, content remains readable, and motion is not required to understand state.</>,
                         },
                         {
                             where: "Polkadot host · recovery matrix",
-                            action: <>Test Reject on account/signing prompts, one offline query, missing or expired Bulletin authorisation, and a duplicate contract endorsement.</>,
+                            action: <>Test Reject on account/signing prompts, one offline query, missing or expired Bulletin authorisation, and a duplicate contract attestation.</>,
                             expected: <>Every failure names the failed boundary, preserves safe user input and offers one next action.</>,
                         },
                         {
@@ -1394,7 +1403,7 @@ await endorsements.endorse.tx(documentCid);`,
                         },
                         {
                             where: "Fresh tester · observed journey",
-                            action: <>Ask the tester to open, connect, publish, reload and endorse without verbal help. Record where they hesitate before changing the UI.</>,
+                            action: <>Ask the tester to open, connect, publish, reload and inspect the attestation status without verbal help. Record where they hesitate before changing the UI.</>,
                             expected: <>The tester completes the journey and can explain where the bytes, name and shared rule live.</>,
                         },
                     ],
@@ -1455,7 +1464,7 @@ await endorsements.endorse.tx(documentCid);`,
 const proof = await app.wallet.signMessageWithDotNsIdentity({
   peopleChain: devnet_individuality,
   username: "alice", // omit to use the primary .dot name
-  message: "Link this Build Log to my chosen .dot identity",
+  message: "Link this Human Key to my chosen .dot identity",
 });
 
 proof.username;   // exact People-chain username
@@ -1506,21 +1515,22 @@ proof.signature;  // Uint8Array`,
     {
         id: "social",
         number: "08",
-        title: "Make it social",
+        title: "Coordinate care",
         icon: "◌",
-        kicker: "Hacker Space",
-        outcome: "Add presence, help, conversation and gratitude without turning people into platform inventory.",
+        kicker: "Care Circle",
+        outcome: "Add presence, care requests, clinician attestation, conversation and CASH support without exposing medical details.",
         accent: "#0070f3",
         principle: (
             <>
-                Social features must increase agency. Presence is opt-in, help is contextual, money is explicit,
-                and reputation must come from useful action rather than attention or payment.
+                Care is a relationship, not content. Presence is voluntary, medical context stays private,
+                attestation establishes a narrow trust signal and financial support expresses solidarity
+                without buying reputation, priority or human worth.
             </>
         ),
         lessons: [
             {
                 id: "presence-statement-store",
-                title: "Show opt-in Hacker Space presence",
+                title: "Show opt-in Care Circle presence",
                 duration: "22 min",
                 track: "deep",
                 kind: "build",
@@ -1528,21 +1538,21 @@ proof.signature;  // Uint8Array`,
                 concept: (
                     <>
                         <p>
-                            Real-time social feeling starts with a modest promise: show who is available now,
+                            Real-time solidarity starts with a modest promise: show who is available now,
                             not where every person is forever. Statement Store is built for small, signed,
-                            short-lived statements, so it fits presence better than permanent storage.
+                            short-lived statements, so it fits Care Circle presence better than permanent storage.
                         </p>
                         <ul className="concept-list">
                             <li><strong>Opt-in:</strong> no presence is published until the person turns it on.</li>
                             <li><strong>Small payload:</strong> keep the JSON under 512 bytes.</li>
-                            <li><strong>Expiry:</strong> stale builders disappear automatically after the TTL.</li>
-                            <li><strong>Privacy:</strong> publish an alias and coarse status before exact lesson context.</li>
+                            <li><strong>Expiry:</strong> stale participants disappear automatically after the TTL.</li>
+                            <li><strong>Privacy:</strong> publish an alias and optional role, not precise location or medical context.</li>
                         </ul>
                     </>
                 ),
                 code: {
                     language: "typescript",
-                    filename: "src/social/presence.ts",
+                    filename: "src/care/presence.ts",
                     snippet: `import {
   ChannelStore,
   StatementStoreClient,
@@ -1551,30 +1561,30 @@ proof.signature;  // Uint8Array`,
 type Presence = {
   type: "presence";
   alias: string;
-  status: "available" | "focused";
-  lessonId?: string;
+  status: "available" | "clinician-available" | "focused";
+  role?: "member" | "clinician" | "supporter";
   updatedAt: number;
 };
 
 export async function createPresenceStore(accountAddress: string) {
   const client = new StatementStoreClient({
-    appName: "product-builders-hackademy",
+    appName: "humanity-care",
     defaultTtlSeconds: 30,
   });
 
   await client.connect({ mode: "host", accountId: [accountAddress, 42] });
 
   const channels = new ChannelStore<Presence>(client, {
-    topic2: "hackademy-presence",
+    topic2: "care-circle-presence",
   });
 
   return {
-    async heartbeat(alias: string, lessonId?: string) {
+    async heartbeat(alias: string, role?: Presence["role"]) {
       return channels.write(\`presence/\${accountAddress}\`, {
         type: "presence",
         alias,
         status: "available",
-        lessonId,
+        role,
         updatedAt: Date.now(),
       });
     },
@@ -1592,11 +1602,11 @@ export async function createPresenceStore(accountAddress: string) {
                     title: "Create the presence adapter",
                     purpose: (
                         <>
-                            Add the smallest reusable layer for Hacker Space presence. The UI can come later;
+                            Add the smallest reusable layer for Care Circle presence. The UI can come later;
                             first prove the payload, channel and privacy boundary.
                         </>
                     ),
-                    file: "src/social/presence.ts + package.json",
+                    file: "src/care/presence.ts + package.json",
                     prerequisites: [
                         <>Run this LAB in the repository root; keep the Product open in a supported host for host mode.</>,
                         <>Install the Statement Store package with <code>npm install @parity/product-sdk-statement-store</code> when you implement the adapter.</>,
@@ -1608,8 +1618,8 @@ export async function createPresenceStore(accountAddress: string) {
                             expected: <>The dependency tree shows one installed Statement Store version.</>,
                         },
                         {
-                            where: "Editor · src/social/presence.ts",
-                            action: <>Create the adapter from the example and keep the payload to alias, status, optional lesson ID and timestamp.</>,
+                            where: "Editor · src/care/presence.ts",
+                            action: <>Create the adapter from the example and keep the payload to alias, status, optional role/context and timestamp.</>,
                             expected: <>The file has no private message, exact location, email, full profile or persistent tracking ID.</>,
                         },
                         {
@@ -1630,7 +1640,7 @@ export async function createPresenceStore(accountAddress: string) {
                         type: "debug",
                         title: "Audit the presence payload",
                         rationale: "Presence becomes surveillance if the payload is too rich or too durable.",
-                        prompt: `Review this Hacker Space presence payload and UI flow. Check the 512-byte Statement Store limit, TTL behavior, opt-in default, alias privacy, lesson visibility, block/mute needs and stale user cleanup. Return the smallest changes that reduce tracking risk.`,
+                        prompt: `Review this Care Circle presence payload and UI flow. Check the 512-byte Statement Store limit, TTL behavior, opt-in default, alias privacy, role display, block/mute needs and stale user cleanup. Return the smallest changes that reduce tracking risk.`,
                     },
                 ],
                 resources: [
@@ -1650,103 +1660,121 @@ export async function createPresenceStore(accountAddress: string) {
             },
             {
                 id: "help-request-stream",
-                title: "Let builders ask for help in context",
+                title: "Publish a care request with attestation",
                 duration: "24 min",
                 track: "deep",
                 kind: "build",
-                objective: "Publish a scoped help request that another builder can accept without leaking private chat.",
+                objective: "Publish a scoped Care Request that a clinician can attest without revealing medical details.",
                 concept: (
                     <>
                         <p>
-                            A good help request carries just enough context for another builder to decide
-                            whether they can help. The public signal should contain the LAB, problem type and
-                            language preference, not the full debugging conversation.
+                            A good Care Request carries just enough public context for a community to coordinate
+                            support: requester alias, broad category, requested amount, request hash and status.
+                            It must not contain symptoms, diagnosis, prescriptions or treatment notes.
                         </p>
                         <p>
-                            Treat public help requests as a lobby. Once accepted, move the actual conversation
-                            to a private host-mediated channel.
+                            The trust layer is a separate clinician attestation. With the patient’s consent, a
+                            doctor or recognised verifier signs that the request is legitimate. The public claim
+                            is limited to legitimacy for a hash; the medical act stays private.
                         </p>
                     </>
                 ),
                 code: {
                     language: "typescript",
-                    filename: "src/social/helpRequests.ts",
+                    filename: "src/care/careRequests.ts",
                     snippet: `import { ChannelStore, StatementStoreClient } from
   "@parity/product-sdk-statement-store";
 
-type HelpRequest = {
-  type: "help-request";
+type CareRequest = {
+  type: "care-request";
   id: string;
-  lessonId: string;
-  kind: "explain" | "debug" | "brainstorm" | "deploy";
+  requestHash: string;
+  category: "consultation" | "medicine" | "procedure" | "travel" | "other";
+  requestedCash: string;
   language: "en" | "fr";
   summary: string;
   requesterAlias: string;
+  attestation?: {
+    verifierAlias: string;
+    statementHash: string;
+    scope: "legitimate-care-need-only";
+  };
   createdAt: number;
-  status: "open" | "accepted" | "closed";
+  status: "open" | "attested" | "supported" | "closed";
 };
 
-export function createHelpRequestStore(client: StatementStoreClient) {
-  return new ChannelStore<HelpRequest>(client, {
-    topic2: "hackademy-help-requests",
+export type ClinicianAttestation = {
+  type: "clinician-attestation";
+  requestHash: string;
+  verifierAlias: string;
+  patientConsent: true;
+  claim: "legitimate-care-need";
+  noMedicalDetails: true;
+  createdAt: number;
+};
+
+export function createCareRequestStore(client: StatementStoreClient) {
+  return new ChannelStore<CareRequest>(client, {
+    topic2: "care-circle-requests",
   });
 }
 
-export async function publishHelpRequest(
-  store: ChannelStore<HelpRequest>,
-  request: Omit<HelpRequest, "type" | "createdAt" | "status">,
+export async function publishCareRequest(
+  store: ChannelStore<CareRequest>,
+  request: Omit<CareRequest, "type" | "createdAt" | "status">,
 ) {
-  return store.write(\`help/\${request.id}\`, {
+  return store.write(\`care/\${request.id}\`, {
     ...request,
-    type: "help-request",
+    type: "care-request",
     createdAt: Date.now(),
     status: "open",
   });
 }`,
                 },
                 lab: {
-                    title: "Publish a help request from a LAB",
+                    title: "Publish a Care Request without medical disclosure",
                     purpose: (
                         <>
-                            Turn isolation into peer learning. The request should be public enough to route help,
-                            but private enough that the learner keeps control over the actual problem details.
+                            Build the trust surface for informal solidarity. The request should be public enough
+                            to route support, while the clinician confirms legitimacy without revealing the
+                            patient’s medical situation.
                         </>
                     ),
-                    file: "src/social/helpRequests.ts + LAB UI",
+                    file: "src/care/careRequests.ts + Care Circle UI",
                     prerequisites: [
                         <>Complete the presence adapter LAB or reuse the same connected <code>StatementStoreClient</code>.</>,
-                        <>Pick one LAB that often creates confusion, such as contract deployment or Bulletin authorization.</>,
+                        <>Prepare a fake Devnet scenario only. Do not enter real medical details into the public payload.</>,
                     ],
                     steps: [
                         {
-                            where: "Editor · src/social/helpRequests.ts",
-                            action: <>Create the request model and store. Keep <code>summary</code> short enough that the full payload stays under 512 bytes.</>,
-                            expected: <>The request has lesson ID, help type, language, short summary, alias and status.</>,
+                            where: "Editor · src/care/careRequests.ts",
+                            action: <>Create the request and attestation models. Keep the public request under 512 bytes and store only <code>requestHash</code>, broad category, amount, alias and status.</>,
+                            expected: <>The public statement contains no diagnosis, treatment, private document URL, full legal identity or chat transcript.</>,
                         },
                         {
-                            where: "Editor · LAB UI",
-                            action: <>Add an <code>Ask for help</code> action that pre-fills the current lesson and lets the user choose explanation, debugging, brainstorming or deployment help.</>,
-                            expected: <>The learner does not need to retype the course context.</>,
+                            where: "Editor · Care Request form",
+                            action: <>Add a consent checkbox that says the private medical context stays outside the public channel, then derive or paste a <code>requestHash</code> for the private case file.</>,
+                            expected: <>A user cannot publish until they have acknowledged what becomes public.</>,
                         },
                         {
                             where: "Browser · two-account test",
-                            action: <>Publish a request from one session and accept it from another by writing the same channel with <code>status: "accepted"</code>.</>,
-                            expected: <>Only one active helper is shown, and the request no longer appears as open.</>,
+                            action: <>Publish a request from one session and add a clinician attestation from another account by writing the same request with <code>status: "attested"</code>.</>,
+                            expected: <>The request becomes “attested” without showing the underlying medical facts.</>,
                         },
                         {
-                            where: "README.md · social boundary",
-                            action: <>Document that the public request is not the chat transcript and must not include secrets, mnemonics or private user data.</>,
-                            expected: <>A learner knows what is public before pressing submit.</>,
+                            where: "README.md · care boundary",
+                            action: <>Document that a clinician attestation proves only legitimacy for a request hash. It is not a diagnosis, prescription, insurance decision or public medical record.</>,
+                            expected: <>A learner knows what is public before pressing submit and what must remain private.</>,
                         },
                     ],
-                    checkpoint: "A contextual help request can be published, accepted and closed without exposing the conversation.",
+                    checkpoint: "A Care Request can be published and clinically attested without exposing medical details.",
                 },
                 aiTips: [
                     {
                         type: "explore",
-                        title: "Design the help session protocol",
-                        rationale: "Peer learning needs structure or it becomes noisy support chat.",
-                        prompt: `Design a 20-minute Product Builders Hackademy help session protocol. Include request fields, acceptance rules, privacy labels, close-out questions, anti-spam limits and what evidence can become a Builder Proof or Community Resonance signal.`,
+                        title: "Design the care attestation protocol",
+                        rationale: "Medical legitimacy and medical privacy must be separated before implementation.",
+                        prompt: `Design a Humanity Care Commons Care Request protocol. Include public fields, private fields, clinician attestation wording, patient consent, anti-fraud checks, appeal path, retention limits and what must never be stored in Bulletin, Statement Store or contract state.`,
                     },
                 ],
                 resources: [
@@ -1760,59 +1788,55 @@ export async function publishHelpRequest(
             },
             {
                 id: "chat-call-boundary",
-                title: "Design private chat and call handoff",
+                title: "Design private care conversation",
                 duration: "18 min",
                 track: "deep",
                 kind: "build",
-                objective: "Define the boundary between public help signals, private chat and optional calls.",
+                objective: "Define the boundary between public Care Requests, private chat and optional calls.",
                 concept: (
                     <>
                         <p>
                             Chat and calls are not just another comment box. The architecture uses encrypted
                             statements for chat and call setup, then WebRTC for media when a call is available.
-                            Desktop calling may not be available, so the Product must degrade to text.
+                            Desktop calling may not be available, so the Product must degrade to text without
+                            blocking care coordination.
                         </p>
                         <ul className="concept-list">
-                            <li><strong>Public:</strong> help request, lesson ID and availability.</li>
-                            <li><strong>Private:</strong> debugging details, code fragments and conversation.</li>
+                            <li><strong>Public:</strong> Care Request hash, broad category, amount, attestation status and availability.</li>
+                            <li><strong>Private:</strong> symptoms, prescriptions, documents, family context and conversation.</li>
                             <li><strong>Ephemeral:</strong> call setup signals and media state.</li>
                             <li><strong>Fallback:</strong> text session remains useful when calls are unavailable.</li>
                         </ul>
                     </>
                 ),
                 lab: {
-                    title: "Write the conversation handoff contract",
+                    title: "Write the care conversation policy",
                     purpose: (
                         <>
                             Avoid pretending that video is always available. Define the UX states and data
-                            boundaries before adding a call button.
+                            boundaries before adding a call button or asking a patient to explain sensitive details.
                         </>
                     ),
-                    file: "src/social/conversationPolicy.ts + README.md",
+                    file: "src/care/conversationPolicy.ts + README.md",
                     prerequisites: [
-                        <>Complete the help request LAB so there is a public request to hand off from.</>,
+                        <>Complete the Care Request LAB so there is a public request to hand off from.</>,
                         <>Read the messaging docs and note the current desktop limitation for calls.</>,
                     ],
                     steps: [
                         {
-                            where: "Editor · src/social/conversationPolicy.ts",
-                            action: (
-                                <>
-                                    Define states: <code>public-request</code>, <code>accepted</code>, <code>private-chat</code>,
-                                    {" "}<code>call-offered</code>, <code>call-active</code>, <code>text-fallback</code> and <code>closed</code>.
-                                </>
-                            ),
+                            where: "Editor · src/care/conversationPolicy.ts",
+                            action: <>Define states: <code>public-request</code>, <code>attested</code>, <code>private-chat</code>, <code>call-offered</code>, <code>call-active</code>, <code>text-fallback</code>, <code>supported</code> and <code>closed</code>.</>,
                             expected: <>Every state names what data is public, private, temporary or not stored.</>,
                         },
                         {
                             where: "Editor · UI copy",
-                            action: <>Add copy for three outcomes: open private chat, call unavailable on this host, and continue by text.</>,
+                            action: <>Add copy for four outcomes: open private chat, invite clinician, call unavailable on this host, and continue by text.</>,
                             expected: <>The user understands why a call button may not appear or may fall back to chat.</>,
                         },
                         {
                             where: "Browser · host capability test",
-                            action: <>Open the Product in the available host and verify that unsupported call states do not block the help flow.</>,
-                            expected: <>A learner can still receive help through text when calling is unavailable.</>,
+                            action: <>Open the Product in the available host and verify that unsupported call states do not block the care flow.</>,
+                            expected: <>A participant can still coordinate through text when calling is unavailable.</>,
                         },
                         {
                             where: "README.md · privacy section",
@@ -1820,14 +1844,14 @@ export async function publishHelpRequest(
                             expected: <>The Product does not imply hidden recording, hidden media capture or guaranteed video availability.</>,
                         },
                     ],
-                    checkpoint: "The help flow has a private conversation model and a text fallback before video is attempted.",
+                    checkpoint: "The care flow has a private conversation model and a text fallback before video is attempted.",
                 },
                 aiTips: [
                     {
                         type: "understand",
-                        title: "Threat-model live help",
+                        title: "Threat-model live care coordination",
                         rationale: "Live collaboration touches privacy, consent and safety at the same time.",
-                        prompt: `Threat-model a Hackademy live help flow that starts from a public Statement Store help request and may move to encrypted chat or a WebRTC call. Identify privacy leaks, consent failures, abuse paths, desktop/mobile capability gaps and the minimum UI states needed before implementation.`,
+                        prompt: `Threat-model a Humanity Care Commons care flow that starts from a public Statement Store Care Request and may move to encrypted chat or a WebRTC call. Identify medical privacy leaks, consent failures, coercion risks, abuse paths, desktop/mobile capability gaps and the minimum UI states needed before implementation.`,
                     },
                 ],
                 resources: [
@@ -1841,11 +1865,11 @@ export async function publishHelpRequest(
             },
             {
                 id: "cash-tip-flow",
-                title: "Add consentful CASH gratitude",
+                title: "Add consentful CASH support",
                 duration: "22 min",
                 track: "deep",
                 kind: "build",
-                objective: "Design a CASH tip flow that thanks builders without buying reputation.",
+                objective: "Design a CASH support flow that helps a Care Request without buying trust or reputation.",
                 concept: (
                     <>
                         <p>
@@ -1854,63 +1878,66 @@ export async function publishHelpRequest(
                             the host handle approval, signing and settlement.
                         </p>
                         <p>
-                            Tips can express gratitude to the Hackademy steward or a helpful builder. They must
-                            never create Builder Proofs, Etymon evolution or reputation by themselves.
+                            CASH can support an attested Care Request or express gratitude to the Hackademy
+                            steward or a helpful builder. It must never create Builder Proofs, Etymon evolution,
+                            medical priority or reputation by itself.
                         </p>
                     </>
                 ),
                 code: {
                     language: "typescript",
-                    filename: "src/social/cashTips.ts",
-                    snippet: `export type CashTipIntent = {
+                    filename: "src/care/cashSupport.ts",
+                    snippet: `export type CashSupportIntent = {
   recipientUsername: string;
   amountCash: string;
   reason:
+    | "care-request"
     | "hackademy-steward"
     | "helpful-comment"
     | "help-session";
+  relatedRequestId?: string;
   relatedLessonId?: string;
 };
 
-export function createTipDisclosure(intent: CashTipIntent) {
+export function createCashSupportDisclosure(intent: CashSupportIntent) {
   return {
-    title: "Send a CASH tip",
+    title: "Send CASH support",
     recipient: intent.recipientUsername,
     amount: \`\${intent.amountCash} CASH\`,
     network: "Products Devnet",
     warning:
-      "CASH is devnet value. This tip does not create Builder Proofs, Etymon evolution or reputation.",
+      "CASH is devnet value. This transfer does not create Builder Proofs, Etymon evolution, medical priority or reputation.",
   };
 }`,
                 },
                 lab: {
-                    title: "Create the CASH tip disclosure",
+                    title: "Create the CASH support disclosure",
                     purpose: (
                         <>
                             Build the consent surface before the payment integration. A person should know who
-                            receives the tip, why it is being sent and what it does not buy.
+                            receives the support, why it is being sent and what it does not buy.
                         </>
                     ),
-                    file: "src/social/cashTips.ts + .env.example",
+                    file: "src/care/cashSupport.ts + .env.example",
                     prerequisites: [
-                        <>Add <code>VITE_HACKADEMY_STEWARD_USERNAME=knzeng.01</code> to <code>.env.example</code> or your deployment config.</>,
+                        <>Add <code>VITE_HUMANITY_CARE_COMMONS_STEWARD_USERNAME=knzeng.01</code> to <code>.env.example</code> or your deployment config.</>,
                         <>Do not hardcode a raw account address into the UI while username resolution is available.</>,
                     ],
                     steps: [
                         {
-                            where: "Editor · src/social/cashTips.ts",
-                            action: <>Create the tip intent and disclosure model. Include recipient username, amount, reason, network and reputation warning.</>,
+                            where: "Editor · src/care/cashSupport.ts",
+                            action: <>Create the support intent and disclosure model. Include recipient username, amount, reason, optional request ID, network and reputation warning.</>,
                             expected: <>The disclosure can be rendered before any host payment approval opens.</>,
                         },
                         {
-                            where: "Editor · tip UI",
-                            action: <>Add tip entry points for the Hackademy steward, a helpful comment and a completed help session.</>,
+                            where: "Editor · payment UI",
+                            action: <>Add CASH entry points for an attested Care Request, the Hackademy steward, a helpful comment and a completed care or help session.</>,
                             expected: <>Each entry point explains the reason and lets the user cancel before approval.</>,
                         },
                         {
                             where: "Browser · manual test",
-                            action: <>Open each tip sheet and verify that changing the amount or cancelling does not modify Builder Proofs, Builder Power or Community Resonance.</>,
-                            expected: <>Money is gratitude only; learning and reputation remain evidence-based.</>,
+                            action: <>Open each support sheet and verify that changing the amount or cancelling does not modify Builder Proofs, Builder Power, care priority or reputation.</>,
+                            expected: <>Money is support or gratitude only; learning and reputation remain evidence-based.</>,
                         },
                         {
                             where: "README.md · payments",
@@ -1918,14 +1945,14 @@ export function createTipDisclosure(intent: CashTipIntent) {
                             expected: <>A learner understands that the Product does not custody funds or keys.</>,
                         },
                     ],
-                    checkpoint: "The Product can explain a CASH tip clearly before any payment approval is requested.",
+                    checkpoint: "The Product can explain a CASH support transfer clearly before any payment approval is requested.",
                 },
                 aiTips: [
                     {
                         type: "debug",
-                        title: "Audit the CASH tip flow",
+                        title: "Audit the CASH support flow",
                         rationale: "Payments create trust and UX risk even on a devnet.",
-                        prompt: `Review this CASH tip flow for a Polkadot Products Devnet app. Check recipient resolution, amount display, cancellation, host approval, devnet-only wording, failure states, and whether money can influence Builder Proofs, Etymon evolution or reputation. Return blockers first.`,
+                        prompt: `Review this CASH support flow for a Polkadot Products Devnet app. Check recipient resolution, request linkage, amount display, cancellation, host approval, devnet-only wording, failure states, medical coercion risk, and whether money can influence Builder Proofs, Etymon evolution, priority or reputation. Return blockers first.`,
                     },
                 ],
                 resources: [

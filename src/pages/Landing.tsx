@@ -9,7 +9,7 @@ const STACK = [
     { label: "Host", detail: "accounts · permissions · signing", tone: "host" },
     { label: "Product SDK", detail: "typed APIs · one product surface", tone: "sdk" },
     { label: "Asset Hub", detail: "contracts · assets · .dot", tone: "asset" },
-    { label: "People", detail: "identity · personhood · CASH", tone: "people" },
+    { label: "People", detail: "identity · personhood · aliases", tone: "people" },
     { label: "Bulletin", detail: "bundles · persistent bytes", tone: "bulletin" },
 ] as const;
 
@@ -40,6 +40,24 @@ const BUILDER_COVENANT = [
         number: "04",
         title: "Right to continue",
         body: "Keep rules inspectable, source moddable and user-held assets recoverable so the Product can outlive its original team.",
+    },
+] as const;
+
+const HUMANITY_CARE_COMMONS_ARTIFACTS = [
+    {
+        number: "01",
+        title: "Human Key",
+        body: "A portable, consent-scoped public manifest for alias, owner account and evidence CIDs.",
+    },
+    {
+        number: "02",
+        title: "Care Circle",
+        body: "A solidarity space where a request can be published as a hash and attested without medical disclosure.",
+    },
+    {
+        number: "03",
+        title: "CASH support",
+        body: "A host-approved Devnet transfer that can support a request, without buying reputation or priority.",
     },
 ] as const;
 
@@ -96,9 +114,31 @@ export default function Landing({
                         <span> Polkadot Product.</span>
                     </h1>
                     <p className="academy-lede">
-                        Build one useful Product, from account connection to a live{" "}
-                        <code>.dot</code> release. Each verified lab earns a Builder Proof, adds
-                        Builder Power and evolves your Etymon.
+                        Build Humanity Care Commons: shared Web3 infrastructure that lets people
+                        carry their identity, coordinate trusted care and mobilise solidarity
+                        across borders without surrendering their story to a platform.
+                    </p>
+
+                    <dl className="academy-product-brief" aria-label="Humanity Care Commons product definition">
+                        <div>
+                            <dt>Mission</dt>
+                            <dd>
+                                Humanity is larger than nationality. Care and solidarity should follow a
+                                person across borders, with dignity, privacy and agency intact.
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Web3 architecture</dt>
+                            <dd>
+                                Build a user-owned Human Key, privacy-preserving Care Request hashes,
+                                clinician attestations without medical disclosure, peer coordination
+                                and consent-based Devnet CASH support.
+                            </dd>
+                        </div>
+                    </dl>
+
+                    <p className="academy-learning-note">
+                        Verified labs earn Builder Proofs, add Builder Power and evolve your Etymon.
                     </p>
 
                     <div className="academy-actions">
@@ -135,7 +175,7 @@ export default function Landing({
                         </div>
                         <div>
                             <dt>Finish line</dt>
-                            <dd>Final core Etymon evolution + a verified .dot Product</dd>
+                            <dd>Final core Etymon evolution + a verified Humanity Care Commons .dot Product</dd>
                         </div>
                     </dl>
                 </div>
@@ -143,26 +183,26 @@ export default function Landing({
                 <div
                     className="academy-hero-visual"
                     role="img"
-                    aria-label="Build Log capstone connected to a host account, a Bulletin content identifier and a PolkaVM rule"
+                    aria-label="Humanity Care Commons capstone connected to a host account, a Bulletin content identifier and a Care Circle rule"
                 >
                     <div className="academy-visual-grid" aria-hidden="true" />
                     <div className="academy-product-card">
                         <span className="academy-product-kicker">Your capstone</span>
-                        <strong>Build Log</strong>
-                        <p>A public record of what you are building, owned and endorsed by its users.</p>
+                        <strong>Humanity Care Commons</strong>
+                        <p>A portable Human Key, privacy-preserving care flow and trusted community support on the Devnet.</p>
                         <div className="academy-product-url">
                             <span className="academy-url-dot" />
-                            your-build-log.dot
+                            humanity-care.dot
                         </div>
                     </div>
                     <div className="academy-signal academy-signal--one">
                         <span>01</span> Host account
                     </div>
                     <div className="academy-signal academy-signal--two">
-                        <span>02</span> Bulletin CID
+                        <span>02</span> Human Key CID
                     </div>
                     <div className="academy-signal academy-signal--three">
-                        <span>03</span> PolkaVM rule
+                        <span>03</span> Care Circle rule
                     </div>
                     <div className="academy-visual-caption">
                         The capstone gains one verifiable capability in each phase.
@@ -190,7 +230,8 @@ export default function Landing({
                     <p className="academy-section-index">00 / BUILDER COVENANT</p>
                     <h2 id="covenant-title">Build technology for humans, not humans for technology.</h2>
                     <p>
-                        The Hackademy treats Web3 values as product requirements. At every phase, ask:
+                        The Hackademy trains builders as thinkers who can turn technical power into
+                        positive human agency. Web3 values are product requirements. At every phase, ask:
                     </p>
                     <ul className="academy-covenant-questions">
                         <li>Who controls the data?</li>
@@ -213,15 +254,39 @@ export default function Landing({
                 </ol>
             </section>
 
+            <section className="academy-section academy-loop" aria-labelledby="capstone-title">
+                <div className="academy-section-heading">
+                    <div>
+                        <p className="academy-section-index">01 / CAPSTONE PRODUCT</p>
+                        <h2 id="capstone-title">Build Humanity Care Commons piece by piece.</h2>
+                    </div>
+                    <p>
+                        The curriculum keeps one product thread from the first account connection to the
+                        final Care Circle flow: turn human dignity, portable identity and mutual aid into
+                        verifiable infrastructure.
+                    </p>
+                </div>
+
+                <div className="academy-loop-grid">
+                    {HUMANITY_CARE_COMMONS_ARTIFACTS.map(item => (
+                        <article key={item.number} className="academy-loop-card">
+                            <span>{item.number}</span>
+                            <h3>{item.title}</h3>
+                            <p>{item.body}</p>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
             <section className="academy-section academy-journey" aria-labelledby="journey-title">
                 <div className="academy-section-heading">
                     <div>
-                        <p className="academy-section-index">01 / THE JOURNEY</p>
+                        <p className="academy-section-index">02 / THE JOURNEY</p>
                         <h2 id="journey-title">Build one Product across nine phases.</h2>
                     </div>
                     <p>
-                        Each phase adds a capability to the same Build Log, so the architecture stays
-                        visible while the Product becomes more useful.
+                        Each phase connects a human mission to a concrete Humanity Care Commons
+                        capability, so builders learn to reason about power as carefully as code.
                     </p>
                 </div>
 
@@ -250,11 +315,11 @@ export default function Landing({
             <section className="academy-section academy-stack" aria-labelledby="stack-title">
                 <div className="academy-section-heading academy-section-heading--light">
                     <div>
-                        <p className="academy-section-index">02 / THE STACK</p>
+                        <p className="academy-section-index">03 / THE STACK</p>
                         <h2 id="stack-title">Learn the platform as a product system.</h2>
                     </div>
                     <p>
-                        Each service appears when the capstone needs it.
+                        Each service appears when Humanity Care Commons needs it.
                     </p>
                 </div>
 
@@ -278,12 +343,12 @@ export default function Landing({
             <section className="academy-section academy-loop" aria-labelledby="loop-title">
                 <div className="academy-section-heading">
                     <div>
-                        <p className="academy-section-index">03 / THE METHOD</p>
+                        <p className="academy-section-index">04 / THE METHOD</p>
                         <h2 id="loop-title">Build, verify and reflect.</h2>
                     </div>
                     <p>
-                        The curriculum separates hands-on tutorials from explanations and reference,
-                        while keeping the next action obvious.
+                        Every chapter pairs a human mission with a technical outcome, then turns both
+                        into observable Builder Proof.
                     </p>
                 </div>
 
@@ -301,7 +366,7 @@ export default function Landing({
             <section className="academy-section academy-summit" aria-labelledby="summit-title">
                 <div className="academy-section-heading">
                     <div>
-                        <p className="academy-section-index">04 / HACKER SPACE CINEMA</p>
+                        <p className="academy-section-index">05 / HACKER SPACE CINEMA</p>
                         <h2 id="summit-title">Watch the ideas behind the Devnet.</h2>
                     </div>
                     <p>
@@ -378,7 +443,7 @@ export default function Landing({
 
             <section className="academy-paths" aria-labelledby="paths-title">
                 <div className="academy-paths-copy">
-                    <p className="academy-section-index">05 / CHOOSE YOUR DEPTH</p>
+                    <p className="academy-section-index">06 / CHOOSE YOUR DEPTH</p>
                     <h2 id="paths-title">Choose your learning depth.</h2>
                     <p>
                         Start with the Core Build and switch to the Hero Path at any time. Progress is
@@ -411,7 +476,7 @@ export default function Landing({
                     <ul>
                         <li>Privacy, trust and state-placement decisions</li>
                         <li>Contract integration and failure semantics</li>
-                        <li>Identity, CASH and messaging horizons</li>
+                        <li>Care requests, CASH and messaging horizons</li>
                     </ul>
                     <button className="academy-path-cta" type="button" onClick={() => onStart("deep")}>
                         Take the Hero Path ↗

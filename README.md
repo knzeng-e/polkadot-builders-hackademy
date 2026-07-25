@@ -3,9 +3,24 @@
 A source-checked, interactive “zero to hero” course for building useful Products on the
 [Polkadot Products Devnet](https://docs.polkadotcommunity.foundation/).
 
-The course follows one continuous capstone, **Build Log**. Learners connect an account,
-read live network state, persist content, publish at a `.dot` name, add a PolkaVM rule,
-and finish with an evidence-based launch review.
+The course follows one continuous capstone, **Humanity Care Commons**: shared Web3
+infrastructure for portable human identity, trusted care coordination and community
+solidarity.
+
+Its mission starts from a larger idea: humanity exceeds nationality, and care should be
+able to follow a person across borders without a platform owning their identity, story
+or community. Builders learn to use decentralisation as practical human agency: to make
+trust inspectable, participation portable and solidarity directly coordinatable.
+
+The Hackademy therefore trains more than technicians. Each chapter asks learners to
+connect a human mission with a concrete engineering decision, then verify the result as
+a Builder Proof.
+
+Technically, learners connect an account, create a user-owned **Human Key**, persist only
+non-sensitive public evidence, publish at a `.dot` name, add a PolkaVM Care Circle
+attestation rule, then finish with presence, private chat/call handoff and consent-based
+Devnet CASH support. A clinician can attest that a request hash represents a legitimate
+care need without publishing diagnosis, treatment or medical act.
 
 > [!WARNING]
 > The Products Devnet is a public developer preview. Tokens have no real value, services
@@ -20,16 +35,17 @@ and finish with an evidence-based launch review.
 | 01 · Boot your Product | Initialise the Product SDK in a host | A truthful loading, ready, and unsupported-host flow |
 | 02 · Connect a Human | Request and select a host account | Rejection, retry, and account switching all work |
 | 03 · Read the Network | Query typed Asset Hub state | Live Devnet evidence with recovery from failure |
-| 04 · Give it Memory | Store and fetch Build Log data | A CID-backed entry survives a reload |
+| 04 · Give it Memory | Store and fetch a Human Key manifest | A CID-backed manifest survives a reload |
 | 05 · Put it on the Map | Register a name and publish | The same verified bundle opens at a `.dot` name |
-| 06 · Make it Programmable | Deploy and call a contract | Two accounts observe the same shared rule |
+| 06 · Make it Programmable | Deploy and call a Care Circle contract | Two accounts observe the same shared rule |
 | 07 · Launch for People | Test the complete journey | A new tester reaches the outcome without verbal help |
+| 08 · Coordinate Care | Add presence, care requests, conversation and CASH | A support request can be verified, discussed and funded |
 
 Two depths share the same finish line:
 
 - **Core Build** — about 2.5 hours and 8 hands-on checkpoints.
-- **Hero Path** — about 4 hours and 16 lessons, including architecture, trust,
-  privacy, failure semantics, identity, personhood, CASH, and messaging horizons.
+- **Hero Path** — about 5.5 hours and the full curriculum, including architecture,
+  trust, privacy, failure semantics, identity, personhood, CASH and messaging horizons.
 
 You can switch tracks without losing progress.
 
@@ -110,6 +126,26 @@ The Rock Paper Scissors screen remains available from the first lab as a small P
 fixture to inspect account and persistence behaviour. It is no longer the curriculum’s
 subject.
 
+## Humanity Care Commons capstone
+
+The built Product has three visible parts:
+
+- **Human Key**: a portable, user-controlled profile and evidence manifest. It can point
+  to public build evidence, chosen identity signals and contextual personhood without
+  exposing a full civil identity.
+- **Care Circle**: a solidarity space where a person can publish a minimal support
+  request. A clinician verifier can attest that the request is legitimate while the
+  medical details remain private.
+- **Support flow**: opt-in presence, private chat or call handoff, and Devnet CASH
+  transfers with explicit consent and no reputation buying.
+
+Never store medical data, diagnoses, prescriptions, seed phrases or private chat
+transcripts in Bulletin, Statement Store public channels or contract state. Store only
+hashes, CIDs for non-sensitive manifests, consent receipts and minimal public status.
+
+See [docs/HUMANITY_CARE_COMMONS.md](docs/HUMANITY_CARE_COMMONS.md) for the product brief,
+attestation model and curriculum mapping.
+
 ## Publish on the Products Devnet
 
 The academy teaches the official distribution path:
@@ -137,7 +173,7 @@ This repository can also be handed to the Playground wrapper with `pg deploy`; `
 ```text
 src/
   tutorial/
-    curriculum.tsx       Eight phases, sixteen Hero Path lessons
+    curriculum.tsx       Nine phases, full Hero Path curriculum
     progress.ts          Load/save course progress
     community.ts         Bulletin content plus the current local index
     types.ts             Curriculum and progress contracts
