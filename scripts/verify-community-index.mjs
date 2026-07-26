@@ -119,7 +119,7 @@ if (isH160(contract?.address)) {
   fail(`${CONTRACT_NAME} has no deployed H160 address in cdm.json.`);
 }
 
-if (contract?.version) {
+if (contract && Object.hasOwn(contract, "version")) {
   pass(`Installed contract version: ${contract.version}`);
 } else {
   fail(`${CONTRACT_NAME} has no installed version in cdm.json.`);

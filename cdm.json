@@ -1,25 +1,146 @@
 {
   "registry": "0x59b0245778917af55224e5f8fb55f7f8d452619f",
   "dependencies": {
-    "@rps/leaderboard": "latest",
-    "@tutorial/epistemon": "latest",
     "@tutorial/community": "latest"
   },
   "contracts": {
-    "@rps/leaderboard": {
-      "address": "",
-      "source": "contract/leaderboard.rs",
-      "constructor": "new"
-    },
-    "@tutorial/epistemon": {
-      "address": "",
-      "source": "contract/epistemon.rs",
-      "constructor": "new"
-    },
     "@tutorial/community": {
-      "address": "",
-      "source": "contracts/community/lib.rs",
-      "constructor": "new"
+      "version": 0,
+      "address": "0xF51b2e7fDdb1862738F34827f84B3E38262F7398",
+      "abi": [
+        {
+          "inputs": [],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [
+            {
+              "name": "lesson_id",
+              "type": "string"
+            },
+            {
+              "name": "cid",
+              "type": "string"
+            },
+            {
+              "name": "comment_type",
+              "type": "uint8"
+            }
+          ],
+          "name": "post",
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "lesson_id",
+              "type": "string"
+            },
+            {
+              "name": "index",
+              "type": "uint64"
+            }
+          ],
+          "name": "upvote",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "lesson_id",
+              "type": "string"
+            }
+          ],
+          "name": "getComments",
+          "outputs": [
+            {
+              "components": [
+                {
+                  "name": "author",
+                  "type": "address"
+                },
+                {
+                  "name": "cid",
+                  "type": "string"
+                },
+                {
+                  "name": "comment_type",
+                  "type": "uint8"
+                },
+                {
+                  "name": "timestamp",
+                  "type": "uint64"
+                },
+                {
+                  "name": "upvotes",
+                  "type": "uint32"
+                },
+                {
+                  "name": "lesson_id",
+                  "type": "string"
+                }
+              ],
+              "name": "",
+              "type": "tuple[]"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "author",
+              "type": "address"
+            }
+          ],
+          "name": "getContributions",
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidCalldata",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "CalldataTooLarge",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "NoSelector",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "UnknownSelector",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "NonPayableValueReceived",
+          "type": "error"
+        }
+      ],
+      "metadataCid": "bafk2bzacebqwercsdg6d4hstehcb23rnc6eglhuck5dy6maagdfmvuprtg3vo"
     }
   }
 }
