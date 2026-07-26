@@ -5,6 +5,7 @@ target/
 .cdm/
 Cargo.lock
 package-lock.json
+tsconfig.tsbuildinfo
 
 # Secrets - never publish a stray .env (.env.local does NOT cover a bare .env)
 .env*

@@ -163,7 +163,6 @@ Community shared index verification
 ===================================
 ✔ @tutorial/community is listed in cdm.json dependencies as ...
 ✔ @tutorial/community is listed in cdm.json contracts.
-✔ Contract source exists at contracts/community/lib.rs.
 ✔ CDM Cargo workspace root exists at Cargo.toml.
 ✔ @tutorial/community has a CDM package manifest at contracts/community/Cargo.toml.
 ✔ Shared Community contract address: 0x...
