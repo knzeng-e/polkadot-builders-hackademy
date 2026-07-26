@@ -43,8 +43,8 @@ and products built for humans.
 
 Make the Community panel real across users.
 
-Status: adapter and activation workflow implemented; live contract deployment and
-cross-account verification pending.
+Status: adapter and CDM activation workflow implemented; deployable CDM workspace,
+live contract deployment and cross-account verification pending.
 
 Backlog:
 
@@ -53,7 +53,9 @@ Backlog:
 - [x] Add deterministic loading, empty, error and retry states.
 - [x] Clarify public vs private data before posting.
 - [x] Add contract-ready adapter for `@tutorial/community`.
-- [x] Add maintainer activation commands, runbook and `cdm.json` verifier.
+- [x] Add maintainer CDM activation commands, runbook and `cdm.json` verifier.
+- [ ] Convert the current flat `contract/community.rs` source into a deployable
+  CDM Cargo package.
 - [ ] Deploy/install the Community contract so `cdm.json` includes address and ABI.
 - [ ] Confirm a post created by one account reloads for another account.
 - [ ] Add hide/report/block controls and rate-limit copy.
