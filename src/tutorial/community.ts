@@ -44,6 +44,16 @@ type CommunityContractConfig = {
     abi?: unknown;
 };
 
+type QueryMethod<TValue = unknown> = {
+    query: (...args: unknown[]) => Promise<{ success: boolean; value?: TValue }>;
+};
+
+type TxMethod = {
+    tx: (...args: unknown[]) => Promise<unknown>;
+};
+
+type CommunityContract = Record<string, unknown>;
+
 function communityContractConfig(): CommunityContractConfig | null {
     const contracts = (cdmJson as { contracts?: Record<string, CommunityContractConfig> }).contracts;
     return contracts?.[COMMUNITY_CONTRACT_LIBRARY] ?? null;
@@ -91,7 +101,16 @@ export function getCommunityIndexStatus(): CommunityIndexStatus {
 
 let communityContractPromise: Promise<unknown> | null = null;
 
-async function getCommunityContract() {
+function getContractMethod<T>(contract: CommunityContract, methodName: string, legacyName?: string): T {
+    const method = contract[methodName] ?? (legacyName ? contract[legacyName] : undefined);
+    if (!method) {
+        throw new Error(`The installed Community contract ABI does not expose ${methodName}. Run npm run contracts:install after deploying the latest @tutorial/community package.`);
+    }
+
+    return method as T;
+}
+
+async function getCommunityContract(): Promise<CommunityContract> {
     if (!hasUsableCommunityContract()) {
         throw new Error(getCommunityIndexStatus().reason);
     }
@@ -113,11 +132,7 @@ async function getCommunityContract() {
         });
     }
 
-    return communityContractPromise as Promise<{
-        get_comments: { query: (lessonId: string) => Promise<{ success: boolean; value?: unknown }> };
-        post: { tx: (lessonId: string, cid: string, commentType: number) => Promise<unknown> };
-        upvote: { tx: (lessonId: string, index: number) => Promise<unknown> };
-    }>;
+    return communityContractPromise as Promise<CommunityContract>;
 }
 
 // ─── Bulletin content storage ───────────────────────────────────────
@@ -222,7 +237,8 @@ async function hydrateEntries(entries: CommentEntry[]): Promise<CommentEntry[]> 
 
 async function loadContractComments(lessonId: string): Promise<CommentEntry[]> {
     const contract = await getCommunityContract();
-    const read = await contract.get_comments.query(lessonId);
+    const getComments = getContractMethod<QueryMethod>(contract, "getComments", "get_comments");
+    const read = await getComments.query(lessonId);
     if (!read.success) {
         throw new Error("The shared Community index query failed. Retry from the Community panel.");
     }
@@ -258,7 +274,8 @@ export async function postComment(
 
     if (hasUsableCommunityContract()) {
         const contract = await getCommunityContract();
-        await contract.post.tx(lessonId, cid, COMMENT_TYPE_MAP[type]);
+        const post = getContractMethod<TxMethod>(contract, "post");
+        await post.tx(lessonId, cid, COMMENT_TYPE_MAP[type]);
         const entries = await loadContractComments(lessonId);
         const posted = entries.find(entry => entry.cid === cid);
         if (!posted) {
@@ -316,7 +333,8 @@ export async function loadComments(lessonId: string): Promise<CommentEntry[]> {
 export async function upvoteComment(lessonId: string, index: number): Promise<void> {
     if (hasUsableCommunityContract()) {
         const contract = await getCommunityContract();
-        await contract.upvote.tx(lessonId, index);
+        const upvote = getContractMethod<TxMethod>(contract, "upvote");
+        await upvote.tx(lessonId, index);
         return;
     }
 

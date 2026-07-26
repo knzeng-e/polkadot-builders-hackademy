@@ -18,7 +18,7 @@
     },
     "@tutorial/community": {
       "address": "",
-      "source": "contract/community.rs",
+      "source": "contracts/community/lib.rs",
       "constructor": "new"
     }
   }
