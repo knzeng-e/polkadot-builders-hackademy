@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["contracts/*"]
+
+[workspace.package]
+version = "0.1.0"
+authors = ["Product Builders Hackademy"]
+homepage = "https://github.com/knzeng-e/polkadot-builders-hackademy"
+edition = "2024"
+
+[workspace.dependencies]
+cdm = { git = "https://github.com/paritytech/contract-dependency-manager", branch = "main" }
+pvm-contract-sdk = { git = "https://github.com/paritytech/cargo-pvm-contract", branch = "main", features = ["alloc"] }
+pvm-cdm = { git = "https://github.com/paritytech/contract-dependency-manager", branch = "main" }
+polkavm-derive = "0.31"
+picoalloc = "5.2"

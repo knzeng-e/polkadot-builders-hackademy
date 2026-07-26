@@ -1,0 +1,25 @@
+[package]
+name = "community"
+version.workspace = true
+edition.workspace = true
+description = "Shared lesson community index for Product Builders Hackademy."
+authors.workspace = true
+homepage.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[[bin]]
+name = "community"
+path = "lib.rs"
+
+[features]
+abi-gen = ["pvm-contract-sdk/abi-gen"]
+
+[package.metadata.cdm]
+package = "@tutorial/community"
+
+[dependencies]
+pvm-contract-sdk = { workspace = true }
+polkavm-derive = { workspace = true }
+picoalloc = { workspace = true }
