@@ -77,6 +77,25 @@ export default function CommunitySection({
                                 {indexStatus.reason}
                             </div>
                         )}
+                        {indexStatus.activation && (
+                            <div className="community-activation-card" aria-label="Shared Community activation">
+                                <strong>Activate the shared Hacker Space</strong>
+                                <ol>
+                                    <li>
+                                        From the repository root, run{" "}
+                                        <code>{indexStatus.activation.deployCommand}</code>.
+                                    </li>
+                                    <li>
+                                        Verify the installed address and ABI with{" "}
+                                        <code>{indexStatus.activation.verifyCommand}</code>.
+                                    </li>
+                                    <li>
+                                        Rebuild and redeploy the Product so learners receive the shared index config.
+                                    </li>
+                                </ol>
+                                <span>Full runbook: <code>{indexStatus.activation.docsPath}</code></span>
+                            </div>
+                        )}
                         <ul className="community-data-boundaries">
                             <li>Public: lesson ID, author account, category, CID pointer and timestamp.</li>
                             <li>Public: the message body and resource URL stored at the Bulletin CID.</li>
