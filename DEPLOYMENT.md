@@ -92,20 +92,26 @@ acceptable for local development, not for a shared Hacker Space release.
 From the repository root:
 
 ```sh
+npm run contracts:setup
+npm run contracts:account
+npm run contracts:build
 npm run contracts:deploy
+npm run contracts:install
 npm run verify:community
 npm run build
 ```
 
-The deployment command expands to:
+The deploy/install commands expand to:
 
 ```sh
-pg contract deploy --signer phone
+cdm deploy -n devnet
+cdm install @tutorial/community -n devnet
 ```
 
-Use the phone signer for the shared Hackademy deployment so contract deployment
-uses the same Product account flow as the Playground tooling. After verification
-passes, publish the static Product normally with `pad`.
+Use CDM for contract deployment. `cdm deploy` registers the package on Devnet;
+`cdm install` writes the resolved address, version and ABI into the frontend
+`cdm.json`. After verification passes, publish the static Product normally with
+`pad`.
 
 See [docs/COMMUNITY_SHARED_INDEX.md](docs/COMMUNITY_SHARED_INDEX.md) for the
 cross-account smoke test.

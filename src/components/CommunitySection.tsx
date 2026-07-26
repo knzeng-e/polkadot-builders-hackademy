@@ -82,11 +82,18 @@ export default function CommunitySection({
                                 <strong>Activate the shared Hacker Space</strong>
                                 <ol>
                                     <li>
-                                        From the repository root, run{" "}
+                                        Check CDM tooling and signer with{" "}
+                                        <code>{indexStatus.activation.setupCommand}</code> then{" "}
+                                        <code>{indexStatus.activation.accountCommand}</code>.
+                                    </li>
+                                    <li>
+                                        Build and deploy with{" "}
+                                        <code>{indexStatus.activation.buildCommand}</code> then{" "}
                                         <code>{indexStatus.activation.deployCommand}</code>.
                                     </li>
                                     <li>
-                                        Verify the installed address and ABI with{" "}
+                                        Install the registry package with{" "}
+                                        <code>{indexStatus.activation.installCommand}</code>, then verify with{" "}
                                         <code>{indexStatus.activation.verifyCommand}</code>.
                                     </li>
                                     <li>
